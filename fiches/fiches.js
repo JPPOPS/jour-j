@@ -9,5 +9,7 @@ window.FICHES = {
   vitesses: { titre: "Monter les vitesses", url: "vitesses.html", code: "C1.6",
     parts: [["Les 4 gestes", ""], ["Je passe la 2e", "#passe2"], ["Je relâche doucement", "#embraye2"], ["Quand changer (Clio 5)", "#plages"], ["La main sur le levier", "#main"], ["Les erreurs", "#erreurs"]] },
   retro: { titre: "Descendre les vitesses", url: "retro.html", code: "C1.5 · C1.6",
-    parts: [["Freiner et rétrograder", ""], ["Le frein gardé", "#garde"], ["Vitesse déjà bonne", "#leger"], ["Les erreurs", "#erreurs"]] }
+    parts: [["Freiner et rétrograder", ""], ["Le frein gardé", "#garde"], ["Vitesse déjà bonne", "#leger"], ["Les erreurs", "#erreurs"]] },
+  giratoire: { titre: "Le giratoire du Héron", url: "giratoire.html", code: "C2.6",
+    parts: [["Choisir mon trajet", ""], ["Ma sortie, ma voie", "#voies"], ["Les pièges", "#pieges"]] }
 };

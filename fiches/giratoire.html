@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le giratoire du Héron — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  .pick{display:flex;flex-direction:column;gap:6px}
+  .pick .lab{font-size:13px;font-weight:700;color:var(--muted)}
+  .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .chips button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2);padding:4px 8px;line-height:1.15;text-align:left}
+  .chips button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .chips button .num{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:#F2C230;color:#16181D;text-align:center;font-size:12px;line-height:20px;margin-right:6px}
+  table.voies{width:100%;border-collapse:collapse;font-size:15px}
+  table.voies td{padding:9px 4px;border-bottom:1px solid var(--soft);vertical-align:middle}
+  table.voies tr:last-child td{border-bottom:0}
+  table.voies tr.on td{background:var(--blue-l)}
+  .pillV{display:inline-block;padding:3px 9px;border-radius:10px;font-weight:700;font-size:13px;white-space:nowrap}
+  .pillV.d{background:#DDF1E1;color:#1E6B35}
+  .pillV.g{background:#E3E9FB;color:#163A9C}
+  .nb{display:inline-flex;width:26px;height:26px;border-radius:13px;background:#16181D;color:#fff;font-family:var(--display);font-weight:800;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Un rond-point près de chez nous</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Le giratoire du Héron</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Le grand rond-point avec les statues de hérons. Il est grand et la rocade passe dessous, mais c’est un <b>rond-point comme les autres</b> : 2 voies, <b>4 sorties</b>. Choisis d’où tu viens et où tu vas, puis avance étape par étape.</p>
+
+  <div class="pick"><span class="lab">J’arrive par…</span><div class="chips" id="pickE"></div></div>
+  <div class="pick"><span class="lab">Je sors vers… <span style="font-weight:400">(le numéro, c’est la sortie que je compte)</span></span><div class="chips" id="pickX"></div></div>
+
+  <div class="stage" aria-label="Animation : le giratoire vu du ciel, avec la voiture qui le traverse">
+    <svg id="scene" viewBox="0 0 360 420" role="img" aria-labelledby="capT">
+      <rect width="360" height="420" fill="#3B4A35"/>
+      <g id="mapG"></g>
+      <path id="guide" fill="none" stroke="#F2C230" stroke-width="2.2" stroke-dasharray="1 5" stroke-linecap="round" opacity=".75"/>
+      <g id="badges"></g>
+      <g id="look" opacity="0"><path id="lookP" fill="#F2C230" opacity=".35"/></g>
+      <g id="other"><rect x="-4" y="-7.5" width="8" height="15" rx="2.6" fill="#D9DCE0" stroke="#16181D" stroke-width="1.1"/><rect x="-3" y="-4.6" width="6" height="3.4" rx="1" fill="#5A5F6B"/></g>
+      <g id="car"><rect x="-4" y="-7.5" width="8" height="15" rx="2.6" fill="#1F4FD1" stroke="#F4F1EA" stroke-width="1.3"/><rect x="-3" y="-4.6" width="6" height="3.4" rx="1" fill="#C9D6F7"/>
+        <rect id="blL1" x="-5.2" y="-8.6" width="3.4" height="2.6" rx="1" fill="#FFA41B" opacity="0"/><rect id="blL2" x="-5.2" y="6" width="3.4" height="2.6" rx="1" fill="#FFA41B" opacity="0"/>
+        <rect id="blR1" x="1.8" y="-8.6" width="3.4" height="2.6" rx="1" fill="#FFA41B" opacity="0"/><rect id="blR2" x="1.8" y="6" width="3.4" height="2.6" rx="1" fill="#FFA41B" opacity="0"/></g>
+      <g id="topB"><rect x="8" y="8" width="230" height="30" rx="15" fill="#F4F1EA"/><text id="topT" x="123" y="28" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="13" fill="#16181D"></text></g>
+      <g id="clB" opacity="0"><rect x="246" y="8" width="106" height="30" rx="15" fill="#FFA41B"/><text id="clT" x="299" y="28" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="13" fill="#16181D"></text></g>
+      <g transform="translate(336 396)"><circle r="14" fill="#2B2F36" opacity=".8"/><path d="M0 -10 L5 4 L0 1 L-5 4 Z" fill="#F4F1EA"/><text y="12" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="8" fill="#F4F1EA">N</text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT">Situation</b><span id="capS"></span></div>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="regle"><h2 style="font-size:20px;margin-bottom:6px">La règle, en 5 gestes</h2>
+    <div class="key"><span class="n">1</span><div><b>J’approche</b> : je lis le panneau et je <b>compte</b> ma sortie : 1re, 2e, 3e…</div></div>
+    <div class="key"><span class="n">2</span><div><b>Je choisis ma voie</b> : <b>1re sortie</b> → voie de <b>droite</b>, clignotant droit. <b>2e sortie (en face)</b> → voie de <b>droite</b>, clignotant droit après la 1re sortie. <b>Plus loin</b> → voie de <b>gauche</b>, clignotant gauche.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Je cède le passage</b> : je regarde à gauche. Ceux qui tournent déjà dans le rond-point passent avant moi. <b>Une voiture arrive, dans la voie de droite ou dans celle de gauche ? Je n’entre pas</b>, même si je sors à la 1re.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Je tourne</b> en restant dans ma voie, et je compte les sorties.</div></div>
+    <div class="key"><span class="n">5</span><div><b>Voie de gauche : je me rabats</b> juste après la sortie d’avant la mienne : clignotant droit, rétro droit, coup d’œil à droite (angle mort), je passe dans la voie de droite. Puis je sors.</div></div>
+  </div>
+
+  <div class="card" id="voies"><h2 style="font-size:20px;margin-bottom:2px">Ma sortie, ma voie</h2>
+    <p class="small muted" id="voiesSub" style="margin:0 0 6px"></p>
+    <table class="voies"><tbody id="voiesT"></tbody></table>
+  </div>
+
+  <div class="card" id="pieges"><h2 style="font-size:20px;margin-bottom:6px">Les pièges de ce rond-point</h2>
+    <ul class="clean">
+      <li><b>La rocade passe dessous</b> : tu passes 2 fois sur un pont. Ce n’est pas une sortie. Tu continues à tourner.</li>
+      <li><b>Pas de sortie vers la rocade ici.</b> Pour prendre la rocade, on passe par les petits ronds-points d’à côté.</li>
+      <li><b>Les 2 bretelles de la rocade</b> sont des entrées : des voitures arrivent vite. Quand je passe devant, je reste bien dans ma voie.</li>
+      <li><b>Je viens de la rocade ?</b> Je roulais vite : je ralentis bien avant le cédez-le-passage.</li>
+      <li><b>Certaines sorties arrivent tout de suite</b> : Frais Fonds → Auchan, bretelle côté Ambroise Paré → Ambroise Paré, bretelle côté Frais Fonds → Frais Fonds. Pour celles-là, je me mets à droite avec le clignotant droit <b>avant</b> d’entrer.</li>
+      <li><b>J’ai raté ma sortie ?</b> Pas grave : je refais un tour. Jamais de coup de volant ni d’arrêt dans le rond-point.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
+    <ul class="clean"><li>Entrer sans regarder à gauche</li><li>Entrer alors qu’une voiture arrive dans la voie de gauche de l’anneau (« je sors à la 1re, ça passe » : non)</li><li>M’arrêter dans le rond-point alors que rien ne me gêne</li><li>Rester à gauche et sortir en coupant la voie de droite</li><li>Oublier le coup d’œil à droite (angle mort) avant de me rabattre</li><li>Mettre le clignotant droit trop tôt : les autres croient que je sors avant</li><li>Changer de voie devant une bretelle de la rocade</li></ul></div>
+
+  <p class="footer">Fiche de révision. Le dessin suit la carte OpenStreetMap. Ton enseignant te montrera les panneaux sur place.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  (function backlink() { // retour : liste des fiches ; ouverte depuis l'outil de l'enseignant (?o=1) : page précédente
+    const bl = document.getElementById('backlink');
+    bl.href = './'; bl.setAttribute('aria-label', 'Toutes les fiches');
+    if (new URLSearchParams(location.search).has('o')) bl.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+  })();
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const eout = (t) => 1 - (1 - t) * (1 - t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const sstep = (t) => t * t * (3 - 2 * t);
+
+  // ---------- géométrie (mètres, x vers l'est, y vers le sud), d'après OpenStreetMap ----------
+  const S = 1.45, CX = 180, CY = 214;
+  const X = (p) => CX + p[0] * S, Y = (p) => CY + p[1] * S;
+  const RING0 = [[36,-67],[30,-69],[21,-71],[11,-72],[3,-71],[-9,-67],[-19,-62],[-28,-54],[-33,-48],[-37,-42],[-49,-25],[-56,-15],[-61,-6],[-66,6],[-69,16],[-70,25],[-69,34],[-68,39],[-65,48],[-59,58],[-50,66],[-39,73],[-25,79],[-11,80],[2,78],[15,73],[26,64],[31,58],[57,22],[63,11],[68,1],[70,-10],[70,-21],[69,-27],[65,-39],[59,-50],[51,-58],[42,-64]];
+  const RW = 18, LANE = 4.5; // anneau : 2 voies
+  const BR = {
+    ff_in: [[90,-227],[73,-107],[66,-88],[55,-76],[41,-68],[36,-67]],
+    ff_out: [[69,-27],[66,-60],[71,-78],[81,-97],[99,-210]],
+    au_out: [[21,-71],[-13,-82],[-38,-90],[-100,-116],[-155,-140]],
+    au_in: [[-153,-123],[-135,-115],[-121,-107],[-44,-83],[-34,-76],[-30,-63],[-33,-48]],
+    ro_w: [[-209,-98],[-186,-83],[-150,-59],[-115,-32],[-84,-9],[-77,-2],[-72,7],[-69,16]],
+    ap_out: [[-68,39],[-71,47],[-75,53],[-80,59],[-86,64],[-114,85],[-160,112]],
+    ap_in: [[-160,106],[-114,85],[-88,73],[-77,69],[-65,65],[-57,65],[-50,66]],
+    d2_out: [[-11,80],[10,86],[20,93],[74,131],[82,137],[88,146]],
+    d2_in: [[98,134],[87,132],[48,106],[38,96],[33,84],[30,71],[31,58]],
+    ro_e: [[284,201],[145,74],[78,13],[73,5],[70,-1],[69,-5]]
+  };
+  const ROCADE = [[-420,-215],[-150,-85],[-60,-36],[0,2],[58,45],[160,118],[400,300]];
+
+  // lissage (Chaikin) et outils de polyligne
+  function chaikin(pts, it, closed) {
+    let a = pts;
+    for (let k = 0; k < it; k++) {
+      const b = []; const n = a.length;
+      if (!closed) b.push(a[0]);
+      for (let i = 0; i < (closed ? n : n - 1); i++) { const p = a[i], q = a[(i + 1) % n]; b.push([.75 * p[0] + .25 * q[0], .75 * p[1] + .25 * q[1]], [.25 * p[0] + .75 * q[0], .25 * p[1] + .75 * q[1]]); }
+      if (!closed) b.push(a[n - 1]);
+      a = b;
+    }
+    return a;
+  }
+  function measure(pts) { const s = [0]; for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return s; }
+  function atS(pts, cum, s) {
+    const L = cum[cum.length - 1]; s = Math.max(0, Math.min(L, s));
+    let i = 1; while (i < cum.length - 1 && cum[i] < s) i++;
+    const t = (s - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1), a = pts[i - 1], b = pts[i];
+    return { x: lerp(a[0], b[0], t), y: lerp(a[1], b[1], t), dx: b[0] - a[0], dy: b[1] - a[1] };
+  }
+  function nearestS(pts, cum, q) { let best = 1e9, bs = 0; for (let i = 0; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - q[0], pts[i][1] - q[1]); if (d < best) { best = d; bs = cum[i]; } } return bs; }
+  const dstr = (pts) => 'M' + pts.map((p) => X(p).toFixed(1) + ' ' + Y(p).toFixed(1)).join(' L');
+
+  // anneau fermé, sens de circulation
+  const RING = chaikin(RING0, 3, true); RING.push(RING[0]);
+  const RC = measure(RING), RL = RC[RC.length - 1];
+  const ringAt = (s, off) => { s = ((s % RL) + RL) % RL; const a = atS(RING, RC, s), l = Math.hypot(a.dx, a.dy) || 1; return [a.x - a.dy / l * off, a.y + a.dx / l * off]; }; // off > 0 : vers l'extérieur (à droite)
+  const ringS = (q) => nearestS(RING, RC, q);
+
+  // ---------- les branches ----------
+  const ENTRIES = [
+    { id: 'ff', nom: 'Av. des Frais Fonds', court: 'Frais Fonds', pts: BR.ff_in },
+    { id: 'au', nom: 'Auchan (D211E2)', court: 'Auchan', pts: BR.au_in },
+    { id: 'rw', nom: 'Rocade, bretelle côté Ambroise Paré', court: 'la bretelle de la rocade', pts: BR.ro_w },
+    { id: 'ap', nom: 'Rue Ambroise Paré', court: 'Ambroise Paré', pts: BR.ap_in },
+    { id: 'd2', nom: 'D211E2 (sud)', court: 'la D211E2', pts: BR.d2_in },
+    { id: 're', nom: 'Rocade, bretelle côté Frais Fonds', court: 'la bretelle de la rocade', pts: BR.ro_e }
+  ];
+  const EXITS = [
+    { id: 'au', nom: 'Auchan (D211E2)', court: 'Auchan', pts: BR.au_out },
+    { id: 'ap', nom: 'Rue Ambroise Paré', court: 'Ambroise Paré', pts: BR.ap_out },
+    { id: 'd2', nom: 'D211E2 (sud)', court: 'la D211E2', pts: BR.d2_out },
+    { id: 'ff', nom: 'Av. des Frais Fonds', court: 'Frais Fonds', pts: BR.ff_out }
+  ];
+  ENTRIES.forEach((e) => { e.s = ringS(e.pts[e.pts.length - 1]); e.sm = chaikin(e.pts, 2, false); e.c = measure(e.sm); });
+  EXITS.forEach((x) => { x.s = ringS(x.pts[0]); x.sm = chaikin(x.pts, 2, false); x.c = measure(x.sm); });
+
+  // ---------- dessin de la carte ----------
+  function mk(tag, attrs, parent) { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); (parent || $('mapG')).appendChild(e); return e; }
+  const ROAD = '#5A606A', EDGE = '#C9CCD1';
+  (function drawMap() {
+    const roc = chaikin(ROCADE, 2, false);
+    mk('path', { d: dstr(roc), stroke: '#2E3238', 'stroke-width': 30 * S, fill: 'none' });
+    mk('path', { d: dstr(roc), stroke: '#474C55', 'stroke-width': 26 * S, fill: 'none' });
+    mk('path', { d: dstr(roc), stroke: '#2E3238', 'stroke-width': 2, fill: 'none' });
+    [-6.5, 6.5].forEach((o) => { const off = roc.map((p, i) => { const q = roc[Math.min(i + 1, roc.length - 1)], r = roc[Math.max(i - 1, 0)], dx = q[0] - r[0], dy = q[1] - r[1], l = Math.hypot(dx, dy) || 1; return [p[0] - dy / l * o, p[1] + dx / l * o]; }); mk('path', { d: dstr(off), stroke: '#9AA0A8', 'stroke-width': 1.2, 'stroke-dasharray': '6 8', fill: 'none' }); });
+    const branches = [BR.ff_in, BR.ff_out, BR.au_out, BR.au_in, BR.ro_w, BR.ap_out, BR.ap_in, BR.d2_out, BR.d2_in, BR.ro_e].map((p) => chaikin(p, 2, false));
+    branches.forEach((b) => mk('path', { d: dstr(b), stroke: EDGE, 'stroke-width': 10 * S, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    mk('path', { d: dstr(RING) + ' Z', stroke: EDGE, 'stroke-width': (RW + 1.5) * S, fill: 'none' });
+    branches.forEach((b) => mk('path', { d: dstr(b), stroke: ROAD, 'stroke-width': 8.6 * S, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    mk('path', { d: dstr(RING) + ' Z', stroke: ROAD, 'stroke-width': RW * S, fill: 'none' });
+    mk('path', { d: dstr(RING) + ' Z', stroke: '#F4F1EA', 'stroke-width': 1.4, 'stroke-dasharray': '7 7', fill: 'none', opacity: .85 });
+    // ponts au-dessus de la rocade
+    [[[-37,-42],[-49,-25]], [[31,58],[57,22]]].forEach(([a, b]) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); [1, -1].forEach((sg) => { const o = (RW / 2 + 1.2) * sg; mk('line', { x1: X([a[0] - dy / l * o, 0]), y1: Y([0, a[1] + dx / l * o]), x2: X([b[0] - dy / l * o, 0]), y2: Y([0, b[1] + dx / l * o]), stroke: '#F4F1EA', 'stroke-width': 2.2, opacity: .9 }); }); });
+    // lignes de cédez-le-passage
+    ENTRIES.forEach((e) => { const s = e.c[e.c.length - 1] - (RW / 2 + .8), a = atS(e.sm, e.c, s), l = Math.hypot(a.dx, a.dy) || 1, nx = -a.dy / l, ny = a.dx / l, w = 4.3;
+      mk('line', { x1: X([a.x - nx * w, 0]), y1: Y([0, a.y - ny * w]), x2: X([a.x + nx * w, 0]), y2: Y([0, a.y + ny * w]), stroke: '#F4F1EA', 'stroke-width': 2.4, 'stroke-dasharray': '2 2' }); });
+    // les hérons (statues dans l'îlot)
+    const heron = (p, sc, flip) => { const g = mk('g', { transform: `translate(${X(p).toFixed(1)} ${Y(p).toFixed(1)}) scale(${flip ? -sc : sc} ${sc})` });
+      const C = '#D5DBE1', K = '#2B2F36';
+      mk('path', { d: 'M-2 4 L-3 15 M2 4 L3 15', stroke: K, 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round' }, g);
+      mk('path', { d: 'M4 -1 C9 -6 3 -11 6 -17', stroke: K, 'stroke-width': 4.4, fill: 'none', 'stroke-linecap': 'round' }, g);
+      mk('path', { d: 'M4 -1 C9 -6 3 -11 6 -17', stroke: C, 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' }, g);
+      mk('ellipse', { cx: 0, cy: 1, rx: 7.5, ry: 4.2, transform: 'rotate(-18)', fill: C, stroke: K, 'stroke-width': .9 }, g);
+      mk('path', { d: 'M7.5 -17.5 L16 -16 L7.5 -15.6 Z', fill: '#F2C230', stroke: K, 'stroke-width': .6 }, g);
+      mk('circle', { cx: 6.5, cy: -17, r: 2.4, fill: C, stroke: K, 'stroke-width': .9 }, g);
+      mk('circle', { cx: 7, cy: -17.4, r: .7, fill: K }, g); };
+    heron([30, -26], 1.1, false); heron([-40, 24], 1.1, true); heron([-24, 42], .9, false);
+    // noms
+    const lab = (t, p, anchor) => { const g = mk('g', {}); const tx = mk('text', { x: X(p), y: Y(p), 'text-anchor': anchor || 'middle', 'font-family': 'Atkinson Hyperlegible, sans-serif', 'font-weight': 700, 'font-size': 11, fill: '#F4F1EA', stroke: '#2B2F36', 'stroke-width': 3, 'paint-order': 'stroke' }, g); tx.textContent = t; };
+    lab('Frais Fonds', [30, -100]); lab('Auchan', [-66, -112]); lab('Ambroise Paré', [-96, 106]); lab('D211E2', [36, 128]);
+    lab('Rocade', [-108, -70]); lab('Rocade', [104, 102]);
+    lab('bretelle', [-102, -4]); lab('bretelle', [122, 24], 'end');
+  })();
+
+  // ---------- trajet choisi ----------
+  let E = ENTRIES[1], Xt = EXITS[3], PATH = null, LIST = [], OTHER = null;
+  const order = (e) => EXITS.map((x) => ({ x, d: ((x.s - e.s) % RL + RL) % RL || RL })).sort((a, b) => a.d - b.d);
+  function build() {
+    const ord = order(E), rank = ord.findIndex((o) => o.x === Xt), first = rank === 0, right = rank <= 1;
+    const ds = ord[rank].d, tPrev = first ? 0 : ord[rank - 1].d;
+    const OUT = LANE, IN = -LANE;
+    // file des points : entrée, anneau (voie choisie), sortie
+    const pts = [];
+    const eL = E.c[E.c.length - 1];
+    for (let s = Math.max(0, eL - 80); s < eL - 9; s += 3) { const a = atS(E.sm, E.c, s); pts.push([a.x, a.y]); }
+    const rb0 = Math.max(tPrev + 4, 26), rb1 = rb0 + 24;
+    const off = (t) => { if (right) return OUT; const tIn = 24;
+      if (t < 4) return OUT; if (t < tIn) return lerp(OUT, IN, sstep(seg(t, 4, tIn))); if (t < rb0) return IN; if (t < rb1) return lerp(IN, OUT, sstep(seg(t, rb0, rb1))); return OUT; };
+    for (let t = 2; t < ds - 5; t += 2.5) pts.push(ringAt(E.s + t, off(t)));
+    for (let s = 9; s < Math.min(Xt.c[Xt.c.length - 1], 80); s += 3) { const a = atS(Xt.sm, Xt.c, s); pts.push([a.x, a.y]); }
+    const sm = chaikin(pts, 3, false), cum = measure(sm);
+    const at = (q) => nearestS(sm, cum, q);
+    const ge = atS(E.sm, E.c, eL - 9), sEntryEnd = at([ge.x, ge.y]);
+    const tIn = first ? Math.min(12, ds * .5) : (right ? Math.min(20, tPrev * .6) : 26);
+    PATH = { sm, cum, L: cum[cum.length - 1], first, rank, ds,
+      sApp: Math.max(0, sEntryEnd - 22), sGive: sEntryEnd - 1.5,
+      sIn: at(ringAt(E.s + tIn, off(tIn))),
+      sPrev: first ? 0 : at(ringAt(E.s + (right ? tPrev + 4 : rb0), off(right ? tPrev + 4 : rb0))),
+      sRab: right ? 0 : at(ringAt(E.s + rb1, off(rb1))),
+      sOut: at(ringAt(E.s + ds - 5, OUT)) };
+    $('guide').setAttribute('d', dstr(sm));
+    // numéros des sorties
+    const bg = $('badges'); bg.innerHTML = '';
+    ord.forEach((o, i) => { const a = atS(o.x.sm, o.x.c, 13), on = o.x === Xt;
+      const g = mk('g', { transform: `translate(${X([a.x, 0]).toFixed(1)} ${Y([0, a.y]).toFixed(1)})` }, bg);
+      mk('circle', { r: 9, fill: on ? '#F2C230' : '#F4F1EA', stroke: '#16181D', 'stroke-width': 1.5 }, g);
+      const t = mk('text', { y: 4, 'text-anchor': 'middle', 'font-family': 'Bricolage Grotesque, sans-serif', 'font-weight': 800, 'font-size': 12, fill: '#16181D' }, g); t.textContent = i + 1; });
+    const nth = ['1re', '2e', '3e', '4e'][rank];
+    const prevNom = first ? '' : ord[rank - 1].x.court;
+    const vers = Xt.court, de = E.court;
+    const demi = Xt.id === E.id;
+    const clIn = first ? 'R' : (right ? null : 'L');
+    const app = first ? 'Je me mets dans la voie de droite, avec le clignotant droit.'
+      : right ? 'C’est en face : je me mets dans la voie de droite, sans clignotant pour l’instant.'
+      : 'Je me mets dans la voie de gauche, avec le clignotant gauche.';
+    LIST = [
+      { k: '1. J’approche', d: 5200, s0: 0, s1: PATH.sApp, top: `Ma sortie : la ${nth}`, cl: clIn, clFrom: .35,
+        t: '1. J’approche, je compte ma sortie', s: `J’arrive par ${de}. Je veux aller vers ${vers}${demi ? ' (je fais demi-tour)' : ''} : c’est la ${nth} sortie. ${app}` },
+      { k: '2. Je cède', d: 5600, s0: PATH.sApp, s1: PATH.sGive, top: 'Je regarde à gauche', cl: clIn, look: 'L', other: true, stop: true,
+        t: '2. Je cède le passage', s: 'Je ralentis et je regarde à gauche. Une voiture tourne dans le rond-point : je n’entre pas, même si elle est dans la voie de gauche (à l’intérieur) et même si je sors à la 1re. Elle passe, c’est libre : j’entre.' },
+      { k: '3. J’entre', d: 3800, s0: PATH.sGive, s1: PATH.sIn, top: right ? 'Voie de droite' : 'Voie de gauche', cl: clIn,
+        t: '3. J’entre dans ma voie', s: first ? 'J’entre dans la voie de droite. Ma sortie arrive tout de suite : je garde le clignotant droit.'
+          : right ? 'J’entre dans la voie de droite et j’y reste.' : 'J’entre et je vais doucement dans la voie de gauche. Je garde le clignotant gauche.' }
+    ];
+    if (right && !first) {
+      LIST.push({ k: '4. Je passe la 1re', d: Math.max(3500, (PATH.sPrev - PATH.sIn) * 30), s0: PATH.sIn, s1: PATH.sPrev, top: 'Je reste à droite', cl: null,
+        t: '4. Je passe la 1re sortie', s: `Je reste dans la voie de droite, sans clignotant. Je passe la sortie ${prevNom} : la mienne est la suivante.` });
+    }
+    if (!right) {
+      LIST.push({ k: '4. Je tourne', d: Math.max(3500, (PATH.sPrev - PATH.sIn) * 30), s0: PATH.sIn, s1: PATH.sPrev, top: 'Je compte les sorties', cl: 'L',
+        t: '4. Je tourne et je compte', s: `Je reste dans la voie de gauche. Je compte les sorties. Je passe la sortie ${prevNom} : la mienne est la suivante.` });
+      LIST.push({ k: '5. Je me rabats', d: 5200, s0: PATH.sPrev, s1: PATH.sRab, top: 'Rétro droit + épaule', cl: 'R', look: 'R',
+        t: '5. Je me rabats à droite', s: `Juste après la sortie ${prevNom} : clignotant droit, rétro droit, coup d’œil à droite (angle mort). C’est libre : je passe doucement dans la voie de droite.` });
+    }
+    const sFrom = first ? PATH.sIn : (right ? PATH.sPrev : PATH.sRab), nS = LIST.length + 1;
+    LIST.push({ k: nS + '. Je sors', d: Math.max(4200, (PATH.L - sFrom) * 26), s0: sFrom, s1: PATH.L, top: `Je sors vers ${vers}`, cl: 'R', clUntil: PATH.sOut + 14,
+      t: nS + '. Je sors', s: (right && !first ? 'Juste après la 1re sortie, je mets le clignotant droit. ' : '') + `Je sors vers ${vers}, en restant à droite. Une fois sorti, le clignotant s’arrête.` });
+    // l'autre voiture (étape « je cède ») : elle tourne dans la voie de gauche de l'anneau
+    OTHER = { s0: E.s - 70, s1: E.s + 60 };
+    buildSteps(); go(0);
+    fillTable(ord, rank);
+    [...$('pickE').children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === E.id)));
+    [...$('pickX').children].forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.id === Xt.id)); const r = ord.findIndex((o) => o.x.id === b.dataset.id); b.querySelector('.num').textContent = r + 1; });
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + E.id + '-' + Xt.id); } catch (e) {}
+  }
+  function fillTable(ord, rank) {
+    $('voiesSub').textContent = 'J’arrive par ' + E.nom + ' :';
+    $('voiesT').innerHTML = ord.map((o, i) => `<tr class="${i === rank ? 'on' : ''}"><td style="width:34px"><span class="nb">${i + 1}</span></td><td><b>${o.x.nom}</b>${o.x.id === E.id ? '<br><span class="small muted">demi-tour</span>' : ''}</td><td style="text-align:right">${i === 0 ? '<span class="pillV d">voie de droite</span><br><span class="small muted">clignotant droit</span>' : i === 1 ? '<span class="pillV d">voie de droite</span><br><span class="small muted">clignotant droit après la 1re</span>' : '<span class="pillV g">voie de gauche</span><br><span class="small muted">clignotant gauche</span>'}</td></tr>`).join('') +
+      `<tr><td></td><td colspan="2" class="small muted" style="line-height:1.4">Une voiture dans l’anneau, à droite ou à gauche ? Je n’entre pas. Voie de gauche : je me rabats à droite juste après la sortie d’avant la mienne.</td></tr>`;
+  }
+
+  // ---------- choix ----------
+  ENTRIES.forEach((e) => { const b = document.createElement('button'); b.dataset.id = e.id; b.textContent = e.nom; b.addEventListener('click', () => { E = e; build(); }); $('pickE').appendChild(b); });
+  EXITS.forEach((x) => { const b = document.createElement('button'); b.dataset.id = x.id; b.innerHTML = '<span class="num"></span>' + x.nom; b.addEventListener('click', () => { Xt = x; build(); }); $('pickX').appendChild(b); });
+
+  // ---------- animation ----------
+  let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0;
+  const stepsEl = $('steps');
+  function buildSteps() { stepsEl.innerHTML = ''; LIST.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); }); }
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; }
+  function place(id, x, y, dx, dy) { const h = Math.atan2(dx, -dy) * 180 / Math.PI; $(id).setAttribute('transform', `translate(${X([x, 0]).toFixed(1)} ${Y([0, y]).toFixed(1)}) rotate(${h.toFixed(1)})`); }
+  function draw(p) {
+    const st = LIST[idx]; if (!st) return;
+    let q = st.stop ? eout(seg(p, 0, .5)) : (idx === 0 ? seg(p, 0, 1) : ease(seg(p, 0, 1)));
+    if (st.stop && p > .78) q = 1 + 0 * p; // arrêté
+    const s = st.stop && p > .8 ? lerp(st.s1, st.s1 + 6, ease(seg(p, .85, 1))) : lerp(st.s0, st.s1, q);
+    const a = atS(PATH.sm, PATH.cum, s); place('car', a.x, a.y, a.dx, a.dy);
+    // clignotant
+    let cl = st.cl; if (idx === 0 && p < st.clFrom) cl = null; if (st.clUntil && s > st.clUntil) cl = null;
+    const on = Math.floor(performance.now() / 380) % 2 === 0;
+    ['blL1', 'blL2'].forEach((i) => $(i).setAttribute('opacity', cl === 'L' && on ? 1 : 0)); ['blR1', 'blR2'].forEach((i) => $(i).setAttribute('opacity', cl === 'R' && on ? 1 : 0));
+    $('clB').setAttribute('opacity', cl ? 1 : 0); $('clT').textContent = cl === 'R' ? 'Clignotant ▶' : '◀ Clignotant';
+    // regard
+    const lk = st.look === 'L' ? p > .15 && p < .85 : st.look === 'R' ? p > .1 && p < .65 : false;
+    $('look').setAttribute('opacity', lk ? 1 : 0);
+    if (lk) { const l = Math.hypot(a.dx, a.dy) || 1, fx = a.dx / l, fy = a.dy / l, rx = -fy, ry = fx; const P0 = [a.x, a.y]; let A, B;
+      if (st.look === 'L') { A = [a.x - rx * 38 + fx * 14, a.y - ry * 38 + fy * 14]; B = [a.x - rx * 26 - fx * 22, a.y - ry * 26 - fy * 22]; }
+      else { A = [a.x + rx * 16 - fx * 2, a.y + ry * 16 - fy * 2]; B = [a.x + rx * 5 - fx * 32, a.y + ry * 5 - fy * 32]; }
+      $('lookP').setAttribute('d', 'M' + [P0, A, B].map((v) => X(v).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' L') + ' Z'); }
+    // l'autre voiture
+    const oth = st.other && p > .12 && p < .98;
+    $('other').setAttribute('opacity', oth ? 1 : 0);
+    if (oth) { const so = lerp(OTHER.s0, OTHER.s1, seg(p, .12, .92)), o1 = ringAt(so, -LANE), o2 = ringAt(so + 1, -LANE); place('other', o1[0], o1[1], o2[0] - o1[0], o2[1] - o1[1]); }
+    $('topT').textContent = st.top;
+    $('capT').textContent = st.t; $('capS').textContent = st.s;
+    [...stepsEl.children].forEach((b, i) => b.setAttribute('aria-current', String(i === idx)));
+  }
+  function loop(now) {
+    if (LIST.length) {
+      if (!paused) { let p = (now - t0) / LIST[idx].d; if (p >= 1 + 1500 / LIST[idx].d) { t0 = now; p = 0; } draw(clamp(p)); }
+      else draw(clamp((pauseAt - t0) / LIST[idx].d));
+    }
+    requestAnimationFrame(loop);
+  }
+  $('play').addEventListener('click', () => {
+    if (paused) { t0 += performance.now() - pauseAt; paused = false; $('play').textContent = '⏸ Pause'; }
+    else { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  });
+  $('prev').addEventListener('click', () => go(Math.max(0, idx - 1)));
+  $('next').addEventListener('click', () => go((idx + 1) % LIST.length));
+
+  function fromHash() {
+    const h = location.hash.slice(1);
+    const m = /^(ff|au|rw|ap|d2|re)-(au|ap|d2|ff)$/.exec(h);
+    if (m) { E = ENTRIES.find((e) => e.id === m[1]); Xt = EXITS.find((x) => x.id === m[2]); }
+    build();
+    if (!m && h && $(h)) setTimeout(() => $(h).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+  fromHash();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
