@@ -106,12 +106,12 @@
   <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
 
   <div class="card" id="ordre"><h2 style="font-size:20px;margin-bottom:6px">Les 7 réglages, dans l’ordre</h2>
-    <div class="key"><span class="n">1</span><div><b>Hauteur du siège</b> : je vois tout le tableau de bord et la route. Ma tête ne touche pas le plafond.</div></div>
+    <div class="key"><span class="n">1</span><div><b>Hauteur du siège</b> : mon regard arrive vers le milieu du pare-brise. Je vois tout le tableau de bord et la route. Ma tête ne touche pas le plafond.</div></div>
     <div class="key"><span class="n">2</span><div><b>Avancer ou reculer le siège</b> : j’enfonce l’embrayage à fond, le genou reste un peu plié. Le talon reste au plancher.</div></div>
     <div class="key"><span class="n">3</span><div><b>Le dossier</b> : les poignets se posent sur le haut du volant sans que les épaules décollent du dossier.</div></div>
     <div class="key"><span class="n">4</span><div><b>L’appuie-tête</b> : le haut de l’appuie-tête arrive au niveau du haut de ma tête.</div></div>
     <div class="key"><span class="n">5</span><div><b>Le volant</b> : je le monte ou je le descends, je le tire ou je le pousse. Je vois les compteurs, il ne touche pas mes jambes.</div></div>
-    <div class="key"><span class="n">6</span><div><b>Les rétroviseurs</b> : au milieu, je vois toute la vitre arrière. Sur les côtés, l’horizon au milieu et juste un petit bout de ma voiture.</div></div>
+    <div class="key"><span class="n">6</span><div><b>Les rétroviseurs</b> : au milieu, je vois toute la vitre arrière. Sur les côtés, surtout de la route, et juste un petit bout de ma voiture : la poignée de la porte arrière, dans le coin.</div></div>
     <div class="key"><span class="n">7</span><div><b>La ceinture</b> : sur l’épaule, pas sur le cou. Sur le bassin, pas sur le ventre. Bien tendue, pas tordue.</div></div>
   </div>
 
@@ -126,12 +126,12 @@
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
     <ul class="clean"><li>Régler le siège en roulant</li><li>Être trop loin : la jambe est tendue, l’embrayage n’est pas enfoncé à fond</li><li>Être trop près : les genoux touchent le volant (danger avec l’airbag)</li><li>Dossier trop penché : je tiens le volant bras tendus</li><li>Appuie-tête trop bas : il ne protège plus la nuque</li><li>Ceinture sur le cou, sur le ventre, ou sous le bras</li><li>Ouvrir la porte sans regarder derrière</li></ul></div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « L’installation au poste de conduite en 7 étapes », chaîne YouTube École de Conduite Sabolienne. Il faut du réseau pour les voir.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Comment bien s’installer au poste de conduite ? », chaîne YouTube Vidéo Permis. Il faut du réseau pour les voir.</p>
 </main>
 <div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
   <div class="vt" id="vT"></div>
   <div class="vbox" id="vBox"></div>
-  <div class="vs">Extrait de « L’installation au poste de conduite en 7 étapes » (École de Conduite Sabolienne). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <div class="vs">Extrait de « Comment bien s’installer au poste de conduite ? » (Vidéo Permis). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
   <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
 </div>
 <script>
@@ -218,7 +218,7 @@
   const ok = '#5CC27A', ko = '#E5484D';
 
   const STEPS = [
-    { id: 'hauteur', k: '1. Hauteur', d: 5200, t: '1. La hauteur du siège', s: 'Je monte ou je descends le siège. Je dois voir tout le tableau de bord et loin sur la route. Ma tête ne touche pas le plafond.',
+    { id: 'hauteur', k: '1. Hauteur', d: 5200, t: '1. La hauteur du siège', s: 'Je monte ou je descends le siège. Mon regard arrive à peu près au milieu du pare-brise : je vois tout le tableau de bord et loin sur la route. Ma tête ne touche pas le plafond.',
       f: (p) => { const q = ease(seg(p, .3, .75)); return { c: { ...GOOD, sh: lerp(-8, GOOD.sh, q) }, k: 'h', q }; } },
     { id: 'profondeur', k: '2. Siège', d: 5600, t: '2. Avancer ou reculer le siège', s: 'J’enfonce l’embrayage à fond avec le pied gauche. Le genou doit rester un peu plié et le talon au plancher. Trop loin, la jambe est tendue et la pédale ne descend pas à fond.',
       f: (p) => { const q = ease(seg(p, .3, .75)); return { c: { ...GOOD, sx: lerp(150, GOOD.sx, q) }, k: 'p', q }; } },
@@ -304,9 +304,10 @@
   }
 
   // ---------- extraits vidéo (secondes) : « L'installation au poste de conduite en 7 étapes » ----------
-  const VID = 'ulwNvwQb0D4';
-  const CLIPS = { hauteur: [6, 28, 'La hauteur du siège'], profondeur: [27, 55, 'Avancer ou reculer le siège'], dossier: [54, 70, 'Le dossier'], appuie: [70, 92, 'L’appuie-tête'],
-    volant: [91, 108, 'Le volant'], retros: [108, 149, 'Les rétroviseurs'], ceinture: [148, 179, 'La ceinture'], pret: [0, 180, 'Les 7 réglages en entier'] };
+  // « Comment bien s'installer au poste de conduite ? », Vidéo Permis
+  const VID = '34yIOosv2CM';
+  const CLIPS = { hauteur: [66, 85, 'La hauteur du siège'], profondeur: [84, 119, 'Avancer ou reculer le siège'], dossier: [113, 178, 'Le dossier'], appuie: [177, 202, 'L’appuie-tête'],
+    volant: [201, 243, 'Le volant'], retros: [242, 357, 'Les rétroviseurs'], ceinture: [372, 441, 'La ceinture, puis les passagers'], pret: [16, 66, 'Pourquoi bien s’installer'] };
   const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
 
   let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, vidPaused = false;
@@ -324,7 +325,7 @@
   $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
   $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
-  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = (STEPS[idx].id === 'pret' ? '▶ Revoir les 7 réglages en vidéo · ' : '▶ Voir en vidéo · ') + dur(c); }
+  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = (STEPS[idx].id === 'pret' ? '▶ En vidéo : pourquoi bien s’installer · ' : '▶ Voir en vidéo · ') + dur(c); }
 
   STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
   function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
