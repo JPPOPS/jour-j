@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S’installer au poste de conduite — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:104px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Avant de partir</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">S’installer au poste de conduite</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Bien installé, je vois tout, j’atteins tout sans forcer, et je suis protégé en cas de choc. <b>7 réglages, toujours dans le même ordre</b>, avant de démarrer.</p>
+
+  <div class="stage" aria-label="Animation : le conducteur vu de côté, et chaque réglage">
+    <svg id="scene" viewBox="0 0 360 380" role="img" aria-labelledby="capT">
+      <rect width="360" height="380" fill="#2B2F36"/>
+      <g id="side">
+        <!-- habitacle -->
+        <path d="M40 70 L238 62 L318 150" fill="none" stroke="#5A606A" stroke-width="5" stroke-linecap="round"/>
+        <path d="M238 62 L318 150 L360 156" fill="none" stroke="#7FA9C9" stroke-width="3" opacity=".5"/>
+        <path d="M262 152 L360 160 L360 214 L300 214 Q282 214 276 196 Z" fill="#3E434C" stroke="#5A606A" stroke-width="2"/>
+        <rect x="270" y="150" width="90" height="6" rx="3" fill="#5A606A"/>
+        <line x1="20" y1="334" x2="360" y2="334" stroke="#5A606A" stroke-width="4"/>
+        <path d="M268 334 L318 316 L360 316" fill="none" stroke="#5A606A" stroke-width="4"/>
+        <!-- rails du siège -->
+        <rect x="110" y="322" width="140" height="6" rx="3" fill="#474C55"/>
+        <!-- pédale d'embrayage -->
+        <g id="pedal"><line id="pedArm" stroke="#9AA0A8" stroke-width="5" stroke-linecap="round"/><rect id="pedPad" x="-4" y="-9" width="8" height="18" rx="2" fill="#C9CCD1"/></g>
+        <!-- siège -->
+        <g id="seatG">
+          <rect id="seatBase" width="20" height="40" fill="#474C55"/>
+          <path id="cushion" fill="#5B6270" stroke="#2B2F36" stroke-width="1.5"/>
+          <path id="back" fill="#5B6270" stroke="#2B2F36" stroke-width="1.5"/>
+          <path id="rest" fill="#6B7381" stroke="#2B2F36" stroke-width="1.5"/>
+        </g>
+        <!-- conducteur -->
+        <g id="driver" stroke-linecap="round" stroke-linejoin="round">
+          <path id="legB" fill="none" stroke="#2F4C9E" stroke-width="15"/>
+          <path id="shoe" fill="#16181D"/>
+          <path id="torso" fill="none" stroke="#3D63C9" stroke-width="22"/>
+          <path id="arm" fill="none" stroke="#3D63C9" stroke-width="9"/>
+          <circle id="hand" r="5" fill="#E8B996"/>
+          <circle id="neck" r="5" fill="#E8B996"/>
+          <circle id="head" r="13" fill="#E8B996"/>
+          <path id="hair" fill="#5A3D2B"/>
+          <circle id="eye" r="1.8" fill="#16181D"/>
+        </g>
+        <!-- volant -->
+        <g id="wheelG"><line id="column" stroke="#7D838D" stroke-width="7" stroke-linecap="round"/><ellipse id="wheel" rx="7" ry="27" fill="none" stroke="#C9CCD1" stroke-width="6"/></g>
+        <!-- ceinture -->
+        <g id="belt" opacity="0"><path id="beltS" fill="none" stroke="#F2C230" stroke-width="5" stroke-linecap="round"/><path id="beltL" fill="none" stroke="#F2C230" stroke-width="5" stroke-linecap="round"/><circle id="beltA" r="4" fill="#9AA0A8"/></g>
+        <!-- repères -->
+        <g id="marks" fill="none" stroke-linecap="round"></g>
+      </g>
+      <!-- rétroviseurs -->
+      <g id="mirrors" opacity="0">
+        <rect x="0" y="0" width="360" height="380" fill="#2B2F36"/>
+        <text x="180" y="66" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="13" fill="#C9CCD1">Rétroviseur du milieu</text>
+        <g transform="translate(180 120)">
+          <rect x="-110" y="-38" width="220" height="76" rx="18" fill="#16181D" stroke="#9AA0A8" stroke-width="3"/>
+          <clipPath id="clipI"><rect x="-106" y="-34" width="212" height="68" rx="15"/></clipPath>
+          <g clip-path="url(#clipI)"><rect x="-120" y="-40" width="240" height="80" fill="#3A3F47"/>
+            <g id="rearWin"><path d="M-88 -26 L88 -26 L104 30 L-104 30 Z" fill="#8FB5D3"/><rect x="-104" y="22" width="208" height="8" fill="#6E7B86"/><path d="M-30 30 L-18 6 L18 6 L30 30 Z" fill="#5A606A"/></g></g>
+        </g>
+        <text x="92" y="214" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="13" fill="#C9CCD1">Rétro gauche</text>
+        <text x="268" y="214" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="13" fill="#C9CCD1">Rétro droit</text>
+        <g transform="translate(92 280)"><g id="mirL"></g></g>
+        <g transform="translate(268 280)"><g id="mirR"></g></g>
+      </g>
+      <g id="topB"><rect id="topR" x="8" y="8" width="344" height="32" rx="16" fill="#F4F1EA"/><text id="topT" x="180" y="29" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="14" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="ordre"><h2 style="font-size:20px;margin-bottom:6px">Les 7 réglages, dans l’ordre</h2>
+    <div class="key"><span class="n">1</span><div><b>Hauteur du siège</b> : je vois tout le tableau de bord et la route. Ma tête ne touche pas le plafond.</div></div>
+    <div class="key"><span class="n">2</span><div><b>Avancer ou reculer le siège</b> : j’enfonce l’embrayage à fond, le genou reste un peu plié. Le talon reste au plancher.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Le dossier</b> : les poignets se posent sur le haut du volant sans que les épaules décollent du dossier.</div></div>
+    <div class="key"><span class="n">4</span><div><b>L’appuie-tête</b> : le haut de l’appuie-tête arrive au niveau du haut de ma tête.</div></div>
+    <div class="key"><span class="n">5</span><div><b>Le volant</b> : je le monte ou je le descends, je le tire ou je le pousse. Je vois les compteurs, il ne touche pas mes jambes.</div></div>
+    <div class="key"><span class="n">6</span><div><b>Les rétroviseurs</b> : au milieu, je vois toute la vitre arrière. Sur les côtés, l’horizon au milieu et juste un petit bout de ma voiture.</div></div>
+    <div class="key"><span class="n">7</span><div><b>La ceinture</b> : sur l’épaule, pas sur le cou. Sur le bassin, pas sur le ventre. Bien tendue, pas tordue.</div></div>
+  </div>
+
+  <div class="card" id="avant"><h2 style="font-size:20px;margin-bottom:6px">Avant de monter, et pour sortir</h2>
+    <ul class="clean">
+      <li><b>Avant de monter</b> : je fais le tour de la voiture (pneus, rien dessous, rien derrière). Côté rue, je regarde derrière avant d’ouvrir la porte.</li>
+      <li><b>Avant de démarrer</b> : portes fermées, tout le monde attaché, rien qui traîne sur la plage arrière.</li>
+      <li><b>Pour sortir</b> : frein à main serré, vitesse passée, moteur coupé. Je regarde dans le rétro <b>et</b> par-dessus mon épaule (vélos !), puis j’ouvre doucement, avec la main droite.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
+    <ul class="clean"><li>Régler le siège en roulant</li><li>Être trop loin : la jambe est tendue, l’embrayage n’est pas enfoncé à fond</li><li>Être trop près : les genoux touchent le volant (danger avec l’airbag)</li><li>Dossier trop penché : je tiens le volant bras tendus</li><li>Appuie-tête trop bas : il ne protège plus la nuque</li><li>Ceinture sur le cou, sur le ventre, ou sous le bras</li><li>Ouvrir la porte sans regarder derrière</li></ul></div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « L’installation au poste de conduite en 7 étapes », chaîne YouTube École de Conduite Sabolienne. Il faut du réseau pour les voir.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs">Extrait de « L’installation au poste de conduite en 7 étapes » (École de Conduite Sabolienne). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script>
+(function () {
+  'use strict';
+  (function backlink() { // retour : liste des fiches ; ouverte depuis l'outil de l'enseignant (?o=1) : page précédente
+    const bl = document.getElementById('backlink');
+    bl.href = './'; bl.setAttribute('aria-label', 'Toutes les fiches');
+    if (new URLSearchParams(location.search).has('o')) bl.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+  })();
+  const $ = (id) => document.getElementById(id);
+  const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+  const NS = 'http://www.w3.org/2000/svg';
+  const RAD = Math.PI / 180;
+  const f1 = (n) => n.toFixed(1);
+  const P = (x, y) => f1(x) + ' ' + f1(y);
+
+  // ---------- réglages : valeurs de départ (mauvaises) et bonnes ----------
+  // sx : position du siège (x de la hanche) · sh : hauteur · ba : inclinaison du dossier (°) · hr : appuie-tête · wy, wx : volant
+  const GOOD = { sx: 196, sh: 14, ba: 16, hr: 14, wy: 180, wx: 248 };
+  const FOOT = [287, 300]; // pédale d'embrayage enfoncée à fond
+  const TH = 56, SH = 56, UA = 41, FA = 40; // cuisse, jambe, bras, avant-bras
+
+  function ik(A, B, l1, l2, bendUp) { // genou ou coude
+    const dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy), reach = l1 + l2;
+    if (d >= reach - .5) { const k = (reach - .5) / d; const E = [A[0] + dx * k, A[1] + dy * k]; return { J: [A[0] + dx * k * l1 / reach, A[1] + dy * k * l1 / reach], E, short: d - reach }; }
+    const a = Math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)), base = Math.atan2(dy, dx), s = bendUp ? -1 : 1;
+    return { J: [A[0] + l1 * Math.cos(base + s * a), A[1] + l1 * Math.sin(base + s * a)], E: B, short: 0, bend: Math.PI - Math.acos((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2)) };
+  }
+
+  function drawSide(c) {
+    const hip = [c.sx, 258 - c.sh];
+    // siège
+    const bd = [-Math.sin(c.ba * RAD), -Math.cos(c.ba * RAD)], bn = [-bd[1], bd[0]]; // direction du dossier, normale vers l'avant
+    $('seatBase').setAttribute('x', c.sx - 22); $('seatBase').setAttribute('y', 300 - c.sh * .2); $('seatBase').setAttribute('height', 24 + c.sh * .2); $('seatBase').setAttribute('width', 44);
+    const cy = hip[1] + 10;
+    $('cushion').setAttribute('d', `M${P(c.sx - 34, cy - 4)} Q${P(c.sx - 34, cy + 18)} ${P(c.sx - 14, cy + 18)} L${P(c.sx + 40, cy + 16)} Q${P(c.sx + 50, cy + 14)} ${P(c.sx + 46, cy + 2)} L${P(c.sx + 30, cy - 6)} Z`);
+    const b0 = [c.sx - 30, cy - 2], L = 92, w = 16;
+    const b1 = [b0[0] + bd[0] * L, b0[1] + bd[1] * L];
+    $('back').setAttribute('d', `M${P(b0[0] - bn[0] * w, b0[1] - bn[1] * w)} L${P(b1[0] - bn[0] * (w - 3), b1[1] - bn[1] * (w - 3))} Q${P(b1[0] + bd[0] * 6, b1[1] + bd[1] * 6)} ${P(b1[0] + bn[0] * 4, b1[1] + bn[1] * 4)} L${P(b0[0] + bn[0] * 6, b0[1] + bn[1] * 6)} Z`);
+    const r0 = [b1[0] + bd[0] * (c.hr - 6), b1[1] + bd[1] * (c.hr - 6)];
+    const rc = [r0[0] + bn[0] * 1, r0[1] + bn[1] * 1];
+    $('rest').setAttribute('d', `M${P(rc[0] - bn[0] * 10 - bd[0] * 2, rc[1] - bn[1] * 10 - bd[1] * 2)} L${P(rc[0] - bn[0] * 10 + bd[0] * 22, rc[1] - bn[1] * 10 + bd[1] * 22)} Q${P(rc[0] + bn[0] * 6 + bd[0] * 26, rc[1] + bn[1] * 6 + bd[1] * 26)} ${P(rc[0] + bn[0] * 6 + bd[0] * 12, rc[1] + bn[1] * 6 + bd[1] * 12)} L${P(rc[0] + bn[0] * 6 - bd[0] * 2, rc[1] + bn[1] * 6 - bd[1] * 2)} Z`);
+    const restTop = [rc[0] + bd[0] * 24, rc[1] + bd[1] * 24];
+    // corps : collé au dossier
+    const tb = [hip[0] + bn[0] * 2, hip[1]];
+    const sho = [b0[0] + bn[0] * 14 + bd[0] * 66, b0[1] + bn[1] * 14 + bd[1] * 66];
+    const lean = c.lean || 0; // épaules qui décollent
+    const S = [sho[0] + lean, sho[1] + lean * .2];
+    $('torso').setAttribute('d', `M${P(tb[0], tb[1])} L${P(S[0], S[1])}`);
+    const nk = [S[0] + bd[0] * 12 + 2, S[1] + bd[1] * 12];
+    const hd = [S[0] + bd[0] * 26 + 5 + lean * .3, S[1] + bd[1] * 26];
+    $('neck').setAttribute('cx', f1(nk[0])); $('neck').setAttribute('cy', f1(nk[1]));
+    $('head').setAttribute('cx', f1(hd[0])); $('head').setAttribute('cy', f1(hd[1]));
+    $('hair').setAttribute('d', `M${P(hd[0] - 13, hd[1] + 2)} A13 13 0 0 1 ${P(hd[0] + 11, hd[1] - 7)} Q${P(hd[0], hd[1] - 6)} ${P(hd[0] - 6, hd[1] + 4)} Z`);
+    const eye = [hd[0] + 7, hd[1] - 1]; $('eye').setAttribute('cx', f1(eye[0])); $('eye').setAttribute('cy', f1(eye[1]));
+    // jambe vers la pédale
+    const lg = ik(hip, FOOT, TH, SH, true);
+    const ft = lg.E;
+    $('legB').setAttribute('d', `M${P(hip[0], hip[1])} L${P(lg.J[0], lg.J[1])} L${P(ft[0], ft[1])}`);
+    $('shoe').setAttribute('d', `M${P(ft[0] - 12, ft[1] + 8)} L${P(ft[0] + 2, ft[1] - 6)} L${P(ft[0] + 8, ft[1] - 4)} L${P(ft[0] - 4, ft[1] + 12)} Z`);
+    // pédale : enfoncée seulement si le pied l'atteint
+    const pv = [300, 236], pressT = lg.short > 2 ? .35 : 1;
+    const pad = [lerp(306, FOOT[0] + 4, pressT), lerp(296, FOOT[1] + 2, pressT)];
+    $('pedArm').setAttribute('x1', pv[0]); $('pedArm').setAttribute('y1', pv[1]); $('pedArm').setAttribute('x2', f1(pad[0])); $('pedArm').setAttribute('y2', f1(pad[1]));
+    $('pedPad').setAttribute('transform', `translate(${P(pad[0], pad[1])}) rotate(-25)`);
+    // volant
+    const W = [c.wx, c.wy];
+    $('column').setAttribute('x1', f1(W[0] + 4)); $('column').setAttribute('y1', f1(W[1] + 2)); $('column').setAttribute('x2', 296); $('column').setAttribute('y2', f1(W[1] + 26));
+    $('wheel').setAttribute('transform', `translate(${P(W[0], W[1])}) rotate(-22)`);
+    // bras : main à 9 h 15 (côté du volant) ou en haut du volant (test du dossier)
+    const Wtop = [W[0] - 10, W[1] - 25], Wside = [W[0] - 5, W[1] + 2];
+    const tgt = c.top ? Wtop : Wside;
+    const ar = ik(S, tgt, UA, FA, false);
+    $('arm').setAttribute('d', `M${P(S[0], S[1])} L${P(ar.J[0], ar.J[1])} L${P(ar.E[0], ar.E[1])}`);
+    $('hand').setAttribute('cx', f1(ar.E[0])); $('hand').setAttribute('cy', f1(ar.E[1]));
+    return { hip, S, hd, eye, restTop, lg, ar, W, Wtop, nk };
+  }
+
+  // repères visuels par étape
+  function marks(html) { $('marks').innerHTML = html; }
+  const ok = '#5CC27A', ko = '#E5484D';
+
+  const STEPS = [
+    { id: 'hauteur', k: '1. Hauteur', d: 5200, t: '1. La hauteur du siège', s: 'Je monte ou je descends le siège. Je dois voir tout le tableau de bord et loin sur la route. Ma tête ne touche pas le plafond.',
+      f: (p) => { const q = ease(seg(p, .3, .75)); return { c: { ...GOOD, sh: lerp(-8, GOOD.sh, q) }, k: 'h', q }; } },
+    { id: 'profondeur', k: '2. Siège', d: 5600, t: '2. Avancer ou reculer le siège', s: 'J’enfonce l’embrayage à fond avec le pied gauche. Le genou doit rester un peu plié et le talon au plancher. Trop loin, la jambe est tendue et la pédale ne descend pas à fond.',
+      f: (p) => { const q = ease(seg(p, .3, .75)); return { c: { ...GOOD, sx: lerp(150, GOOD.sx, q) }, k: 'p', q }; } },
+    { id: 'dossier', k: '3. Dossier', d: 5600, t: '3. Le dossier', s: 'Je pose les poignets sur le haut du volant. Mes épaules restent collées au dossier. Si je dois les décoller, je redresse le dossier.',
+      f: (p) => { const q = ease(seg(p, .3, .75)); return { c: { ...GOOD, ba: lerp(34, GOOD.ba, q), top: true }, k: 'd', q }; } },
+    { id: 'appuie', k: '4. Appuie-tête', d: 5000, t: '4. L’appuie-tête', s: 'Le haut de l’appuie-tête arrive au niveau du haut de ma tête. Trop bas, il ne protège plus ma nuque en cas de choc par l’arrière.',
+      f: (p) => { const q = ease(seg(p, .3, .75)); return { c: { ...GOOD, hr: lerp(-6, GOOD.hr, q) }, k: 'a', q }; } },
+    { id: 'volant', k: '5. Volant', d: 5200, t: '5. Le volant', s: 'Je règle sa hauteur et sa distance avec la manette sous le volant. Je vois les compteurs, il ne touche pas mes jambes, mes bras restent un peu pliés.',
+      f: (p) => { const q = ease(seg(p, .3, .75)); return { c: { ...GOOD, wy: lerp(214, GOOD.wy, q), wx: lerp(236, GOOD.wx, q) }, k: 'v', q }; } },
+    { id: 'retros', k: '6. Rétros', d: 6500, t: '6. Les rétroviseurs', s: 'Au milieu : je vois toute la vitre arrière. Sur les côtés : l’horizon au milieu du rétro, et juste un petit bout de ma voiture sur le bord.',
+      f: (p) => ({ c: GOOD, k: 'r', q: ease(seg(p, .25, .7)) }) },
+    { id: 'ceinture', k: '7. Ceinture', d: 6000, t: '7. La ceinture', s: 'Elle passe sur le milieu de l’épaule, pas sur le cou, et sur le bassin, pas sur le ventre. Je la tire pour qu’elle soit bien tendue, sans être tordue.',
+      f: (p) => ({ c: GOOD, k: 'c', q: ease(seg(p, .3, .75)) }) },
+    { id: 'pret', k: '✓ Prêt', d: 4000, t: 'Tout est réglé', s: 'Siège, dossier, appuie-tête, volant, rétros, ceinture : je suis prêt à démarrer. Toujours dans cet ordre, et jamais en roulant.',
+      f: () => ({ c: GOOD, k: 'ok', q: 1 }) }
+  ];
+
+  function mirrorSide(el, q, left) {
+    // horizon : trop haut (on voit le ciel) puis au milieu ; bord de la voiture : trop large puis fin
+    const hz = lerp(-34, 0, q), car = lerp(40, 14, q), sx = left ? 1 : -1;
+    const edge = left ? 60 - car : -60;
+    el.innerHTML = `<clipPath id="cl${left ? 'L' : 'R'}"><rect x="-60" y="-42" width="120" height="84" rx="14"/></clipPath>
+      <rect x="-64" y="-46" width="128" height="92" rx="17" fill="#16181D" stroke="#9AA0A8" stroke-width="3"/>
+      <g clip-path="url(#cl${left ? 'L' : 'R'})">
+        <rect x="-60" y="-42" width="120" height="${f1(42 + hz)}" fill="#8FB5D3"/>
+        <rect x="-60" y="${f1(hz)}" width="120" height="${f1(42 - hz)}" fill="#5A606A"/>
+        <path d="M${left ? -60 : 60} ${f1(hz + 42)} L${f1(sx * 6)} ${f1(hz)} L${f1(sx * 14)} ${f1(hz)} L${left ? -20 : 20} ${f1(hz + 42)} Z" fill="#7D838D"/>
+        <rect x="${f1(edge)}" y="-42" width="${f1(car)}" height="84" fill="#1F4FD1"/>
+        <line x1="-60" y1="0" x2="60" y2="0" stroke="#F2C230" stroke-width="1.5" stroke-dasharray="4 4" opacity="${q > .95 ? 1 : 0}"/>
+      </g>`;
+  }
+
+  function draw(st, p) {
+    const r = st.f(p), c = r.c, k = r.k, q = r.q;
+    const showM = k === 'r';
+    $('mirrors').setAttribute('opacity', showM ? 1 : 0);
+    // décollement des épaules quand le dossier est trop penché
+    if (k === 'd') { const t = drawSide({ ...c, lean: 0 }); const need = Math.max(0, Math.hypot(t.Wtop[0] - t.S[0], t.Wtop[1] - t.S[1]) - (UA + FA) - 1); c.lean = Math.min(need, 22); }
+    const g = drawSide(c);
+    let top = '', good = q > .95, m = '';
+    if (k === 'h') {
+      const D = [276, 152]; const vis = g.eye[1] < 170;
+      const dx = D[0] - g.eye[0], dy = D[1] - g.eye[1], ex = 360, ey = g.eye[1] + dy / dx * (ex - g.eye[0]);
+      m = `<line x1="${f1(g.eye[0])}" y1="${f1(g.eye[1])}" x2="${f1(vis ? ex : D[0])}" y2="${f1(vis ? ey : D[1])}" stroke="${vis ? ok : ko}" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+      top = vis ? 'Je vois la route et les compteurs' : 'Trop bas : je ne vois pas assez';
+      good = vis;
+    } else if (k === 'p') {
+      const sh = g.lg.short; good = sh <= 2 && g.lg.bend > .25;
+      top = sh > 2 ? 'Trop loin : jambe tendue, pédale pas à fond' : 'Bien : genou un peu plié, pédale à fond';
+      m = `<circle cx="${f1(g.lg.J[0])}" cy="${f1(g.lg.J[1])}" r="9" stroke="${good ? ok : ko}" stroke-width="2.5"/>`;
+    } else if (k === 'd') {
+      good = (c.lean || 0) < 1;
+      top = good ? 'Poignets sur le volant, épaules collées' : 'Trop penché : les épaules décollent';
+      m = `<circle cx="${f1(g.S[0] - 6)}" cy="${f1(g.S[1])}" r="12" stroke="${good ? ok : ko}" stroke-width="2.5"/>`;
+    } else if (k === 'a') {
+      const headTop = g.hd[1] - 13; good = g.restTop[1] <= headTop + 4;
+      top = good ? 'Le haut de l’appuie-tête = le haut de la tête' : 'Trop bas : la nuque n’est pas protégée';
+      m = `<line x1="${f1(g.hd[0] - 40)}" y1="${f1(headTop)}" x2="${f1(g.hd[0] + 20)}" y2="${f1(headTop)}" stroke="${good ? ok : ko}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    } else if (k === 'v') {
+      good = q > .95; top = good ? 'Je vois les compteurs, les jambes sont libres' : 'Trop bas : il touche les jambes';
+      m = `<circle cx="${f1(g.W[0])}" cy="${f1(g.W[1])}" r="32" stroke="${good ? ok : ko}" stroke-width="2.5"/>`;
+    } else if (k === 'r') {
+      const tilt = lerp(28, 0, q), dy = lerp(-14, 0, q);
+      $('rearWin').setAttribute('transform', `translate(${f1(tilt)} ${f1(dy)})`);
+      mirrorSide($('mirL'), q, true); mirrorSide($('mirR'), q, false);
+      top = good ? 'Bien réglés' : 'Pas réglés : je règle chaque rétro';
+    } else if (k === 'c') {
+      const B = [g.S[0] - 22, g.S[1] - 34], buck = [g.hip[0] + 10, g.hip[1] - 2];
+      const shoulderPt = [lerp(g.nk[0] + 1, g.S[0] + 4, q), lerp(g.nk[1] - 2, g.S[1] - 2, q)];
+      const lapY = lerp(-20, 0, q);
+      $('beltS').setAttribute('d', `M${P(B[0], B[1])} Q${P(shoulderPt[0] - 6, shoulderPt[1] - 4)} ${P(shoulderPt[0], shoulderPt[1])} L${P(buck[0], buck[1] + lapY * .3)}`);
+      $('beltL').setAttribute('d', `M${P(g.hip[0] - 22, g.hip[1] + 4 + lapY)} L${P(buck[0] + 14, buck[1] + lapY)}`);
+      $('beltA').setAttribute('cx', f1(B[0])); $('beltA').setAttribute('cy', f1(B[1]));
+      top = good ? 'Sur l’épaule et sur le bassin' : 'Mal mise : sur le cou et sur le ventre';
+    } else { top = 'Prêt à démarrer'; good = true; }
+    $('belt').setAttribute('opacity', k === 'c' || k === 'ok' ? 1 : 0);
+    if (k === 'ok') { const B = [g.S[0] - 22, g.S[1] - 34], buck = [g.hip[0] + 10, g.hip[1] - 2];
+      $('beltS').setAttribute('d', `M${P(B[0], B[1])} Q${P(g.S[0] - 2, g.S[1] - 6)} ${P(g.S[0] + 4, g.S[1] - 2)} L${P(buck[0], buck[1])}`);
+      $('beltL').setAttribute('d', `M${P(g.hip[0] - 22, g.hip[1] + 4)} L${P(buck[0] + 14, buck[1])}`); $('beltA').setAttribute('cx', f1(B[0])); $('beltA').setAttribute('cy', f1(B[1])); }
+    marks(m);
+    $('topT').textContent = top; $('topR').setAttribute('fill', good ? '#DDF1E1' : '#FCE1E1');
+    $('capT').textContent = st.t; $('capS').textContent = st.s;
+  }
+
+  // ---------- extraits vidéo (secondes) : « L'installation au poste de conduite en 7 étapes » ----------
+  const VID = 'ulwNvwQb0D4';
+  const CLIPS = { hauteur: [6, 28, 'La hauteur du siège'], profondeur: [27, 55, 'Avancer ou reculer le siège'], dossier: [54, 70, 'Le dossier'], appuie: [70, 92, 'L’appuie-tête'],
+    volant: [91, 108, 'Le volant'], retros: [108, 149, 'Les rétroviseurs'], ceinture: [148, 179, 'La ceinture'], pret: [0, 180, 'Les 7 réglages en entier'] };
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+
+  let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, vidPaused = false;
+  const stepsEl = $('steps');
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return;
+    $('vT').textContent = c[2];
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VID}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
+  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = (STEPS[idx].id === 'pret' ? '▶ Revoir les 7 réglages en vidéo · ' : '▶ Voir en vidéo · ') + dur(c); }
+
+  STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
+  function loop(now) {
+    const st = STEPS[idx];
+    if (!paused) { let p = (now - t0) / st.d; if (p >= 1 + 1500 / st.d) { t0 = now; p = 0; } draw(st, Math.min(1, p)); }
+    else draw(st, Math.min(1, (pauseAt - t0) / st.d));
+    requestAnimationFrame(loop);
+  }
+  $('play').addEventListener('click', () => {
+    if (paused) { t0 += performance.now() - pauseAt; paused = false; $('play').textContent = '⏸ Pause'; }
+    else { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  });
+  $('prev').addEventListener('click', () => go(Math.max(0, idx - 1)));
+  $('next').addEventListener('click', () => go((idx + 1) % STEPS.length));
+  function fromHash() {
+    const h = location.hash.replace('#', ''); const i = STEPS.findIndex((s) => s.id === h);
+    go(i >= 0 ? i : 0); if (i < 0 && h && $(h)) setTimeout(() => $(h).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+  window.addEventListener('hashchange', fromHash); fromHash();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

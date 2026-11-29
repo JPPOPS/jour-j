@@ -35,6 +35,17 @@
   .chap button{min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;color:var(--ink2);line-height:1.15;padding:4px 8px}
   .chap button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
   .steps.n2{grid-template-columns:1fr 1fr}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:44px;font-size:14px;padding:0 10px}
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
 </style>
 </head>
 <body>
@@ -144,6 +155,7 @@
   </div>
 
   <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
   <div class="steps" id="steps"></div>
   <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
   <button class="btn btn-primary" id="nextChap"></button>
@@ -168,6 +180,31 @@
       <li><b>Trop haut</b> : le moteur crie. Je monte une vitesse.</li>
       <li>Pour monter une vitesse : vers <b>2&nbsp;000 à 2&nbsp;500</b> tours en essence, <b>1&nbsp;500 à 2&nbsp;000</b> en diesel. Ça change un peu selon la voiture.</li>
     </ul>
+    <button class="btn btn-light vbtn" data-clip="regimes" style="width:100%;margin-top:10px">▶ En vidéo : sous-régime et sur-régime</button>
+  </div>
+
+  <div class="card" id="auralenti"><h2 style="font-size:20px;margin-bottom:6px">Le ralenti moteur</h2>
+    <p style="margin:0 0 8px;line-height:1.5">Quand je <b>lève le pied de l’accélérateur</b>, le moteur ne s’arrête pas : il tourne tout seul, doucement, vers <b>800 à 900 tours</b>. C’est le <b>ralenti</b>.</p>
+    <ul class="clean">
+      <li><b>À l’arrêt</b> : le moteur tourne au ralenti, la voiture ne bouge pas.</li>
+      <li><b>En 1re, embrayage relâché</b> : le ralenti fait avancer la voiture tout seul, à pas d’homme (environ 7 à 10 km/h). C’est la « 1re roulante ».</li>
+      <li><b>En 2e, en 3e</b> : pied levé, la voiture roule un peu plus vite, toujours sans accélérer.</li>
+      <li><b>Je ne cale pas</b> en levant le pied. Je cale si je freine jusqu’à l’arrêt sans débrayer, ou si je lâche l’embrayage d’un coup.</li>
+      <li><b>J’ai calé ?</b> Je regarde le compte-tours : à <b>0</b>, le moteur est arrêté. Vers <b>800</b>, il tourne au ralenti.</li>
+    </ul>
+    <div class="vgrid"><button class="btn btn-light vbtn" data-clip="arret">▶ Le ralenti à l’arrêt</button><button class="btn btn-light vbtn" data-clip="roulante">▶ La 1re roulante</button><button class="btn btn-light vbtn" data-clip="deuxieme">▶ En 2e aussi</button><button class="btn btn-light vbtn" data-clip="etroit">▶ Tourner en 1re roulante</button><button class="btn btn-light vbtn" data-clip="pascaler">▶ Je ne cale pas</button><button class="btn btn-light vbtn" data-clip="compte">▶ Ai-je calé ?</button></div>
+  </div>
+
+  <div class="card" id="aurlente"><h2 style="font-size:20px;margin-bottom:6px">L’allure lente</h2>
+    <p style="margin:0 0 8px;line-height:1.5">Le ralenti en 1re, c’est environ 7 à 10 km/h. Pour aller <b>encore plus doucement</b>, je ne freine pas sans arrêt : je joue avec <b>l’embrayage</b>, autour du point de patinage.</p>
+    <ul class="clean">
+      <li><b>Quand ?</b> Dans un bouchon, en manœuvre (créneau, bataille, demi-tour), en arrivant à un cédez-le-passage ou à un rond-point.</li>
+      <li><b>J’appuie un peu</b> sur l’embrayage : la voiture ralentit. <b>Je relâche un peu</b> : elle avance plus vite. Des petits mouvements, au millimètre.</li>
+      <li>Le pied droit reste <b>levé</b> sur le plat. En montée, j’accélère un tout petit peu pour donner de la force.</li>
+      <li>Pour m’arrêter : j’appuie l’embrayage à fond et je freine.</li>
+      <li><b>Pour m’entraîner</b> : sur une petite pente tranquille, je tiens la voiture immobile avec l’embrayage, puis je vais d’un repère à l’autre (un arbre, un poteau) sans toucher au frein.</li>
+    </ul>
+    <div class="vgrid"><button class="btn btn-light vbtn" data-clip="lquand">▶ Quand rouler très lentement</button><button class="btn btn-light vbtn" data-clip="lexo1">▶ Exercice : tenir la voiture</button><button class="btn btn-light vbtn" data-clip="lexo2">▶ Exercice : d’un repère à l’autre</button><button class="btn btn-light vbtn" data-clip="lvrai">▶ En vrai : intersection en côte</button></div>
   </div>
 
   <div class="card" id="frein"><h2 style="font-size:20px;margin-bottom:8px">Frein moteur ou roue libre ?</h2>
@@ -179,7 +216,9 @@
       <li>Le frein moteur sert en descente, avant un virage, avant un carrefour. Pour qu’il freine plus, je descends une vitesse, en freinant d’abord (voir « Ralentir et s’arrêter »).</li>
       <li>J’enfonce l’embrayage <b>quelques mètres avant de m’arrêter</b> (plus tôt si je roule plus vite), avant que le moteur tremble. S’il tremble déjà, c’était un peu tard.</li>
       <li>Jamais de point mort en descente.</li>
+      <li>Attention à ne pas descendre <b>trop</b> de vitesses d’un coup : le frein moteur retient très fort, ça secoue et ça surprend celui qui me suit.</li>
     </ul>
+    <div class="vgrid"><button class="btn btn-light vbtn" data-clip="fmpuiss">▶ Petite vitesse = plus de force</button><button class="btn btn-light vbtn" data-clip="fmdesc">▶ En descente : rétrograder</button><button class="btn btn-light vbtn" data-clip="fmerreur">▶ Erreur : la vitesse trop basse</button><button class="btn btn-light vbtn" data-clip="fmeco">▶ Moins d’usure des freins</button></div>
   </div>
 
   <div class="card" id="ralentir"><h2 style="font-size:20px;margin-bottom:6px">Ralentir et s’arrêter</h2>
@@ -236,8 +275,14 @@
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
     <ul class="clean"><li>Lâcher l’embrayage d’un coup : la voiture saute ou cale</li><li>Bouger le pied gauche au point de patinage</li><li>Laisser le pied sur l’embrayage en roulant</li><li>Enfoncer l’embrayage trop tôt avant de s’arrêter (roue libre), ou trop tard (le moteur tremble)</li><li>Rouler avec le moteur trop bas : il tremble</li><li>Freiner jusqu’à l’arrêt sans embrayage : on cale</li><li>Descendre une vitesse trop vite : le moteur crie et la voiture secoue</li><li>Regarder le levier</li></ul></div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « C’est quoi le ralenti moteur ? », chaîne YouTube Antoine Permis-Conseils ; « L’intérêt du point de patinage et le maîtriser », chaîne YouTube Secret Passion Conduite ; « Le frein moteur », chaîne YouTube OBjectif Permis ; « Utiliser la boîte de vitesses », chaîne YouTube L’AS de la route. Il faut du réseau pour les voir.</p>
 </main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs">Extrait de <span id="vs">« C’est quoi le ralenti moteur ? » (Antoine Permis-Conseils)</span>. La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
 <script>
 (function () {
   'use strict';
@@ -317,8 +362,17 @@
         return { c, g, rpm, v, b: v * R1, gear: '1', flow: touch > 0 ? 'slip' : 'cut', ft: touch > 0 ? 'Les disques se touchent : ça avance' : 'Les disques sont encore séparés' }; } },
     { id: 'embrayer', k: 'Embrayage relâché', d: 4400, t: 'Je relâche l’embrayage', s: 'La voiture roule. Je relève la pédale jusqu’au bout, doucement. Les disques sont collés : tout tourne ensemble.',
       f: (p) => { const q = ease(p), v = lerp(6, 12, q); return { c: lerp(.5, 1, q), g: lerp(.18, .25, q), rpm: lerp(1100, 12 * R1, q), v, b: v * R1, gear: '1', flow: 'fwd', ft: 'Le moteur fait tourner les roues' }; } },
+    { id: 'ralenti', k: 'Le ralenti', d: 5600, t: 'Je lève le pied : le ralenti', s: 'En 1re, embrayage relâché, je lève le pied droit. Je ne cale pas : le moteur tourne tout seul vers 800 tours (le ralenti) et fait avancer la voiture à pas d’homme.',
+      f: (p) => { const q = ease(seg(p, 0, .35)), g = lerp(.25, 0, q), rpm = lerp(12 * R1, 850, q) + (q >= 1 ? Math.sin(p * 40) * 12 : 0), v = rpm / R1; return { c: 1, g, rpm, v, b: rpm, gear: '1', flow: 'fwd', ft: q < 1 ? 'Je lève le pied droit…' : 'Pied levé : le ralenti fait avancer la voiture' }; } },
+    { id: 'lente', k: 'L’allure lente', d: 7600, t: 'L’allure lente : plus lent que le ralenti', s: 'Pour aller encore plus doucement (bouchon, manœuvre, intersection) : je joue avec l’embrayage autour du point de patinage. J’appuie un peu : plus lent. Je relâche un peu : plus vite. Le pied droit ne bouge pas.',
+      f: (p) => { const w = Math.sin(seg(p, .15, .95) * Math.PI * 3), c = p < .15 ? lerp(1, .56, ease(seg(p, 0, .15))) : .56 + .05 * w, v = p < .15 ? lerp(6.8, 4, ease(seg(p, 0, .15))) : 3.6 + 2 * w;
+        return { c, g: 0, rpm: 820 + 30 * Math.abs(w), v, b: v * R1, gear: '1', flow: 'slip', ft: p < .15 ? 'J’appuie un peu sur l’embrayage…' : (w > .2 ? 'Je relâche un peu : plus vite' : (w < -.2 ? 'J’appuie un peu : plus lent' : 'Je tiens la pédale')) }; } },
     { id: 'regime', k: 'J’accélère', d: 5200, t: 'Le régime moteur', s: 'J’accélère : le moteur tourne plus vite (l’aiguille monte), et la voiture va plus vite. Écoute : le bruit monte aussi.',
       f: (p) => { const q = ease(p), rpm = lerp(1500, 2800, q), v = rpm / R1; return { c: 1, g: lerp(.25, .7, q), rpm, v, b: rpm, gear: '1', flow: 'fwd', ft: 'L’aiguille monte : le moteur tourne vite' }; } },
+    { id: 'sousregime', k: 'Sous-régime', d: 5600, t: 'Erreur : le sous-régime', s: 'Je roule à 20 km/h en 3e : la vitesse est trop haute pour ce que je fais. Le moteur tourne trop lentement, il tremble et fait un bruit sourd. Même en accélérant fort, il n’avance presque pas. Je descends une vitesse.',
+      f: (p) => { const g = .7 * Math.min(1, p / .2), v = 21 - 2 * Math.min(1, p / .6) + Math.sin(p * 60) * .3, rpm = v * R3 + Math.sin(p * 90) * 25; return { c: 1, g, rpm, v, b: rpm, gear: '3', flow: 'fwd', ft: 'Le moteur tremble : il peine', bad: true, shake: true }; } },
+    { id: 'surregime', k: 'Sur-régime', d: 5200, t: 'Erreur : le sur-régime', s: 'Je reste en 1re et j’accélère encore : l’aiguille monte très haut, le moteur crie. Je ne vais pas plus vite pour autant, je consomme et j’use le moteur. Il est grand temps de passer la vitesse suivante.',
+      f: (p) => { const q = Math.min(1, p / .7), rpm = 2400 + 2300 * q, v = rpm / R1; return { c: 1, g: .5 + .45 * q, rpm, v, b: rpm, gear: '1', flow: 'fwd', ft: q > .5 ? 'Le moteur crie : je passe la vitesse suivante' : 'J’accélère encore en 1re…', bad: q > .5 }; } },
     { id: 'passer2', k: 'Je passe la 2e', d: 8000, t: 'Je passe la 2e', s: 'Le moteur tourne vite : embrayage enfoncé, 2e. Je remonte l’embrayage avec une pause quand les disques se touchent : le moteur s’accroche aux roues. Puis je finis de relâcher en accélérant : l’aiguille est plus basse qu’en 1re.',
       f: (p) => { const v = 22.4; let c, g = 0, gear, rpm, flow, ft, pause = false, emb;
         if (p < .2) { c = 1 - ease(seg(p, 0, .2)); gear = '1'; rpm = lerp(2800, 2400, seg(p, 0, .2)); flow = c > .9 ? 'fwd' : 'cut'; ft = 'Embrayage enfoncé'; }
@@ -355,8 +409,8 @@
   const STEP_BY = Object.fromEntries(STEPS.map((x) => [x.id, x]));
   const CHAP = [
     { id: 'pieces', t: '1. Les pièces', i: 'Comment le moteur fait tourner les roues.', steps: ['', 'relie', 'coupe'], small: true },
-    { id: 'demarrer', t: '2. Démarrer', i: 'Partir sans caler : le point de patinage.', steps: ['debrayer', 'patinage', 'embrayer', 'calage'], noBrake: true },
-    { id: 'vitesse', t: '3. Le moteur tourne vite', i: 'Le compte-tours : quand passer la vitesse suivante.', steps: ['regime', 'passer2'], noBrake: true },
+    { id: 'demarrer', t: '2. Démarrer', i: 'Partir sans caler : le point de patinage.', steps: ['debrayer', 'patinage', 'embrayer', 'ralenti', 'lente', 'calage'], noBrake: true },
+    { id: 'vitesse', t: '3. Le moteur tourne vite', i: 'Le compte-tours : quand passer la vitesse suivante.', steps: ['regime', 'passer2', 'sousregime', 'surregime'], noBrake: true },
     { id: 'ralentir', t: '4. Ralentir', i: 'Le moteur qui freine, la pédale de frein, et le piège de la roue libre.', steps: ['freinmoteur', 'retrograder', 'arret', 'rouelibre'] }
   ];
   let ch = CHAP[0], LIST = [];
@@ -376,7 +430,34 @@
   }
   let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, last = performance.now();
   const ph = { e: 0, b: 0, w: 0 };
-  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; }
+  // extraits vidéo (secondes) : « C'est quoi le ralenti moteur ? », Antoine Permis-Conseils
+  const VID = '4SadJpPfcEA', VID2 = 'iHfp8q8XebE', VID3 = 'kgWI6MgbkPA';
+  const VNAME = { '4SadJpPfcEA': '« C’est quoi le ralenti moteur ? » (Antoine Permis-Conseils)', iHfp8q8XebE: '« L’intérêt du point de patinage et le maîtriser » (Secret Passion Conduite)', kgWI6MgbkPA: '« Le frein moteur » (OBjectif Permis)', k2nXaQ2Aw8g: '« Utiliser la boîte de vitesses » (L’AS de la route)' };
+  const CLIPS = { regimes: [137, 189, 'Sous-régime et sur-régime', 'k2nXaQ2Aw8g'], fmpuiss: [56, 121, 'Petite vitesse = plus de force', VID3], fmdesc: [121, 201, 'En descente : rétrograder pour ralentir', VID3], fmretro: [209, 223, 'Je freine, je rétrograde, j’accompagne l’embrayage', VID3],
+    fmerreur: [232, 257, 'Erreur : une vitesse trop basse', VID3], fmeco: [257, 273, 'Moins d’usure des freins', VID3], lquand: [28, 76, 'Quand rouler très lentement', VID2], lexo1: [109, 178, 'Exercice : tenir la voiture avec l’embrayage', VID2], lexo2: [186, 256, 'Exercice : d’un repère à l’autre', VID2],
+    lvrai: [288, 330, 'En vrai : intersection en côte', VID2], lresume: [337, 379, 'L’allure lente : pour résumer', VID2], arret: [18, 75, 'Le ralenti à l’arrêt'], roulante: [160, 216, 'La 1re roulante'], deuxieme: [216, 274, 'Au ralenti en 2e'], etroit: [274, 390, 'Tourner en 1re roulante'],
+    pascaler: [390, 466, 'Pied levé, je ne cale pas'], compte: [582, 633, 'Ai-je calé ? Le compte-tours'], lever: [642, 698, 'Lever le pied pour ralentir'] };
+  const STEPCLIP = { ralenti: 'roulante', lente: 'lresume', calage: 'pascaler', embrayer: 'roulante', freinmoteur: 'fmdesc', retrograder: 'fmretro', sousregime: 'regimes', surregime: 'regimes', regime: 'regimes' };
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+  let vidPaused = false;
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return;
+    $('vT').textContent = c[2];
+    const vid = c[3] || VID; $('vs').textContent = VNAME[vid];
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${vid}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  document.querySelectorAll('[data-clip]').forEach((b) => b.addEventListener('click', () => openClip(b.dataset.clip)));
+  const curClip = () => STEPCLIP[LIST[idx] && LIST[idx].id];
+  $('vid').addEventListener('click', () => openClip(curClip()));
+  function showVid() { const c = CLIPS[curClip()]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); }
 
   function draw(p, dt) {
     const st = LIST[idx], s = st.f(Math.max(0, Math.min(1, p)));
@@ -414,7 +495,7 @@
     const emb = s.flow === 'back' ? (s.gear === '1' || s.gear === '2' ? 1 : .5) : 0;
     $('emb').setAttribute('opacity', emb * (s.emb == null ? 1 : s.emb));
     $('emb').setAttribute('transform', `rotate(${(-ph.w * 120) % 360})`);
-    const shake = s.rpm > 0 && s.rpm < 750 ? Math.sin(performance.now() / 30) * 3 : 0;
+    const shake = s.rpm > 0 && (s.rpm < 750 || s.shake) ? Math.sin(performance.now() / 30) * 3 : 0;
     $('needle').setAttribute('transform', `rotate(${ang(Math.max(0, s.rpm)) + shake})`);
     $('rpmT').textContent = String(Math.round(s.rpm / 50) * 50);
     $('spdT').textContent = Math.round(s.v) + ' km/h';

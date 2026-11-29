@@ -25,6 +25,16 @@
   ul.clean{margin:0;padding-left:20px;line-height:1.55}
   ul.clean li{margin:4px 0}
   .zonetag{font-family:'Atkinson Hyperlegible',sans-serif;font-weight:700;font-size:13px}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:46px;font-size:15px;margin-top:10px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
 </style>
 </head>
 <body>
@@ -124,6 +134,7 @@
   <div class="legend2"><span><i style="background:#F2C230"></i>je regarde</span><span><i style="background:#5CC27A"></i>coin de l’œil et rétro du milieu</span><span><i style="background:#A8E0B5"></i>rétros des côtés</span><span><i style="background:#E5484D"></i>je ne vois pas</span><span><i style="background:#9AA0A8"></i>voiture d’en face</span></div>
 
   <div class="caption" id="cap" aria-live="polite"><b id="capT">Situation</b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
   <div class="steps" id="steps"></div>
   <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
 
@@ -131,11 +142,14 @@
     <div class="key"><span class="n">1</span><div><b>Vérifier</b> : rétro du milieu, rétro du côté où je vais, puis coup d’œil sur l’épaule. Pas libre ? J’attends.</div></div>
     <div class="key"><span class="n">2</span><div><b>Informer</b> : seulement quand c’est libre, je mets le clignotant. Puis <b>un dernier coup d’œil</b> à l’épaule juste avant de bouger.</div></div>
     <div class="key"><span class="n">3</span><div><b>Faire</b> : je bouge doucement. Puis j’arrête le clignotant.</div></div>
+    <p style="margin:8px 0 0;line-height:1.5"><b>Toujours dans le même ordre</b> : rétro du milieu, rétro du côté, puis l’épaule. Le rétro d’abord : il voit loin, je repère la voiture qui arrive vite et je la suis jusqu’à l’épaule.</p>
+    <button class="btn btn-light vbtn" data-clip="ordre">▶ En vidéo : pourquoi cet ordre</button>
   </div>
 
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Pourquoi tourner la tête ?</h2>
     <p style="margin:0 0 8px;line-height:1.5">Le <b>centre de ton œil</b> voit les détails, mais il voit petit. Le <b>coin de ton œil</b> voit flou, mais il <b>repère tout ce qui bouge</b>.</p>
     <p style="margin:0;line-height:1.5">Les rétros ne montrent pas tout. Il reste une zone cachée : l’<b>angle mort</b>. Un petit coup d’œil sur l’épaule suffit : le coin de ton œil voit si quelque chose bouge.</p>
+    <button class="btn btn-light vbtn" data-clip="tete">▶ En vidéo : tourner la tête</button>
   </div>
 
   <div class="card" id="champ"><h2 style="font-size:20px;margin-bottom:8px">Plus je vais vite, moins je vois sur les côtés</h2>
@@ -162,11 +176,13 @@
       <text x="280.0" y="170" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="14" fill="#16181D">130 km/h</text></g></svg>
     <p style="margin:8px 0 0;line-height:1.5">En vert, ce que je vois. En rouge, ce qui m’échappe. À 130 km/h, je ne vois presque plus les côtés : c’est l’<b>effet tunnel</b>. Raison de plus pour tourner la tête avant de bouger.</p>
     <p class="small muted" style="margin:6px 0 0">Valeurs indicatives : elles varient un peu selon les sources.</p>
+    <button class="btn btn-light vbtn" data-clip="champ">▶ En vidéo : vision et champ visuel</button>
   </div>
 
   <div class="card"><h2 style="font-size:20px;margin-bottom:8px">Ce que voit le conducteur</h2>
     <svg id="map" viewBox="0 0 320 320" role="img" aria-label="Vue de dessus : vision centrale en jaune vers l'avant, vision périphérique en vert sur les côtés avant, angles morts en rouge sur les côtés arrière et au niveau des montants du pare-brise, rétroviseurs en vert vers l'arrière" style="width:100%;height:auto;border-radius:12px;background:#F7F5F0"></svg>
     <p class="small muted" style="margin:8px 0 0">Les zones changent un peu selon la voiture et le réglage des rétros.</p>
+    <button class="btn btn-light vbtn" data-clip="angles">▶ En vidéo : rétros et angles morts</button>
   </div>
 
   <div class="card"><h2 style="font-size:20px;margin-bottom:8px">Caché devant et derrière</h2>
@@ -192,14 +208,21 @@
     <p class="small muted" style="margin:8px 0 0">Juste devant et juste derrière la voiture, un enfant ou un petit objet peut être caché. Avant de partir ou de reculer, regarde bien tout autour.</p>
   </div>
 
-  <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Quand ?</h2>
-    <ul class="clean"><li>Quand je pars du trottoir</li><li>Quand je change de voie ou que je double</li><li>Quand je tourne à droite : attention aux vélos</li><li>Quand je tourne à gauche, <b>surtout après avoir attendu</b> : quelqu’un peut me doubler</li><li>Quand je sors d’un rond-point</li><li>Quand j’entre sur une voie rapide</li><li>Quand je me gare</li></ul></div>
+  <div class="card" id="quand"><h2 style="font-size:20px;margin-bottom:6px">Quand ?</h2>
+    <p style="margin:0 0 4px;line-height:1.5"><b>Le rétro du milieu</b> : souvent, et chaque fois que je freine, que j’accélère, que je démarre ou que je change de vitesse.</p><p style="margin:0 0 4px;line-height:1.5"><b>Le rétro du côté + l’épaule</b>, chaque fois que je me décale :</p><ul class="clean"><li>Quand je pars du trottoir</li><li>Quand je change de voie ou que je double</li><li>Quand je tourne à droite : attention aux vélos</li><li>Quand je tourne à gauche, <b>surtout après avoir attendu</b> : quelqu’un peut me doubler</li><li>Quand je sors d’un rond-point</li><li>Quand j’entre sur une voie rapide</li><li>Quand je me gare</li></ul>    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-light vbtn" data-clip="interieur">▶ Rétro du milieu</button><button class="btn btn-light vbtn" data-clip="exterieurs">▶ Rétros des côtés</button></div>
+  </div>
 
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
     <ul class="clean"><li>Mettre le clignotant avant de regarder, ou trop tard</li><li>Oublier l’épaule : les rétros ne voient pas tout</li><li>Regarder, attendre longtemps, puis partir sans regarder à nouveau</li><li>Tourner le volant en même temps que la tête</li><li>Oublier l’épaule droite avant de tourner à droite</li><li>Oublier l’épaule gauche quand j’ai attendu pour tourner à gauche</li></ul></div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Rétroviseurs et angles morts », chaîne YouTube OBjectif Permis. Il faut du réseau pour les voir.</p>
 </main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs">Extrait de « Rétroviseurs et angles morts » (OBjectif Permis). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
 <script>
 (function () {
   'use strict';
@@ -365,7 +388,32 @@
     stepsEl.innerHTML = '';
     cur.steps.slice(1).forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i + 1)); stepsEl.appendChild(b); });
   }
-  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; }
+  // extraits vidéo (secondes) : « Rétroviseurs et angles morts », OBjectif Permis
+  const VID = 'vlI-lQduNwI';
+  const CLIPS = {
+    champ: [15, 55, 'Vision directe et champ visuel'], angles: [54, 92, 'Rétros et angles morts'], interieur: [91, 140, 'Quand regarder le rétro du milieu'],
+    exterieurs: [139, 181, 'Rétros des côtés et angles morts'], tete: [180, 221, 'Bien tourner la tête'], ordre: [226, 307, 'Rétro d’abord, épaule ensuite'], recap: [307, 341, 'Pour résumer']
+  };
+  const STEPCLIP = { 'Départ': 'angles', 'Rétros': 'exterieurs', 'Disparue': 'angles', 'Épaule': 'tete', 'Libre': 'ordre', 'Clignotant': 'ordre', 'J’y vais': 'recap' };
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+  let vidPaused = false;
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return;
+    $('vT').textContent = c[2];
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VID}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  document.querySelectorAll('[data-clip]').forEach((b) => b.addEventListener('click', () => openClip(b.dataset.clip)));
+  const curClip = () => STEPCLIP[cur.steps[idx] && cur.steps[idx].k];
+  $('vid').addEventListener('click', () => openClip(curClip()));
+  function showVid() { const k = curClip(), c = CLIPS[k]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); }
   function setScen(key) {
     cur = SC[key];
     Object.values(SC).forEach((c) => { $(c.stage).hidden = c !== cur; });
@@ -391,7 +439,7 @@
   });
   $('prev').addEventListener('click', () => go(Math.max(0, idx - 1)));
   $('next').addEventListener('click', () => { go((idx + 1) % cur.steps.length); });
-  buildSteps();
+  buildSteps(); showVid();
   if (location.hash === '#gauche') setScen('turn');
   window.addEventListener('hashchange', () => setScen(location.hash === '#gauche' ? 'turn' : 'lane'));
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }

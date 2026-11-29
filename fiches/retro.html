@@ -35,6 +35,15 @@
   .chap button{min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;color:var(--ink2);line-height:1.15;padding:4px 8px}
   .chap button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
   .steps.n2{grid-template-columns:1fr 1fr}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
 </style>
 </head>
 <body>
@@ -116,6 +125,7 @@
   </div>
 
   <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
   <div class="steps" id="steps"></div>
   <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
   <button class="btn btn-primary" id="nextChap"></button>
@@ -166,8 +176,14 @@
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
     <ul class="clean"><li>Rétrograder sans freiner : pas de feux stop, et à-coup si je vais trop vite</li><li>Lâcher le frein pendant que je change de vitesse : la voiture reprend de la vitesse</li><li>Rétrograder trop vite : le moteur crie</li><li>Lâcher l’embrayage d’un coup</li><li>Regarder le levier</li></ul></div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Le frein moteur », chaîne YouTube OBjectif Permis. Il faut du réseau pour les voir.</p>
 </main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs">Extrait de « Le frein moteur » (OBjectif Permis). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
 <script>
 (function () {
   'use strict';
@@ -317,7 +333,27 @@
 
   let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, last = performance.now();
   const ph = { e: 0, b: 0, w: 0 };
-  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; }
+  const VID = 'kgWI6MgbkPA';
+  const CLIPS = { fmdesc: [121, 201, 'En descente : rétrograder pour ralentir'], fmretro: [209, 223, 'Je freine, je rétrograde, j’accompagne l’embrayage'], fmerreur: [232, 257, 'Erreur : une vitesse trop basse'] };
+  const STEPCLIP = { relache: 'fmretro', retro2: 'fmretro', fm: 'fmdesc', bonne: 'fmdesc', sansfrein: 'fmerreur' };
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+  let vidPaused = false;
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return;
+    $('vT').textContent = c[2];
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VID}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  const curClip = () => STEPCLIP[LIST[idx] && LIST[idx].id];
+  $('vid').addEventListener('click', () => openClip(curClip()));
+  function showVid() { const c = CLIPS[curClip()]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); }
 
   function draw(p, dt) {
     const st = LIST[idx], s = st.f(Math.max(0, Math.min(1, p)));

@@ -35,6 +35,20 @@
   .chap button{min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;color:var(--ink2);line-height:1.15;padding:4px 8px}
   .chap button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
   .steps.n2{grid-template-columns:1fr 1fr}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:44px;font-size:14px;padding:0 10px}
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .gears{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 10px}
+  .gears button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-family:var(--display);font-weight:800;font-size:18px;cursor:pointer;color:var(--ink2)}
+  .gears button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
 </style>
 </head>
 <body>
@@ -114,9 +128,19 @@
   </div>
 
   <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
   <div class="steps" id="steps"></div>
   <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
   <button class="btn btn-primary" id="nextChap"></button>
+
+  <div class="card" id="logique"><h2 style="font-size:20px;margin-bottom:6px">La logique de la boîte : force ou vitesse</h2>
+    <p style="margin:0 0 8px;line-height:1.5">Chaque vitesse fait un échange : <b>plus de force</b> ou <b>plus de vitesse</b>, jamais les deux. Touche une vitesse :</p>
+    <div class="gears" id="gears" role="group" aria-label="Choisir une vitesse"></div>
+    <svg id="logSvg" viewBox="0 0 328 196" role="img" aria-label="Force et vitesse possible pour chaque rapport de la boîte"></svg>
+    <p id="logTxt" style="margin:8px 0 0;line-height:1.5;min-height:48px"></p>
+    <p class="small muted" style="margin:6px 0 0">C’est comme à vélo : petit braquet pour démarrer ou monter une côte (ça force facilement, mais on n’avance pas vite), grand braquet sur le plat quand on est lancé.</p>
+    <div class="vgrid"><button class="btn btn-light vbtn" data-clip="chariot">▶ Pourquoi changer de vitesse</button><button class="btn btn-light vbtn" data-clip="animaux">▶ Chaque vitesse a son rôle</button></div>
+  </div>
 
   <div class="card" id="gestes"><h2 style="font-size:20px;margin-bottom:6px">Les 4 gestes pour monter une vitesse</h2>
     <div class="key"><span class="n" style="background:#3E8E3A">1</span><div><b>J’accélère</b> dans la vitesse où je suis, jusqu’au bon régime (vers 2 000 à 2 500 tours en essence, 1 500 à 2 000 en diesel).</div></div>
@@ -138,6 +162,8 @@
       <tr><td style="padding:6px 0"><b>5 → 6</b></td><td style="text-align:right">95 à 100 km/h</td></tr>
     </table>
     <p class="small muted" style="margin:8px 0 0">Repères pour la Clio 5 de l’auto-école. Sur une autre voiture, ça change un peu : l’oreille et le compte-tours aident aussi.</p>
+    <p style="margin:8px 0 0;line-height:1.5"><b>Écoute le moteur</b> : quand il commence à forcer et à faire du bruit (vers 2&nbsp;000 à 2&nbsp;500 tours), je passe la vitesse suivante. Au début, je regarde le compte-tours ; ensuite, mon oreille suffit, et mes yeux restent sur la route.</p>
+    <button class="btn btn-light vbtn" data-clip="quand" style="width:100%;margin-top:10px">▶ En vidéo : quand passer la vitesse suivante</button>
   </div>
 
   <div class="card" id="main"><h2 style="font-size:20px;margin-bottom:8px">La main sur le levier</h2>
@@ -177,8 +203,14 @@
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
     <ul class="clean"><li>Lâcher l’embrayage d’un coup : la voiture saute</li><li>Accélérer embrayage enfoncé : le moteur s’emballe pour rien</li><li>Changer de vitesse sans enfoncer l’embrayage : ça craque</li><li>Garder le pied sur l’accélérateur en enfonçant l’embrayage</li><li>Regarder le levier</li><li>Saisir le levier à pleine main : moins de précision</li><li>Monter trop tôt : le moteur tremble</li><li>Monter trop tard : le moteur crie</li></ul></div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Passer les vitesses », chaîne YouTube PermisFamily. Il faut du réseau pour les voir.</p>
 </main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs">Extrait de « Passer les vitesses » (PermisFamily). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
 <script>
 (function () {
   'use strict';
@@ -309,7 +341,63 @@
 
   let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, last = performance.now();
   const ph = { e: 0, b: 0, w: 0 };
-  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; }
+  // ---------- la logique de la boîte (schéma interactif) ----------
+  const GEARS = [
+    { n: 1, f: 100, lo: 0, hi: 20, t: '<b>1re : la plus forte.</b> Elle fait bouger la voiture arrêtée, et elle sert dans les côtes très raides. Mais elle ne va pas vite : vers 15 à 20 km/h, je passe la 2e.' },
+    { n: 2, f: 68, lo: 15, hi: 35, t: '<b>2e : encore beaucoup de force.</b> Pour reprendre de l’élan, tourner à un carrefour, rouler doucement en ville.' },
+    { n: 3, f: 48, lo: 30, hi: 60, t: '<b>3e : force et vitesse moyennes.</b> La vitesse de la ville à 50, et des montées.' },
+    { n: 4, f: 35, lo: 55, hi: 80, t: '<b>4e : moins de force, plus de vitesse.</b> Sur route, vers 60 à 80 km/h.' },
+    { n: 5, f: 27, lo: 75, hi: 100, t: '<b>5e : peu de force, beaucoup de vitesse.</b> Route dégagée, voiture lancée. Si ça monte et que la voiture peine, je descends une vitesse.' },
+    { n: 6, f: 21, lo: 95, hi: 130, t: '<b>6e : la plus rapide, la moins forte.</b> Voie rapide et autoroute. Le moteur tourne doucement : on consomme moins.' }
+  ];
+  let gSel = 0;
+  function drawLogic() {
+    const W = 328, colW = 44, gap = 8, x0 = 14, ns = 'http://www.w3.org/2000/svg';
+    let h = `<text x="${x0}" y="14" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" font-weight="700" fill="#C2410C">Force</text>`;
+    GEARS.forEach((g, i) => {
+      const x = x0 + i * (colW + gap), on = i === gSel, op = on ? 1 : .35;
+      const fh = g.f / 100 * 70;
+      h += `<rect x="${x}" y="${20 + 70 - fh}" width="${colW}" height="${fh}" rx="6" fill="#F08A24" opacity="${op}"/>`;
+      h += `<text x="${x + colW / 2}" y="108" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="${on ? '#16181D' : '#9AA0A8'}">${g.n}</text>`;
+    });
+    // vitesse possible : barre 0 à 130 km/h
+    const sx = (v) => x0 + v / 130 * (W - 2 * x0);
+    h += `<text x="${x0}" y="132" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" font-weight="700" fill="#163A9C">Vitesse de la voiture dans cette vitesse</text>`;
+    h += `<rect x="${x0}" y="142" width="${W - 2 * x0}" height="14" rx="7" fill="#EDE8DD"/>`;
+    const g = GEARS[gSel];
+    h += `<rect x="${sx(g.lo)}" y="142" width="${sx(g.hi) - sx(g.lo)}" height="14" rx="7" fill="#1F4FD1"/>`;
+    [0, 30, 50, 80, 110, 130].forEach((v) => { h += `<text x="${sx(v)}" y="174" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="#5A5F6B">${v}</text>`; });
+    h += `<text x="${Math.max(56, Math.min(272, (sx(g.lo) + sx(g.hi)) / 2))}" y="190" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" font-weight="700" fill="#163A9C">${g.lo === 0 ? 'de 0' : 'environ ' + g.lo} à ${g.hi} km/h</text>`;
+    $('logSvg').innerHTML = h;
+    $('logTxt').innerHTML = g.t;
+    [...$('gears').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === gSel)));
+  }
+  GEARS.forEach((g, i) => { const b = document.createElement('button'); b.textContent = g.n; b.setAttribute('aria-label', g.n + (g.n === 1 ? 're' : 'e') + ' vitesse'); b.addEventListener('click', () => { gSel = i; drawLogic(); }); $('gears').appendChild(b); });
+  drawLogic();
+
+  // ---------- extraits vidéo (secondes) : « Passer les vitesses », PermisFamily ----------
+  const VID = 'jccF3mPMETo';
+  const CLIPS = { chariot: [123, 187, 'Pourquoi changer de vitesse'], animaux: [187, 225, 'Chaque vitesse a son rôle'], quand: [225, 345, 'Quand passer la vitesse suivante'], pmmp: [345, 435, 'Les gestes dans l’ordre'], route: [435, 536, 'Sur la route, de la 1re à la 5e'] };
+  const STEPCLIP = { accel1: 'quand', debraye: 'pmmp', passe2: 'pmmp', embraye2: 'pmmp', en2: 'route' };
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+  let vidPaused = false;
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return;
+    $('vT').textContent = c[2];
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VID}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  document.querySelectorAll('[data-clip]').forEach((b) => b.addEventListener('click', () => openClip(b.dataset.clip)));
+  const curClip = () => STEPCLIP[LIST[idx] && LIST[idx].id];
+  $('vid').addEventListener('click', () => openClip(curClip()));
+  function showVid() { const c = CLIPS[curClip()]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); }
 
   function draw(p, dt) {
     const st = LIST[idx], s = st.f(Math.max(0, Math.min(1, p)));

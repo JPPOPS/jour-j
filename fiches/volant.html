@@ -29,6 +29,16 @@
   .chap{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .chap button{min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;color:var(--ink2);line-height:1.15;padding:4px 8px}
   .chap button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .vrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -87,6 +97,7 @@
   </div>
 
   <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
   <div class="steps" id="steps"></div>
   <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
   <button class="btn btn-primary" id="nextChap"></button>
@@ -128,11 +139,22 @@
     <p style="margin:0;line-height:1.5">À la sortie du virage, je desserre un peu les mains et <b>j’accompagne</b> le volant : il glisse dans mes paumes et revient tout droit. Ça marche grâce à la vitesse : très lentement, il revient peu, alors je le ramène moi-même. <b>Je ne le lâche jamais.</b></p>
   </div>
 
+  <div class="card" id="envrai"><h2 style="font-size:20px;margin-bottom:6px">Voir en vrai</h2>
+    <p style="margin:0;line-height:1.5">Deux moniteurs appliquent tout ça en conduisant : d’abord en ville, puis sur route avec des virages.</p>
+    <div class="vrow"><button class="btn btn-light" data-clip="ville" style="min-height:48px;font-size:15px">▶ En ville</button><button class="btn btn-light" data-clip="route" style="min-height:48px;font-size:15px">▶ Sur route</button></div>
+  </div>
+
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
     <ul class="clean"><li>Regarder juste devant le capot</li><li>Fixer l’obstacle au lieu du passage</li><li>Serrer le volant</li><li><b>Pousser</b> le volant (du bas vers le haut) au lieu de le tirer</li><li>Monter la mauvaise main</li><li><b>Lâcher une main</b> quand ça va tout droit : les deux mains restent sur le volant</li><li><b>Mettre les mains à l’intérieur du volant</b> : si une roue tape le trottoir, le volant tourne d’un coup et peut casser le poignet</li><li>Lâcher le volant pendant le retour</li></ul></div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Tenir et tourner le volant », chaîne YouTube PermisFamily. Il faut du réseau pour les voir.</p>
 </main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs">Extrait de « Tenir et tourner le volant » (PermisFamily). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
 <script>
 (function () {
   'use strict';
@@ -253,6 +275,33 @@
     { id: 'pieges', t: '4. Les pièges', i: 'Trois gestes à ne jamais faire.', steps: ['pousser', 'unemain', 'interieur'] }
   ];
 
+  // extraits vidéo (secondes) : « Tenir et tourner le volant », PermisFamily
+  const VID = 'jtJ_XJiV1qU';
+  const CLIPS = {
+    chaine: [65, 121, 'La voiture va là où tu regardes'], loin: [200, 220, 'Lever les yeux, regarder loin'], pres: [200, 220, 'Lever les yeux, regarder loin'],
+    solution: [128, 200, 'Regarder la solution'], '915': [219, 280, 'Les mains à 9 h 15'], '1010': [219, 280, 'Les mains à 9 h 15 ou 10 h 10'],
+    tours: [280, 313, 'Les tours de volant'], courbe: [313, 330, 'Courbe : position fixe'], virage: [330, 397, 'Virage : le tiré-glissé'],
+    tournant: [413, 466, 'Tournant : le chevauchement'], retour: [491, 603, 'Le retour du volant'], pousser: [397, 416, 'Tirer, pas pousser'],
+    interieur: [464, 491, 'Jamais les mains à l’intérieur'], ville: [605, 938, 'En ville'], route: [939, 1155, 'Sur route, dans les virages']
+  };
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+  let vidPaused = false;
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return;
+    $('vT').textContent = c[2];
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VID}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  document.querySelectorAll('[data-clip]').forEach((b) => b.addEventListener('click', () => openClip(b.dataset.clip)));
+  $('vid').addEventListener('click', () => openClip(LIST[idx].id));
+  function showVid() { const c = CLIPS[LIST[idx] && LIST[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+
   let ch = CHAP[0], LIST = [], idx = 0, t0 = performance.now(), paused = false, pauseAt = 0;
   const stepsEl = $('steps');
   CHAP.forEach((c, n) => { const b = document.createElement('button'); b.textContent = c.t; b.dataset.n = n; b.addEventListener('click', () => setChap(n)); $('chap').appendChild(b); });
@@ -265,7 +314,7 @@
     $('nextChap').textContent = n < CHAP.length - 1 ? 'Partie suivante : ' + CHAP[n + 1].t.replace(/^\d\. /, '') + ' ›' : 'Revoir depuis le début ›';
     go(Math.max(0, stepId ? ch.steps.indexOf(stepId) : 0));
   }
-  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; }
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); }
   $('nextChap').addEventListener('click', () => { const n = CHAP.indexOf(ch); setChap(n < CHAP.length - 1 ? n + 1 : 0); window.scrollTo({ top: $('chap').offsetTop - 12, behavior: 'smooth' }); });
 
   let dash = 0;

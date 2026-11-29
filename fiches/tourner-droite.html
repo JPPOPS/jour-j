@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tourner à droite — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:104px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  .legend2{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+  .legend2 i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · En ville</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Tourner à droite sans toucher le trottoir</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Quand je tourne, <b>les roues arrière ne suivent pas les roues avant</b> : elles passent plus à l’intérieur. Si je tourne trop tôt, la roue arrière droite monte sur le trottoir. Un repère simple l’évite.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : une voiture tourne à droite à un carrefour">
+    <svg id="scene" viewBox="64 34 232 268" role="img" aria-labelledby="capT">
+      <rect width="360" height="400" fill="#B9B4A9"/>
+      <!-- chaussées -->
+      <rect x="115" y="0" width="68" height="400" fill="#4A4F58"/>
+      <rect x="0" y="78" width="360" height="92" fill="#4A4F58"/>
+      <!-- coins arrondis des trottoirs -->
+      <path d="M183 190 A20 20 0 0 1 203 170 L183 170 Z" fill="#4A4F58"/>
+      <path d="M115 190 A20 20 0 0 0 95 170 L115 170 Z" fill="#4A4F58"/>
+      <path d="M183 58 A20 20 0 0 0 203 78 L183 78 Z" fill="#4A4F58"/>
+      <path d="M115 58 A20 20 0 0 1 95 78 L115 78 Z" fill="#4A4F58"/>
+      <g fill="none" stroke="#F4F1EA" stroke-width="2.2">
+        <path d="M183 400 L183 190 A20 20 0 0 1 203 170 L360 170"/>
+        <path d="M115 400 L115 190 A20 20 0 0 0 95 170 L0 170"/>
+        <path d="M183 0 L183 58 A20 20 0 0 0 203 78 L360 78"/>
+        <path d="M115 0 L115 58 A20 20 0 0 1 95 78 L0 78"/>
+      </g>
+      <g stroke="#F4F1EA" stroke-width="2" stroke-dasharray="12 10" opacity=".8"><line x1="149" y1="400" x2="149" y2="200"/><line x1="149" y1="48" x2="149" y2="0"/><line x1="215" y1="124" x2="360" y2="124"/><line x1="0" y1="124" x2="85" y2="124"/></g>
+      <!-- passage piéton de la rue où je vais -->
+      <g fill="#F4F1EA" opacity=".85"><rect x="222" y="128" width="12" height="5"/><rect x="222" y="138" width="12" height="5"/><rect x="222" y="148" width="12" height="5"/><rect x="222" y="158" width="12" height="5"/><rect x="222" y="118" width="12" height="5"/><rect x="222" y="108" width="12" height="5"/><rect x="222" y="98" width="12" height="5"/><rect x="222" y="88" width="12" height="5"/></g>
+      <!-- repère : prolongement du trottoir -->
+      <g id="ref" opacity="0"><line x1="118" y1="170" x2="203" y2="170" stroke="#F2C230" stroke-width="3" stroke-dasharray="6 5"/><text x="67" y="184" text-anchor="start" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="8.5" fill="#16181D">prolongement</text><text x="67" y="194" text-anchor="start" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="8.5" fill="#16181D">du trottoir</text></g>
+      <path id="trF" fill="none" stroke="#F4F1EA" stroke-width="2" stroke-dasharray="3 3"/>
+      <path id="trR" fill="none" stroke="#F2C230" stroke-width="3"/><path id="trH" fill="none" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/>
+      <g id="bump" opacity="0"><circle id="bumpC" r="10" fill="none" stroke="#E5484D" stroke-width="3"/></g>
+      <g id="car">
+        <rect x="-7" y="-26" width="14" height="33" rx="4" fill="#1F4FD1" stroke="#F4F1EA" stroke-width="1.4"/>
+        <rect x="-5.5" y="-19" width="11" height="6" rx="1.5" fill="#C9D6F7"/>
+        <rect x="-5.5" y="-2" width="11" height="4" rx="1.5" fill="#C9D6F7" opacity=".8"/>
+        <rect x="-9" y="-23" width="3" height="6" rx="1" fill="#16181D"/><rect x="6" y="-23" width="3" height="6" rx="1" fill="#16181D"/>
+        <rect x="-9" y="-3" width="3" height="6" rx="1" fill="#16181D"/><rect x="6" y="-3" width="3" height="6" rx="1" fill="#16181D"/>
+        <rect x="-10" y="-17" width="3" height="3" rx="1" fill="#C9D6F7"/><rect id="mirR" x="7" y="-17" width="3" height="3" rx="1" fill="#C9D6F7"/>
+        <circle id="mirHalo" cx="8.5" cy="-15.5" r="5" fill="none" stroke="#F2C230" stroke-width="2" opacity="0"/>
+        <g id="blink" opacity="0"><rect x="5" y="-27" width="3" height="3" fill="#FFA41B"/><rect x="5" y="6" width="3" height="3" fill="#FFA41B"/></g>
+      </g>
+      <g id="topB"><rect id="topR" x="70" y="40" width="220" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="55" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+    </svg>
+  </div>
+  <div class="legend2"><span><i style="background:#F4F1EA;border:1px solid #9AA0A8"></i>roue avant droite</span><span><i style="background:#F2C230"></i>roue arrière droite</span><span><i style="background:#E5484D"></i>sur le trottoir</span></div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="repere"><h2 style="font-size:20px;margin-bottom:6px">Le repère</h2>
+    <div class="key"><span class="n">1</span><div>J’avance <b>roues droites</b> en regardant à droite, là où je vais.</div></div>
+    <div class="key"><span class="n">2</span><div>J’imagine la <b>ligne du trottoir</b> de la rue où je vais, qui continue jusqu’à ma voiture.</div></div>
+    <div class="key"><span class="n">3</span><div>Quand mon <b>rétroviseur droit</b> arrive sur cette ligne, <b>je tourne</b>. Pas avant.</div></div>
+  </div>
+
+  <div class="card" id="avant"><h2 style="font-size:20px;margin-bottom:6px">Avant de tourner à droite</h2>
+    <ul class="clean">
+      <li>Rétro du milieu, rétro droit, puis <b>coup d’œil à droite</b> : un vélo ou une trottinette peut me longer.</li>
+      <li>Clignotant droit, et je reste <b>bien à droite</b> de ma voie. Je ne m’écarte pas à gauche avant de tourner.</li>
+      <li>Je ralentis assez tôt. Les <b>piétons</b> qui traversent la rue où je vais passent avant moi.</li>
+    </ul>
+    <p style="margin:8px 0 0"><a href="vif.html">▶ La fiche « Vérifier, Informer, Faire »</a></p>
+  </div>
+
+  <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
+    <ul class="clean"><li>Tourner le volant trop tôt : la roue arrière monte sur le trottoir (ça peut être éliminatoire)</li><li>Tourner trop tard : je me retrouve au milieu de la rue où j’arrive</li><li>M’écarter à gauche avant de tourner à droite</li><li>Oublier le coup d’œil à droite pour les vélos</li><li>Regarder le trottoir au lieu de regarder où je vais</li></ul></div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Ne pas toucher le trottoir – astuce permis #2 », chaîne YouTube Conduite Online. Il faut du réseau pour les voir.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs">Extrait de « Ne pas toucher le trottoir – astuce permis #2 » (Conduite Online). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script>
+(function () {
+  'use strict';
+  (function backlink() { // retour : liste des fiches ; ouverte depuis l'outil de l'enseignant (?o=1) : page précédente
+    const bl = document.getElementById('backlink');
+    bl.href = './'; bl.setAttribute('aria-label', 'Toutes les fiches');
+    if (new URLSearchParams(location.search).has('o')) bl.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+  })();
+  const $ = (id) => document.getElementById(id);
+  const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+  const f1 = (n) => n.toFixed(1);
+
+  // ---------- trajectoires : l'essieu avant suit le chemin, l'essieu arrière suit à distance fixe ----------
+  const WB = 18, HALF = 6, LANEX = 166, CURBY = 170, MIRROR = 6; // rétro à 6 px derrière l'essieu avant
+  function onCurb(x, y) { // trottoir du coin en bas à droite (coin arrondi, rayon 20, centre 203,190)
+    if (x <= 183 || y <= 170) return false;
+    if (x < 203 && y < 190) return Math.hypot(x - 203, y - 190) > 20;
+    return true;
+  }
+  function build(Fy0) {
+    const F = []; let y = 420;
+    while (y > Fy0) { F.push([LANEX, y]); y -= 1.2; }
+    const R = 30, cx = LANEX + R, cy = Fy0;
+    for (let i = 0; i <= 75; i++) { const a = Math.PI - i / 75 * Math.PI / 2; F.push([cx + R * Math.cos(a), cy - R * Math.sin(a)]); }
+    const [x0, y0] = F[F.length - 1];
+    for (let i = 1; i <= 220; i += 1.2) { const t = Math.min(1, i / 80); F.push([x0 + i, y0 + (147 - y0) * (3 * t * t - 2 * t * t * t)]); }
+    const S = []; let r = [LANEX, F[0][1] + WB];
+    for (const f of F) {
+      const dx = f[0] - r[0], dy = f[1] - r[1], d = Math.hypot(dx, dy); r = [f[0] - dx / d * WB, f[1] - dy / d * WB];
+      const hx = dx / d, hy = dy / d, nx = -hy, ny = hx; // nx, ny : côté droit
+      const fw = [f[0] + nx * HALF, f[1] + ny * HALF], rw = [r[0] + nx * HALF, r[1] + ny * HALF];
+      S.push({ f, r, hx, hy, fw, rw, hit: onCurb(rw[0], rw[1]), mir: f[1] + hy * -MIRROR });
+    }
+    const turnIdx = S.findIndex((s) => s.f[1] <= Fy0 + .01);
+    return { S, turnIdx };
+  }
+  const EARLY = build(204), GOOD = build(164);
+  const HIT0 = EARLY.S.findIndex((s) => s.hit);
+
+  const STEPS = [
+    { id: 'piege', k: '1. Le piège', d: 7000, t: '1. Je tourne trop tôt', s: 'Je tourne le volant avant d’être assez avancé. L’avant passe… mais la roue arrière droite coupe le virage et monte sur le trottoir.', P: EARLY, end: 1, red: true },
+    { id: 'pourquoi', k: '2. Pourquoi ?', d: 7000, t: '2. L’arrière passe plus à l’intérieur', s: 'Regarde les deux traces : la roue arrière (jaune) passe toujours plus à l’intérieur que la roue avant (blanche). C’est pour ça qu’il faut avancer un peu avant de tourner.', P: GOOD, end: 1 },
+    { id: 'repere', k: '3. Le repère', d: 5200, t: '3. Le repère : le rétroviseur', s: 'J’avance roues droites. J’imagine la ligne du trottoir de la rue où je vais. Quand mon rétroviseur droit arrive sur cette ligne, c’est le moment de tourner.', P: GOOD, end: 'turn', ref: true },
+    { id: 'tourne', k: '4. Je tourne', d: 6500, t: '4. Je tourne au bon moment', s: 'Je tourne seulement maintenant, en regardant où je vais. La roue arrière passe sans toucher le trottoir, et j’arrive dans ma voie.', P: GOOD, end: 1, ref: true, fromTurn: true }
+  ];
+
+  function draw(st, p) {
+    const P = st.P, S = P.S;
+    const i0 = st.fromTurn ? Math.max(0, P.turnIdx - 40) : 0;
+    const i1 = st.end === 'turn' ? P.turnIdx : S.length - 1;
+    const q = st.end === 'turn' ? Math.min(1, ease(seg(p, 0, .7))) : seg(p, 0, .95);
+    const i = Math.round(i0 + (i1 - i0) * q);
+    const s = S[i];
+    const h = Math.atan2(s.hx, -s.hy) * 180 / Math.PI;
+    $('car').setAttribute('transform', `translate(${f1(s.r[0])} ${f1(s.r[1])}) rotate(${f1(h)})`);
+    // traces
+    const tf = [], tr = []; let hd = '';
+    for (let k = 0; k <= i; k += 2) { tf.push(S[k].fw); tr.push(S[k].rw); if (S[k].hit) hd += (hd && S[k - 2] && S[k - 2].hit ? ' L' : ' M') + f1(S[k].rw[0]) + ' ' + f1(S[k].rw[1]); }
+    const pts = (a) => a.length ? 'M' + a.map((v) => f1(v[0]) + ' ' + f1(v[1])).join(' L') : '';
+    $('trF').setAttribute('d', pts(tf)); $('trR').setAttribute('d', pts(tr)); $('trH').setAttribute('d', hd.trim());
+    // choc
+    const bumping = st.red && HIT0 >= 0 && i >= HIT0;
+    $('bump').setAttribute('opacity', bumping ? .5 + .5 * Math.sin(performance.now() / 90) : 0);
+    if (HIT0 >= 0) { $('bumpC').setAttribute('cx', f1(EARLY.S[HIT0].rw[0])); $('bumpC').setAttribute('cy', f1(EARLY.S[HIT0].rw[1])); }
+    // repère
+    $('ref').setAttribute('opacity', st.ref ? 1 : 0);
+    const atRef = st.end === 'turn' && q > .98;
+    $('mirHalo').setAttribute('opacity', st.ref && (atRef || (st.fromTurn && i <= P.turnIdx + 4)) ? 1 : 0);
+    $('blink').setAttribute('opacity', Math.floor(performance.now() / 380) % 2 ? 1 : 0);
+    let top, good = true;
+    if (st.id === 'piege') { top = bumping ? 'Bam ! La roue arrière monte sur le trottoir' : 'Je tourne trop tôt…'; good = !bumping; }
+    else if (st.id === 'pourquoi') top = 'L’arrière coupe le virage';
+    else if (st.id === 'repere') { top = atRef ? 'Rétro sur la ligne : je tourne maintenant' : 'J’avance roues droites…'; }
+    else top = 'La roue arrière ne touche pas';
+    $('topT').textContent = top; $('topR').setAttribute('fill', good ? '#F4F1EA' : '#FCE1E1');
+    $('capT').textContent = st.t; $('capS').textContent = st.s;
+  }
+
+  // ---------- extraits vidéo (secondes) : « Ne pas toucher le trottoir », Conduite Online ----------
+  const VID = 'YdfQkiLgKe0';
+  const CLIPS = { piege: [54, 86, 'L’erreur : la roue arrière sur le trottoir'], pourquoi: [54, 86, 'L’erreur : la roue arrière sur le trottoir'], repere: [86, 155, 'Le repère du rétroviseur'], tourne: [155, 230, 'Le repère en circulation'] };
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+
+  let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, vidPaused = false;
+  const stepsEl = $('steps');
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return;
+    $('vT').textContent = c[2];
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VID}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
+  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+
+  STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
+  function loop(now) {
+    const st = STEPS[idx];
+    if (!paused) { let p = (now - t0) / st.d; if (p >= 1 + 1500 / st.d) { t0 = now; p = 0; } draw(st, Math.min(1, p)); }
+    else draw(st, Math.min(1, (pauseAt - t0) / st.d));
+    requestAnimationFrame(loop);
+  }
+  $('play').addEventListener('click', () => {
+    if (paused) { t0 += performance.now() - pauseAt; paused = false; $('play').textContent = '⏸ Pause'; }
+    else { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  });
+  $('prev').addEventListener('click', () => go(Math.max(0, idx - 1)));
+  $('next').addEventListener('click', () => go((idx + 1) % STEPS.length));
+  function fromHash() {
+    const h = location.hash.replace('#', ''); const i = STEPS.findIndex((s) => s.id === h);
+    go(i >= 0 ? i : 0); if (i < 0 && h && $(h)) setTimeout(() => $(h).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+  window.addEventListener('hashchange', fromHash); fromHash();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

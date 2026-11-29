@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doser le freinage — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two > div{background:var(--soft);border-radius:14px;padding:12px;line-height:1.45;font-size:15px}
+  .two b{display:block;font-family:var(--display);font-size:17px;margin-bottom:4px}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:46px;font-size:15px;margin-top:10px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Les pédales</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Doser le freinage</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Il y a <b>deux façons de freiner</b>. Quand je vois venir : je freine <b>doucement puis plus fort</b>. Quand c’est une surprise : je freine <b>fort tout de suite, puis moins fort</b>.</p>
+
+  <div class="stage" aria-label="Animation : une voiture freine avant une ligne d'arrêt ou un piéton, avec la force sur la pédale de frein">
+    <svg id="scene" viewBox="0 0 360 400" role="img" aria-labelledby="capT">
+      <rect width="360" height="400" fill="#2B2F36"/>
+      <!-- route vue de côté -->
+      <rect x="0" y="60" width="360" height="96" fill="#3B4A35"/>
+      <rect x="0" y="140" width="360" height="16" fill="#4A4F58"/>
+      <line x1="0" y1="140" x2="360" y2="140" stroke="#5A606A" stroke-width="2"/>
+      <g id="marks"></g>
+      <g id="line"><rect x="-3" y="138" width="6" height="18" fill="#F4F1EA"/><g transform="translate(14 96)"><rect x="-1.5" y="0" width="3" height="42" fill="#9AA0A8"/><polygon points="0,-16 11,-11 16,0 11,11 0,16 -11,11 -16,0 -11,-11" transform="rotate(22.5)" fill="#E5484D" stroke="#F4F1EA" stroke-width="1.5"/><text y="4" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="7.5" fill="#fff">STOP</text></g></g>
+      <g id="ped" opacity="0"><circle cx="0" cy="106" r="5" fill="#E8B996"/><path d="M0 111 L0 126 M0 126 L-5 138 M0 126 L5 138 M-6 116 L6 116" stroke="#F2C230" stroke-width="4" stroke-linecap="round"/></g>
+      <g id="car">
+        <g id="body">
+          <path d="M-46 -6 Q-46 -20 -36 -22 L-22 -24 L-12 -38 Q-8 -42 0 -42 L18 -42 Q26 -42 30 -36 L38 -24 Q48 -22 48 -12 L48 -6 Z" fill="#1F4FD1" stroke="#F4F1EA" stroke-width="1.5"/>
+          <path d="M-18 -25 L-10 -37 L6 -37 L6 -25 Z M10 -25 L10 -37 L18 -37 Q23 -37 26 -33 L32 -25 Z" fill="#C9D6F7"/>
+          <circle id="head" cx="14" cy="-30" r="4.5" fill="#E8B996"/>
+          <rect id="stop" x="-48" y="-20" width="4" height="7" rx="1.5" fill="#6B2A2A"/>
+        </g>
+        <g id="w1" transform="translate(-28 0)"><circle r="9" fill="#16181D"/><circle r="4" fill="#9AA0A8"/><line id="s1" x1="-7" y1="0" x2="7" y2="0" stroke="#9AA0A8" stroke-width="2"/></g>
+        <g id="w2" transform="translate(30 0)"><circle r="9" fill="#16181D"/><circle r="4" fill="#9AA0A8"/><line id="s2" x1="-7" y1="0" x2="7" y2="0" stroke="#9AA0A8" stroke-width="2"/></g>
+      </g>
+      <g id="jolt" opacity="0"><text x="0" y="74" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="#FFB4B4">à-coup !</text></g>
+      <!-- tableau : vitesse et pédale -->
+      <line x1="12" y1="170" x2="348" y2="170" stroke="#3E424B" stroke-width="2"/>
+      <text x="64" y="200" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="12" fill="#C9CCD1">vitesse</text>
+      <text id="spd" x="64" y="236" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#F4F1EA">50</text>
+      <text x="64" y="252" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="#C9CCD1">km/h</text>
+      <text x="236" y="200" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="12" fill="#C9CCD1">pied sur le frein</text>
+      <rect x="140" y="212" width="192" height="22" rx="11" fill="#3A3F47"/>
+      <rect id="bar" x="140" y="212" width="0" height="22" rx="11" fill="#E5484D"/>
+      <g font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="#9AA0A8"><text x="142" y="250">rien</text><text x="236" y="250" text-anchor="middle">moyen</text><text x="330" y="250" text-anchor="end">à fond</text></g>
+      <!-- courbe de la force sur la pédale -->
+      <line x1="12" y1="262" x2="348" y2="262" stroke="#3E424B" stroke-width="2"/>
+      <text x="16" y="282" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="12" fill="#C9CCD1">Force sur la pédale, du début à l’arrêt</text>
+      <rect x="40" y="292" width="300" height="88" rx="8" fill="#22262C"/>
+      <g font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="#9AA0A8"><text x="34" y="300" text-anchor="end">fort</text><text x="34" y="382" text-anchor="end">0</text></g>
+      <path id="curveBg" fill="none" stroke="#5A606A" stroke-width="2" stroke-dasharray="3 4"/>
+      <path id="curve" fill="none" stroke="#E5484D" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g id="topB"><rect id="topR" x="8" y="8" width="344" height="32" rx="16" fill="#F4F1EA"/><text id="topT" x="180" y="29" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="14" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="deux"><h2 style="font-size:20px;margin-bottom:8px">Deux façons de freiner</h2>
+    <div class="two">
+      <div><b>Progressif</b>Je l’ai vu venir : stop, feu, rond-point. Je lève le pied, puis je freine <b>doucement, puis de plus en plus</b>. C’est le freinage de tous les jours.</div>
+      <div><b>Dégressif</b>Surprise : un piéton, un bouchon. Je freine <b>fort tout de suite</b>, puis j’appuie <b>de moins en moins</b>. La voiture perd sa vitesse très vite.</div>
+    </div>
+    <button class="btn btn-light vbtn" data-clip="deux">▶ En vidéo : progressif et dégressif</button>
+  </div>
+
+  <div class="card" id="douceur"><h2 style="font-size:20px;margin-bottom:6px">S’arrêter en douceur</h2>
+    <ul class="clean">
+      <li>Juste avant l’arrêt, je <b>relâche un peu</b> la pédale : la voiture s’arrête sans à-coup.</li>
+      <li>Quelques mètres avant l’arrêt, j’enfonce l’embrayage pour ne pas caler. <a href="chaine.html#arret">Voir la fiche</a></li>
+      <li>Avant de freiner, un coup d’œil au rétro du milieu : est-ce que celui de derrière va pouvoir s’arrêter ?</li>
+      <li>Le frein allume les <b>feux stop</b> : il prévient ceux qui me suivent.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="abs"><h2 style="font-size:20px;margin-bottom:6px">Freiner à fond : l’ABS</h2>
+    <p style="margin:0;line-height:1.5">En cas d’urgence, j’appuie <b>à fond</b> et je garde la pédale enfoncée. Si la pédale vibre et fait du bruit, c’est normal : c’est l’<b>ABS</b>, il empêche les roues de se bloquer pour que je puisse encore tourner le volant. Demande à ton enseignant d’essayer, sur un parking.</p>
+    <button class="btn btn-light vbtn" data-clip="abs">▶ En vidéo : s’entraîner et l’ABS</button>
+  </div>
+
+  <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
+    <ul class="clean"><li>Freiner trop tard, puis d’un coup : à-coup, et je dépasse la ligne</li><li>Avoir peur d’appuyer fort quand il le faut</li><li>Freiner fort puis relâcher d’un coup : la voiture repart en avant</li><li>Garder la même force jusqu’à l’arrêt : à-coup à la fin</li><li>Freiner sans regarder le rétro du milieu</li></ul></div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Comment freiner en voiture en apprenant à doser sa pédale de frein ? », chaîne YouTube Will le MONO. Il faut du réseau pour les voir.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs">Extrait de « Comment freiner en voiture en apprenant à doser sa pédale de frein ? » (Will le MONO). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script>
+(function () {
+  'use strict';
+  (function backlink() { // retour : liste des fiches ; ouverte depuis l'outil de l'enseignant (?o=1) : page précédente
+    const bl = document.getElementById('backlink');
+    bl.href = './'; bl.setAttribute('aria-label', 'Toutes les fiches');
+    if (new URLSearchParams(location.search).has('o')) bl.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+  })();
+  const $ = (id) => document.getElementById(id);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const f1 = (n) => n.toFixed(1);
+  const PX = 5, X_STOP = 58; // 5 px par mètre ; la voiture s'arrête à 58 m (avant de la voiture)
+
+  // ---------- simulation : b = force sur la pédale (0 à 1), décélération = b × 9,5 m/s² ----------
+  function simulate(prof) {
+    const dt = 1 / 60, S = []; let t = 0, x = 0, v = 50 / 3.6, stopT = null, bLast = 0;
+    while (t < 20) {
+      let b = 0, a = 0;
+      if (stopT === null) { const r = prof(t, v); b = r.b; a = b * 9.5 + (r.lift ? .6 : 0); }
+      else b = Math.max(0, bLast - dt * .4);
+      v = Math.max(0, v - a * dt); x += v * dt;
+      if (v === 0 && stopT === null) stopT = t;
+      S.push({ t, x, v, b, a }); bLast = b; t += dt;
+      if (stopT !== null && t > stopT + 1.4) break;
+    }
+    return { S, D: x, stopT, brakeT0: S.findIndex((s) => s.b > 0.02) };
+  }
+  const PROG = simulate((t, v) => {
+    if (t < 1) return { b: 0 };
+    if (t < 2) return { b: 0, lift: true };
+    const tb = t - 2; let b = tb < .6 ? lerp(0, .22, tb / .6) : Math.min(.42, .22 + .08 * (tb - .6));
+    if (v < 2.8) b *= .3 + .7 * (v / 2.8);
+    return { b, lift: true };
+  });
+  const DEGR = simulate((t) => {
+    if (t < 1.6) return { b: 0 };
+    const tb = t - 1.6; return { b: tb < .12 ? lerp(0, .95, tb / .12) : Math.max(.3, .95 - .45 * (tb - .12)) };
+  });
+  const LATE = simulate((t) => (t < 2.4 ? { b: 0 } : { b: Math.min(.9, (t - 2.4) / .08 * .9) }));
+
+  const STEPS = [
+    { id: 'progressif', k: '1. Progressif', d: 7600, P: PROG, obj: 'line', lineAt: X_STOP + .5,
+      t: '1. J’ai vu le stop : freinage progressif', s: 'Je vois le stop de loin. Je lève le pied, puis je freine doucement, et de plus en plus. Juste avant de m’arrêter, je relâche un peu : la voiture s’arrête pile, sans à-coup.' },
+    { id: 'degressif', k: '2. Dégressif', d: 6400, P: DEGR, obj: 'ped', pedAt: X_STOP + 3, pedShow: .9,
+      t: '2. Un piéton surgit : freinage dégressif', s: 'Surprise ! Je freine fort tout de suite, puis j’appuie de moins en moins. La voiture perd sa vitesse très vite et s’arrête avant le piéton.' },
+    { id: 'tard', k: '3. Trop tard', d: 6400, P: LATE, obj: 'line', lineAt: X_STOP - 4, jolt: true,
+      t: '3. L’erreur : trop tard et d’un coup', s: 'Je freine trop tard, alors je dois écraser la pédale jusqu’au bout. La voiture pique du nez, s’arrête avec un à-coup… et dépasse la ligne.' }
+  ];
+
+  // repères au sol (tirets) pour sentir la vitesse
+  const marks = $('marks'); for (let i = 0; i < 26; i++) { const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('y', 147); r.setAttribute('width', 8); r.setAttribute('height', 2); r.setAttribute('fill', '#9AA0A8'); r.dataset.i = i; marks.appendChild(r); }
+
+  function draw(st, p) {
+    p = Math.max(0, Math.min(1, p || 0));
+    const P = st.P, S = P.S, i = Math.min(S.length - 1, Math.round(p * (S.length - 1))), s = S[i];
+    const front = X_STOP - P.D + s.x; // position de l'avant (m)
+    const cx = front * PX - 48;
+    // tangage : la voiture pique du nez en freinant ; petit rebond à l'à-coup
+    const stopped = P.stopT !== null && s.t >= P.stopT;
+    const since = stopped ? s.t - P.stopT : 0;
+    let pitch = Math.min(4, s.a * .55);
+    if (stopped) pitch = st.jolt ? 4 * Math.exp(-since * 4) * Math.cos(since * 14) : pitch * Math.exp(-since * 6);
+    $('car').setAttribute('transform', `translate(${f1(cx)} 138)`);
+    $('body').setAttribute('transform', `rotate(${f1(pitch)} 30 0)`);
+    $('head').setAttribute('cx', f1(14 + (stopped && st.jolt ? 5 * Math.exp(-since * 3) * Math.cos(since * 10) : Math.min(3, s.a * .35))));
+    const rot = (s.x * PX / 9) * 180 / Math.PI; $('s1').setAttribute('transform', `rotate(${f1(rot)})`); $('s2').setAttribute('transform', `rotate(${f1(rot)})`);
+    $('stop').setAttribute('fill', s.b > .02 ? '#FF3B30' : '#6B2A2A');
+    [...marks.children].forEach((r) => { r.setAttribute('x', f1(+r.dataset.i * 16)); });
+    // objet : ligne + stop, ou piéton
+    $('line').setAttribute('opacity', st.obj === 'line' ? 1 : 0); $('line').setAttribute('transform', `translate(${f1(st.lineAt * PX)} 0)`);
+    const pedOn = st.obj === 'ped' && s.t >= st.pedShow;
+    $('ped').setAttribute('opacity', pedOn ? 1 : 0); $('ped').setAttribute('transform', `translate(${f1(st.pedAt * PX + 8)} 0)`);
+    $('jolt').setAttribute('opacity', st.jolt && stopped && since < 1 ? 1 : 0); $('jolt').setAttribute('transform', `translate(${f1(cx + 10)} 0)`);
+    // tableau
+    $('spd').textContent = Math.round(s.v * 3.6);
+    $('bar').setAttribute('width', f1(Math.max(0, Math.min(1, s.b)) * 192));
+    // courbe : du début du freinage jusqu'à l'arrêt
+    const b0 = Math.max(0, P.brakeT0 - 10), b1 = S.length - 1;
+    const pt = (k) => `${f1(40 + (k - b0) / (b1 - b0) * 300)} ${f1(380 - S[k].b * 84)}`;
+    let full = '', cur = '';
+    for (let k = b0; k <= b1; k += 2) { full += (full ? ' L' : 'M') + pt(k); if (k <= i) cur += (cur ? ' L' : 'M') + pt(k); }
+    $('curveBg').setAttribute('d', full); $('curve').setAttribute('d', cur);
+    // bandeau
+    let top, bad = false;
+    if (st.id === 'progressif') top = stopped ? 'Arrêté pile à la ligne, sans à-coup' : (s.b < .02 ? (s.t < 1 ? 'Je vois le stop de loin' : 'Je lève le pied') : (s.v < 2.8 ? 'Je relâche un peu : en douceur' : 'Doucement, puis plus fort'));
+    else if (st.id === 'degressif') top = s.t < st.pedShow ? 'Je roule à 50…' : (s.b < .02 && !stopped ? 'Un piéton !' : (stopped ? 'Arrêté avant le piéton' : (s.b > .7 ? 'Fort tout de suite' : 'Puis de moins en moins')));
+    else { bad = stopped || s.b > .02; top = s.b < .02 && !stopped ? 'Je ne freine pas encore…' : (stopped ? 'À-coup, et la ligne est dépassée' : 'J’écrase la pédale !'); }
+    $('topT').textContent = top; $('topR').setAttribute('fill', bad ? '#FCE1E1' : '#F4F1EA');
+    $('capT').textContent = st.t; $('capS').textContent = st.s;
+  }
+
+  // ---------- extraits vidéo (secondes) : Will le MONO ----------
+  const VID = 'VAh-yw6MGBg';
+  const CLIPS = { progressif: [128, 168, 'Le freinage progressif'], degressif: [167, 234, 'Le freinage dégressif'], tard: [6, 63, 'Pourquoi bien savoir freiner'], deux: [128, 234, 'Progressif et dégressif'], abs: [233, 294, 'S’entraîner, et l’ABS'] };
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+  let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, vidPaused = false;
+  const stepsEl = $('steps');
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return;
+    $('vT').textContent = c[2];
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VID}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  document.querySelectorAll('[data-clip]').forEach((b) => b.addEventListener('click', () => openClip(b.dataset.clip)));
+  $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
+  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+
+  STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
+  function loop(now) {
+    const st = STEPS[idx];
+    if (!paused) { let p = (now - t0) / st.d; if (p >= 1 + 1500 / st.d) { t0 = now; p = 0; } draw(st, Math.min(1, p)); }
+    else draw(st, Math.min(1, (pauseAt - t0) / st.d));
+    requestAnimationFrame(loop);
+  }
+  $('play').addEventListener('click', () => {
+    if (paused) { t0 += performance.now() - pauseAt; paused = false; $('play').textContent = '⏸ Pause'; }
+    else { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  });
+  $('prev').addEventListener('click', () => go(Math.max(0, idx - 1)));
+  $('next').addEventListener('click', () => go((idx + 1) % STEPS.length));
+  function fromHash() {
+    const h = location.hash.replace('#', ''); const i = STEPS.findIndex((s) => s.id === h);
+    go(i >= 0 ? i : 0); if (i < 0 && h && $(h)) setTimeout(() => $(h).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+  window.addEventListener('hashchange', fromHash); fromHash();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
