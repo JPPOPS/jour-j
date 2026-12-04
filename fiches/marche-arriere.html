@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marche arrière et demi-tour — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Les manœuvres</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Marche arrière et demi-tour</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">En marche arrière, je vais <b>très lentement</b>, je regarde <b>là où je vais</b> (derrière) et je jette des coups d’œil <b>tout autour</b>, parce que l’avant de ma voiture bouge aussi. Quand je recule, je ne suis jamais prioritaire.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : une voiture recule et fait demi-tour">
+    <svg id="scene" viewBox="0 70 360 190" role="img" aria-labelledby="capT">
+      <rect x="0" y="0" width="360" height="270" fill="#B9B4A9"/>
+      <rect x="0" y="120" width="360" height="80" fill="#4A4F58"/>
+      <rect id="side" x="100" y="198" width="50" height="72" fill="#4A4F58"/>
+      <line x1="0" y1="120" x2="360" y2="120" stroke="#F4F1EA" stroke-width="2"/>
+      <path id="kerbB" d="M0 200 H100 M150 200 H360" stroke="#F4F1EA" stroke-width="2"/>
+      <line x1="0" y1="160" x2="360" y2="160" stroke="#F4F1EA" stroke-width="2" stroke-dasharray="12 10" opacity=".7"/>
+      <g id="trace"></g>
+      <g id="other"></g>
+      <g id="eye"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="40" y="78" width="280" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="93" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10.5" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="toujours"><h2 style="font-size:20px;margin-bottom:6px">À chaque marche arrière</h2>
+    <div class="key"><span class="n">1</span><div><b>Avant de reculer</b> : je regarde tout autour de la voiture (devant, côtés, derrière). Personne ? Je peux y aller.</div></div>
+    <div class="key"><span class="n">2</span><div><b>Je me tourne</b> : le buste un peu tourné, je regarde par la vitre arrière. Les rétros seuls ne suffisent pas.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Au pas</b> : sur le point de patinage. Si ça va trop vite, je rappuie un peu sur l’embrayage. Pas plus vite qu’une personne qui marche.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Le volant</b> : je le tourne du côté où je veux que <b>l’arrière</b> aille. L’avant part de l’autre côté : je le surveille.</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Contrôles</span>Ne regarder que derrière, ou que dans les rétros. Il faut aussi regarder devant et sur les côtés.</li>
+      <li><span class="tag">Trop vite</span>Reculer comme en marche avant : je n’ai plus le temps de corriger ni de m’arrêter.</li>
+      <li><span class="tag">Volant</span>Tourner le volant du mauvais côté, ou trop fort, ou le tourner voiture arrêtée.</li>
+      <li><span class="tag">Trajectoire</span>Zigzaguer, monter sur le trottoir ou s’en éloigner.</li>
+      <li><span class="tag">Priorité</span>Reculer alors qu’un piéton ou une voiture passe : en marche arrière, je cède le passage à tout le monde.</li>
+    </ul>
+    <button class="btn btn-light vbtn" data-clip="erreurs3">▶ 3 erreurs à éviter</button>
+  </div>
+
+  <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Voir en vrai</h2>
+    <button class="btn btn-light vbtn" data-clip="demoMA">▶ Une marche arrière en entier</button>
+    <button class="btn btn-light vbtn" data-clip="coord">▶ Demi-tour : bien coordonner</button>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Faire marche arrière en voiture » (PermisFamily), « Réussir une marche arrière » et « Faire un demi-tour » (La Bonne Allure). Il faut du réseau pour les voir.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script>
+(function () {
+  'use strict';
+  (function backlink() {
+    const bl = document.getElementById('backlink');
+    bl.href = './'; bl.setAttribute('aria-label', 'Toutes les fiches');
+    if (new URLSearchParams(location.search).has('o')) bl.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+  })();
+  const $ = (id) => document.getElementById(id);
+  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+  const f1 = (n) => n.toFixed(1);
+  const DEG = 180 / Math.PI;
+
+  // ---------- voiture : position = essieu arrière, cap en radians (0 = vers la droite) ----------
+  const WB = 22, RAY = 40, TMAX = WB / RAY;
+  function sim(x, y, th, phases) {
+    const P = [{ x, y, th, ph: 0 }];
+    phases.forEach(([dist, steer], k) => { const n = Math.max(1, Math.ceil(Math.abs(dist) / .5)), ds = dist / n;
+      for (let i = 0; i < n; i++) { x += ds * Math.cos(th); y += ds * Math.sin(th); th += ds / WB * steer * TMAX; P.push({ x, y, th, ph: k, steer, rev: dist < 0 }); } });
+    return P;
+  }
+  function carSVG(fill) {
+    return `<rect x="-6" y="-8" width="34" height="16" rx="4" fill="${fill}" stroke="#F4F1EA" stroke-width="1.2"/>
+      <rect x="15" y="-6" width="7" height="12" rx="1.5" fill="#C9D6F7"/><rect x="-3" y="-6" width="4" height="12" rx="1.5" fill="#C9D6F7" opacity=".8"/>
+      <rect x="18" y="-10" width="3" height="2.5" rx="1" fill="#C9D6F7"/><rect x="18" y="7.5" width="3" height="2.5" rx="1" fill="#C9D6F7"/>`;
+  }
+  const ME = `<g id="meCar">${carSVG('#1F4FD1')}<g id="rev" opacity="0"><rect x="-7" y="-7" width="2" height="4" fill="#fff"/><rect x="-7" y="3" width="2" height="4" fill="#fff"/></g></g>`;
+  const person = (x, y) => `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="5.5" fill="#E5484D" stroke="#F4F1EA" stroke-width="1.2"/><circle r="2.4" fill="#F4F1EA"/></g>`;
+
+  // ---------- trajets ----------
+  const DROITE = sim(250, 180, 0, [[-140, 0]]);
+  const COURBE = sim(178, 180, 0, [[-10, 0], [-Math.PI / 2 * RAY, 1], [-34, 0]]);
+  const DT = sim(150, 180, 0, [[36, -1], [-22, 1], [67.7, -1], [30, 0]]);
+
+  const STEPS = [
+    { id: 'droite', k: '1. En ligne droite', d: 9000, t: '1. Reculer en ligne droite', s: 'Je regarde tout autour, puis je me tourne pour voir par la vitre arrière. Je recule au pas, sur le patinage, et je garde la même distance avec le trottoir. De temps en temps, un coup d’œil devant.', P: DROITE, look: 'back' },
+    { id: 'courbe', k: '2. En tournant', d: 10000, t: '2. Reculer en tournant', s: 'Pour que l’arrière aille à droite, je tourne le volant à droite. Je regarde là où je vais. Attention : pendant ce temps, l’avant de la voiture part de l’autre côté, sur la route.', P: COURBE, look: 'turn' },
+    { id: 'controles', k: '3. Je regarde partout', d: 11000, t: '3. Je regarde partout, tout le temps', s: 'Avant de reculer et pendant : devant, à gauche, à droite, derrière. Un piéton passe derrière : je m’arrête tout de suite et je le laisse passer. Puis je regarde encore avant de repartir.', P: DROITE, wait: true },
+    { id: 'allure', k: '4. Au pas', d: 11000, t: '4. Au pas, sans à-coups', s: 'Mauvais : je recule trop vite ou par à-coups (en rouge). Bien : je reste au pas sur le patinage. Si ça va trop vite, je rappuie un peu sur l’embrayage. Volant rapide, voiture lente.', P: DROITE, jerky: true },
+    { id: 'demi-tour', k: '5. Le demi-tour', d: 14000, t: '5. Le demi-tour en 3 temps', s: '1 : j’avance au pas en tournant tout à gauche, et je remets les roues droites juste avant le trottoir d’en face. 2 : je regarde partout, je recule en tournant à droite. 3 : je repars à gauche et je me remets dans ma voie.', P: DT, look: 'turn' }
+  ];
+
+  // ---------- extraits vidéo (secondes) ----------
+  const V = { P: ['mXwhALsXRpM', 'Extrait de « Faire marche arrière en voiture » (PermisFamily).'], M: ['hbhfDlaITC8', 'Extrait de « Réussir une marche arrière » (La Bonne Allure).'], D: ['JF1TbYVl28o', 'Extrait de « Faire un demi-tour » (La Bonne Allure).'] };
+  const CLIPS = {
+    droite: [13, 38, 'Bien s’installer pour reculer', 'M'], courbe: [54, 91, 'Le volant en marche arrière', 'P'], controles: [0, 54, 'Où regarder en marche arrière', 'P'], allure: [38, 73, 'Rester au pas', 'M'], 'demi-tour': [15, 109, 'Le demi-tour en 3 temps', 'D'],
+    erreurs3: [73, 132, '3 erreurs à éviter', 'M'], demoMA: [91, 127, 'Une marche arrière en entier', 'P'], coord: [109, 132, 'Demi-tour : bien coordonner', 'D']
+  };
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+
+  // ---------- dessin ----------
+  let curId = '';
+  const poseAt = (P, q) => P[Math.min(P.length - 1, Math.max(0, Math.round(q * (P.length - 1))))];
+  function cone(cx, cy, a, r, op) {
+    const x1 = cx + Math.cos(a - .38) * r, y1 = cy + Math.sin(a - .38) * r, x2 = cx + Math.cos(a + .38) * r, y2 = cy + Math.sin(a + .38) * r;
+    return `<path d="M${f1(cx)} ${f1(cy)} L${f1(x1)} ${f1(y1)} A${r} ${r} 0 0 1 ${f1(x2)} ${f1(y2)} Z" fill="#F2C230" opacity="${op}"/>`;
+  }
+  function draw(st, p) {
+    if (curId !== st.id) { curId = st.id; $('me').innerHTML = ME; $('trace').innerHTML = ''; const sd = st.id === 'courbe'; $('side').style.display = sd ? '' : 'none'; $('kerbB').setAttribute('d', sd ? 'M0 200 H100 M150 200 H360' : 'M0 200 H360'); }
+    let q = seg(p, .08, .92), top = '', bad = false, other = '', eye = '';
+    const P = st.P;
+    if (st.wait) {
+      const a = seg(p, .08, .3), b = seg(p, .62, .95); q = a * .4 + b * .6;
+      const py = 104 + seg(p, .22, .64) * 120; other = person(DROITE[0].x - 60 - 50, py);
+      top = p < .08 ? 'Je regarde tout autour avant de reculer' : p < .3 ? 'Je recule au pas et je regarde' : p < .62 ? 'Un piéton passe : je m’arrête' : 'Il est passé : je regarde et je repars';
+      bad = p >= .3 && p < .62;
+    } else if (st.jerky) {
+      if (p < .5) { const t = seg(p, 0, .48), n = 6, k = Math.floor(t * n), fr = t * n - k; q = (k + Math.min(1, fr * 2.4)) / n * .5; top = 'Trop vite, par à-coups'; bad = true; }
+      else { q = .5 + seg(p, .5, .95) * .5; top = 'Au pas, sur le patinage : régulier'; }
+    }
+    const s = poseAt(P, q);
+    const c = Math.cos(s.th), sn = Math.sin(s.th), cx = s.x + c * 11, cy = s.y + sn * 11;
+    // regard
+    if (p < .08 || st.wait) { const a = (performance.now() / 650) % (Math.PI * 2); eye = cone(cx, cy, a, 46, .28); }
+    else if (s.rev) {
+      let back = s.th + Math.PI; if (st.look === 'turn' && s.steer) back += s.steer * .55; // je regarde où va l'arrière
+      eye = cone(s.x - c * 4, s.y - sn * 4, back, 52, .3);
+      if (Math.floor(performance.now() / 1300) % 3 === 2) eye += cone(s.x + c * 26, s.y + sn * 26, s.th - (s.steer || 0) * .6, 30, .2); // coup d'œil devant
+    } else eye = cone(s.x + c * 26, s.y + sn * 26, s.th + (s.steer || 0) * -.4, 44, .26);
+    $('eye').innerHTML = eye; $('other').innerHTML = other;
+    $('meCar').setAttribute('transform', `translate(${f1(s.x)} ${f1(s.y)}) rotate(${f1(s.th * DEG)})`);
+    $('rev').setAttribute('opacity', s.rev ? 1 : 0);
+    // trace de l'avant (courbe) pour montrer qu'il s'écarte
+    let ex = '';
+    if (st.id === 'courbe' && s.ph >= 1) { const fx = s.x + c * 28, fy = s.y + sn * 28; ex = `<circle cx="${f1(fx)}" cy="${f1(fy)}" r="9" fill="none" stroke="#E5484D" stroke-width="2"/>`; }
+    $('extra').innerHTML = ex;
+    if (!top) {
+      if (p < .08) top = 'Avant de reculer : je regarde tout autour';
+      else if (st.id === 'droite') top = 'Je regarde derrière, je recule au pas';
+      else if (st.id === 'courbe') top = s.ph === 0 ? 'Je recule droit, au pas' : s.ph === 1 ? 'Volant à droite : l’arrière va à droite' : 'Roues droites, je finis droit';
+      else if (st.id === 'demi-tour') top = s.ph === 0 ? '1. J’avance, tout à gauche' : s.ph === 1 ? '2. Je regarde partout, je recule à droite' : s.ph === 2 ? '3. Je repars, tout à gauche' : 'Roues droites, dans ma voie';
+    }
+    $('topT').textContent = top; $('topR').setAttribute('fill', bad ? '#FCE1E1' : '#F4F1EA');
+    $('capT').textContent = st.t; $('capS').textContent = st.s;
+  }
+
+  // ---------- lecteur vidéo ----------
+  let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, vidPaused = false;
+  const stepsEl = $('steps');
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return; const [vid, src] = V[c[3]];
+    $('vT').textContent = c[2]; $('vSrc').textContent = src;
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${vid}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
+  document.querySelectorAll('[data-clip]').forEach((b) => { const c = CLIPS[b.dataset.clip]; b.textContent += ' · ' + dur(c); b.addEventListener('click', () => openClip(b.dataset.clip)); });
+  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+
+  STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
+  function loop(now) {
+    const st = STEPS[idx];
+    if (!paused) { let p = (now - t0) / st.d; if (p >= 1 + 1500 / st.d) { t0 = now; p = 0; } draw(st, Math.max(0, Math.min(1, p))); }
+    else draw(st, Math.max(0, Math.min(1, (pauseAt - t0) / st.d)));
+    requestAnimationFrame(loop);
+  }
+  $('play').addEventListener('click', () => {
+    if (paused) { t0 += performance.now() - pauseAt; paused = false; $('play').textContent = '⏸ Pause'; }
+    else { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  });
+  $('prev').addEventListener('click', () => go(Math.max(0, idx - 1)));
+  $('next').addEventListener('click', () => go((idx + 1) % STEPS.length));
+  function fromHash() {
+    const h = location.hash.replace('#', ''); const i = STEPS.findIndex((s) => s.id === h);
+    go(i >= 0 ? i : 0); if (i < 0 && h && $(h)) setTimeout(() => $(h).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+  window.addEventListener('hashchange', fromHash); fromHash();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  window.__drawAt = (i, p) => { go(i); paused = true; $('play').textContent = '▶ Lecture'; pauseAt = t0 + STEPS[i].d * p; }; // tests
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

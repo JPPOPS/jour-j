@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier situations — Jour J</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{min-height:42px;padding:0 12px;border-radius:21px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:700;color:var(--ink2);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .seg button:disabled{opacity:.35;cursor:default}
+  .lab{font-weight:700;font-size:13px;color:var(--ink2);margin:10px 0 6px}
+  .lab:first-child{margin-top:0}
+  .el{display:grid;grid-template-columns:1fr;gap:6px}
+  .el button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-size:15px;text-align:left;padding:0 12px;display:flex;gap:10px;align-items:center;cursor:pointer;color:var(--ink)}
+  .el button .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:transparent}
+  .el button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+  .el button[aria-pressed="true"] .ck{background:var(--ink);border-color:var(--ink);color:#fff}
+  .el button:disabled{opacity:.35;cursor:default}
+  .dash{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
+  .dbox{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:8px 10px}
+  .dbox .t{font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+  .dreg b{display:block;font-family:var(--display);font-size:19px;line-height:1.15;margin-top:2px}
+  .pedals{display:flex;gap:8px;align-items:flex-end;height:74px;margin-top:4px}
+  .ped{display:flex;flex-direction:column;align-items:center;gap:3px;width:40px}
+  .ped .bar{width:22px;height:52px;border-radius:6px;background:#E6E1D6;position:relative;overflow:hidden}
+  .ped .bar i{position:absolute;left:0;right:0;bottom:0;display:block}
+  .ped small{font-size:10.5px;font-weight:700;color:var(--ink2)}
+  .gear{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px}
+  .gear b{font-family:var(--display);font-size:34px;line-height:1}
+  .blinkI{font-size:20px;font-weight:800;color:#C9CCD1;height:24px}
+  .blinkI.on{color:#FFA41B}
+  .caption{font-size:16px;line-height:1.45}
+  .caption b.h{font-family:var(--display);font-size:20px;display:block;margin-bottom:4px}
+  ol.todo{margin:0;padding-left:22px}
+  ol.todo li{margin:3px 0;color:var(--ink2)}
+  ol.todo li.now{color:var(--ink);font-weight:700}
+  ol.todo li.done{color:var(--ink2);opacity:.75}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .stepsN{display:flex;gap:4px;flex-wrap:wrap}
+  .stepsN button{min-width:34px;min-height:34px;border-radius:17px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2)}
+  .stepsN button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="app" style="gap:16px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Toutes les fiches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Atelier</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Créer une situation</h1></div></div>
+
+  <div class="stage" aria-label="Plan vu du ciel de la situation">
+    <svg id="scene" viewBox="0 60 360 300" role="img" aria-label="Plan de la situation">
+      <rect x="0" y="0" width="360" height="400" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="shadow"></g>
+      <g id="eye"></g>
+      <g id="stat"></g>
+      <g id="mov"></g>
+      <g id="me"></g>
+      <g id="topB" opacity="0"><rect id="topR" x="20" y="66" width="320" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="81" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10.5" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <!-- ====== construction ====== -->
+  <section id="build" class="stack" style="gap:12px">
+    <div class="card">
+      <div class="lab">Le carrefour</div>
+      <div class="seg" id="sPlan"><button data-v="T">Intersection en T</button><button data-v="X">Carrefour en croix</button></div>
+      <div class="lab">Pour moi, il y a…</div>
+      <div class="seg" id="sSign"><button data-v="stop">Un stop</button><button data-v="cedez">Un cédez-le-passage</button><button data-v="pad">Rien : priorité à droite</button></div>
+      <div class="lab">Je vais…</div>
+      <div class="seg" id="sDir"><button data-v="L">À gauche</button><button data-v="R">À droite</button><button data-v="S">Tout droit</button></div>
+    </div>
+    <div class="card">
+      <div class="lab">Ce qu’il y a autour (touche pour ajouter)</div>
+      <div class="el" id="sEl"></div>
+    </div>
+    <button class="btn btn-primary" id="go">▶ Voir la bonne marche à suivre</button>
+    <button class="btn btn-light" id="share">Partager cette situation</button>
+    <p class="small muted" id="shareMsg" style="margin:0" hidden></p>
+  </section>
+
+  <!-- ====== lecture ====== -->
+  <section id="play" class="stack" style="gap:12px" hidden>
+    <div class="dash">
+      <div class="dbox dreg"><div class="t">Mes yeux</div><b id="dReg"></b></div>
+      <div class="dbox gear"><div class="t">Vitesse</div><b id="dGear"></b><div class="blinkI" id="dBlink" aria-label="Clignotant"></div></div>
+    </div>
+    <div class="dbox"><div class="t">Mes pieds</div>
+      <div class="pedals">
+        <div class="ped"><div class="bar"><i id="pE" style="background:#6F7480"></i></div><small>Embrayage</small></div>
+        <div class="ped"><div class="bar"><i id="pF" style="background:#E5484D"></i></div><small>Frein</small></div>
+        <div class="ped"><div class="bar"><i id="pA" style="background:#2E9E5B"></i></div><small>Accélér.</small></div>
+        <div style="flex:1;font-size:13px;line-height:1.35;color:var(--ink2);padding-left:4px" id="dFeet"></div>
+      </div>
+    </div>
+    <div class="caption" id="cap" aria-live="polite"></div>
+    <div class="stepsN" id="stepsN"></div>
+    <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="pp" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+    <button class="btn btn-light" id="edit">✎ Changer la situation</button>
+  </section>
+
+  <p class="footer">Outil de ton enseignant pour revoir une situation vue en leçon. La marche à suivre est la méthode générale : ton enseignant peut l’adapter à chaque cas. Rien n’est collecté.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  (function backlink() {
+    const bl = document.getElementById('backlink');
+    if (new URLSearchParams(location.search).has('o')) bl.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+  })();
+  const $ = (id) => document.getElementById(id);
+  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+  const sm = (t) => t * t * (3 - 2 * t);
+  const out = (t) => 1 - (1 - t) * (1 - t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const f1 = (n) => n.toFixed(1);
+  const DEG = 180 / Math.PI;
+  const W = '#F4F1EA';
+  const FONT = 'font-family="Atkinson Hyperlegible, sans-serif" font-weight="700"';
+
+  // ---------- la situation ----------
+  const ELS = [
+    { k: 'pr', t: 'Une voiture garée à droite (elle cache la vue)' },
+    { k: 'pl', t: 'Une voiture garée à gauche (elle cache la vue)' },
+    { k: 'vr', t: 'Une voiture arrive de droite' },
+    { k: 'vl', t: 'Une voiture arrive de gauche' },
+    { k: 'cr', t: 'Un cycliste arrive de droite' },
+    { k: 'vf', t: 'Une voiture en face', x: true },
+    { k: 'pi', t: 'Un piéton traverse là où je vais' },
+    { k: 'su', t: 'Une voiture me suit' }
+  ];
+  let C = { plan: 'T', sign: 'stop', dir: 'L', el: { pr: 1, vr: 1 } };
+  function readHash() {
+    const m = location.hash.match(/s=([^&]+)/); if (!m) return false;
+    const [plan, sign, dir, els] = decodeURIComponent(m[1]).split('.');
+    if (!/^(T|X)$/.test(plan) || !/^(stop|cedez|pad)$/.test(sign) || !/^(L|R|S)$/.test(dir)) return false;
+    C = { plan, sign, dir, el: {} }; (els || '').split(',').forEach((k) => { if (ELS.some((e) => e.k === k)) C.el[k] = 1; });
+    fix(); return true;
+  }
+  function fix() { if (C.plan === 'T' && C.dir === 'S') C.dir = 'L'; if (C.plan === 'T') delete C.el.vf; }
+  const code = () => [C.plan, C.sign, C.dir, Object.keys(C.el).filter((k) => C.el[k]).join(',')].join('.');
+
+  // ---------- dessin de base ----------
+  function carSVG(fill) {
+    return `<rect x="-17" y="-8" width="34" height="16" rx="4" fill="${fill}" stroke="${W}" stroke-width="1.2"/><rect x="4" y="-6" width="7" height="12" rx="1.5" fill="#C9D6F7"/><rect x="-14" y="-6" width="4" height="12" rx="1.5" fill="#C9D6F7" opacity=".8"/>`;
+  }
+  const car = (x, y, fill, deg, extra) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg || 0)})" ${extra || ''}>${carSVG(fill)}</g>`;
+  const bike = (x, y, deg, extra) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg)}) scale(1.3)" ${extra || ''}><rect x="-7" y="-1.5" width="14" height="3" rx="1.5" fill="#16181D"/><ellipse cx="0" cy="0" rx="3.6" ry="5" fill="#2E9E5B" stroke="${W}" stroke-width="1"/><circle cx="1" cy="0" r="2.2" fill="${W}"/></g>`;
+  const person = (x, y) => `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="5.5" fill="#E5484D" stroke="${W}" stroke-width="1.2"/><circle r="2.4" fill="${W}"/></g>`;
+  const ME = `<g id="meCar">${carSVG('#1F4FD1')}<g id="blL" opacity="0"><rect x="14" y="-8" width="3" height="3" fill="#FFA41B"/><rect x="-17" y="-8" width="3" height="3" fill="#FFA41B"/></g><g id="blR" opacity="0"><rect x="14" y="5" width="3" height="3" fill="#FFA41B"/><rect x="-17" y="5" width="3" height="3" fill="#FFA41B"/></g><g id="stopL" opacity="0"><rect x="-18" y="-7" width="2" height="4" fill="#FF3B3B"/><rect x="-18" y="3" width="2" height="4" fill="#FF3B3B"/></g></g>`;
+
+  // route principale y 116–204 (voie du haut : vers la gauche, voie du bas : vers la droite) ; ma route x 140–220
+  const Y_TOP = 142, Y_BOT = 178, LINE_Y = 227;
+  function roadSVG() {
+    let s = `<rect x="0" y="116" width="360" height="88" fill="#4A4F58"/><rect x="140" y="200" width="80" height="210" fill="#4A4F58"/>`;
+    if (C.plan === 'X') s += `<rect x="140" y="0" width="80" height="120" fill="#4A4F58"/>`;
+    s += `<path d="M0 204 H140 M220 204 H360" stroke="${W}" stroke-width="2"/>`;
+    s += C.plan === 'X' ? `<path d="M0 116 H140 M220 116 H360" stroke="${W}" stroke-width="2"/>` : `<line x1="0" y1="116" x2="360" y2="116" stroke="${W}" stroke-width="2"/>`;
+    s += `<path d="M0 160 H140 M220 160 H360" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".7"/>`;
+    s += `<line x1="180" y1="250" x2="180" y2="400" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".7"/><line x1="180" y1="210" x2="180" y2="250" stroke="${W}" stroke-width="2"/>`;
+    if (C.plan === 'X') s += `<line x1="180" y1="0" x2="180" y2="110" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".7"/>`;
+    // ligne d'arrêt / cédez et panneau
+    if (C.sign === 'stop') s += `<line x1="181" y1="209" x2="220" y2="209" stroke="${W}" stroke-width="4"/>` + signStop(232, 236);
+    if (C.sign === 'cedez') s += `<line x1="181" y1="209" x2="220" y2="209" stroke="${W}" stroke-width="3" stroke-dasharray="6 5"/>` + signCedez(232, 236);
+    if (C.sign === 'pad') s += signPAD(232, 240);
+    if (C.plan === 'X') { // même règle pour la route d'en face
+      if (C.sign === 'stop') s += `<line x1="140" y1="111" x2="179" y2="111" stroke="${W}" stroke-width="4"/>`;
+      if (C.sign === 'cedez') s += `<line x1="140" y1="111" x2="179" y2="111" stroke="${W}" stroke-width="3" stroke-dasharray="6 5"/>`;
+    }
+    // passages piétons
+    if (C.el.pi) s += zebra();
+    return s;
+  }
+  const signStop = (x, y) => `<g transform="translate(${x} ${y})"><line x1="0" y1="0" x2="0" y2="14" stroke="#6F7480" stroke-width="2"/><polygon points="-5,-12 5,-12 12,-5 12,5 5,12 -5,12 -12,5 -12,-5" fill="#D7263D" stroke="#fff" stroke-width="1.5"/><text x="0" y="3" text-anchor="middle" ${FONT} font-size="7" fill="#fff">STOP</text></g>`;
+  const signCedez = (x, y) => `<g transform="translate(${x} ${y})"><line x1="0" y1="0" x2="0" y2="14" stroke="#6F7480" stroke-width="2"/><polygon points="-12,-10 12,-10 0,10" fill="#fff" stroke="#D7263D" stroke-width="3" stroke-linejoin="round"/></g>`;
+  const signPAD = (x, y) => `<g transform="translate(${x} ${y})"><text x="0" y="0" text-anchor="middle" ${FONT} font-size="8.5" fill="#16181D">pas de</text><text x="0" y="10" text-anchor="middle" ${FONT} font-size="8.5" fill="#16181D">panneau</text></g>`;
+  function zebra() {
+    let s = '';
+    if (C.dir === 'L') for (let y = 120; y < 202; y += 9) s += `<rect x="88" y="${y}" width="14" height="5" fill="${W}" opacity=".85"/>`;
+    if (C.dir === 'R') for (let y = 120; y < 202; y += 9) s += `<rect x="262" y="${y}" width="14" height="5" fill="${W}" opacity=".85"/>`;
+    if (C.dir === 'S') for (let x = 143; x < 218; x += 9) s += `<rect x="${x}" y="78" width="5" height="14" fill="${W}" opacity=".85"/>`;
+    return s;
+  }
+
+  // ---------- mon trajet ----------
+  let PATH = null;
+  function buildPath() {
+    const pts = [], M = {};
+    const line = (x1, y1, x2, y2) => { const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1))); for (let i = pts.length ? 1 : 0; i <= n; i++) pts.push({ x: lerp(x1, x2, i / n), y: lerp(y1, y2, i / n) }); };
+    const mark = (k) => { M[k] = pts.length - 1; };
+    const xl = C.dir === 'L' ? 189 : C.dir === 'R' ? 206 : 200;
+    line(200, 420, 200, 312); mark('a1');
+    for (let i = 1; i <= 44; i++) pts.push({ x: lerp(200, xl, sm(i / 44)), y: 312 - i }); mark('a2');
+    line(xl, 268, xl, 244); mark('roll');
+    line(xl, 244, xl, LINE_Y); mark('line');
+    const xc = C.dir === 'L' ? xl - 3 : xl;
+    line(xl, LINE_Y, xc, 213); mark('creep');
+    if (C.dir === 'L') { line(xc, 213, xc, 172); const cx = xc - 30, cy = 172; for (let i = 1; i <= 47; i++) { const a = -i / 47 * Math.PI / 2; pts.push({ x: cx + 30 * Math.cos(a), y: cy + 30 * Math.sin(a) }); } line(cx, Y_TOP, 125, Y_TOP); mark('ped'); line(125, Y_TOP, -60, Y_TOP); }
+    if (C.dir === 'R') { line(xc, 213, xc, 202); const cx = 230, cy = 202; for (let i = 1; i <= 38; i++) { const a = Math.PI + i / 38 * Math.PI / 2; pts.push({ x: cx + 24 * Math.cos(a), y: cy + 24 * Math.sin(a) }); } line(230, Y_BOT, 240, Y_BOT); mark('ped'); line(240, Y_BOT, 430, Y_BOT); }
+    if (C.dir === 'S') { line(xc, 213, xc, 112); mark('ped'); line(xc, 112, xc, -60); }
+    mark('end');
+    for (let i = 0; i < pts.length; i++) { const a = pts[Math.max(0, i - 2)], b = pts[Math.min(pts.length - 1, i + 2)]; pts[i].h = Math.atan2(b.y - a.y, b.x - a.x); }
+    PATH = { pts, M };
+  }
+  const at = (s) => { const P = PATH.pts, i = Math.max(0, Math.min(P.length - 1, s)), i0 = Math.floor(i), i1 = Math.min(P.length - 1, i0 + 1), t = i - i0; return { x: lerp(P[i0].x, P[i1].x, t), y: lerp(P[i0].y, P[i1].y, t), h: P[t < .5 ? i0 : i1].h }; };
+  const mk = (k) => PATH.M[k];
+
+  // ---------- les autres ----------
+  // u = 0 : hors de l'écran avant, 1 : parti. Positions selon u.
+  const MOV = {
+    vr: (u) => ({ x: 400 - u * 460, y: Y_TOP, d: 180 }),
+    vl: (u) => ({ x: -40 + u * 460, y: Y_BOT, d: 0 }),
+    cr: (u) => ({ x: 390 - u * 440, y: 125, d: 180, bike: true }),
+    vf: (u) => ({ x: 160, y: 10 + u * 420, d: 90 })
+  };
+  const STOP_U = { vl: .3, vf: .2 }; // là où elle s'arrête si elle doit me céder
+  const PARK = { pr: { x: 252, y: 195 }, pl: { x: 110, y: 195 } };
+
+  // zone cachée derrière une voiture garée, vue depuis mes yeux
+  function shadowPoly(eye, o) {
+    const cs = [[o.x - 17, o.y - 8], [o.x + 17, o.y - 8], [o.x + 17, o.y + 8], [o.x - 17, o.y + 8]];
+    const ang = cs.map(([x, y]) => Math.atan2(y - eye.y, x - eye.x));
+    let iMin = 0, iMax = 0; ang.forEach((a, i) => { if (a < ang[iMin]) iMin = i; if (a > ang[iMax]) iMax = i; });
+    const far = (c) => [eye.x + (c[0] - eye.x) * 40, eye.y + (c[1] - eye.y) * 40];
+    const a = cs[iMin], b = cs[iMax];
+    return [a, far(a), far(b), b];
+  }
+  function inPoly(pt, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / (yj - yi) + xi)) c = !c; } return c; }
+
+  // ---------- la marche à suivre ----------
+  const DIRW = { L: 'à gauche', R: 'à droite', S: 'tout droit' };
+  let PH = [];
+  function build() {
+    fix(); buildPath();
+    const E = C.el, dir = C.dir, sign = C.sign, maskR = !!E.pr, maskL = !!E.pl, mask = maskR || maskL;
+    // qui je dois laisser passer ?
+    const yieldTo = [];
+    if (E.vr) yieldTo.push('vr'); if (E.cr) yieldTo.push('cr');
+    if (E.vl && sign !== 'pad') yieldTo.push('vl');
+    if (E.vf && dir === 'L') yieldTo.push('vf');
+    const vlYields = E.vl && sign === 'pad'; // la voiture de gauche a un « priorité à droite » : elle doit me laisser passer
+    const mustStop = sign === 'stop' || mask || yieldTo.length > 0;
+    const side = dir === 'L' ? 'gauche' : 'droite';
+    const P = [];
+    // 1. repérer
+    let rep = [[0, 'Je regarde loin : un carrefour arrive.']];
+    rep.push([.35, sign === 'stop' ? 'Panneau STOP : je devrai m’arrêter complètement.' : sign === 'cedez' ? 'Cédez-le-passage : je laisse passer ceux de gauche et de droite.' : 'Pas de panneau : priorité à droite.']);
+    if (mask) rep.push([.7, maskR && maskL ? 'Des voitures garées me cachent la vue des deux côtés.' : `Une voiture garée me cache la vue ${maskR ? 'à droite' : 'à gauche'}.`]);
+    P.push({ k: 'rep', t: 'Je repère', d: 7000, me: ['a0', 'a1', 'lin'], todo: rep, gear: [[0, '3']], ped: { A: [.35, .2] },
+      gaze: [[0, 'Loin devant', 'loin'], [.35, sign === 'pad' ? 'Les panneaux : aucun' : 'Le panneau', 'sign'], [.7, mask ? 'La voiture garée' : 'Loin devant', mask ? (maskR ? 'pr' : 'pl') : 'loin']] });
+    // 2. contrôles
+    const ctl = [[0, 'Rétro intérieur.']];
+    if (dir !== 'S') ctl.push([.25, `Rétro ${side}${dir === 'L' ? ', angle mort gauche' : ''}.`], [.5, `Clignotant ${side === 'gauche' ? 'à gauche' : 'à droite'}.`], [.65, dir === 'L' ? 'Je me rapproche de la ligne du milieu.' : 'Je reste bien à droite.']);
+    else ctl.push([.4, 'Je reste au milieu de ma voie, pas de clignotant.']);
+    if (E.su) ctl.push([.85, 'Une voiture me suit : je la préviens tôt.']);
+    P.push({ k: 'ctl', t: dir === 'S' ? 'Rétro et placement' : 'Rétro, clignotant, placement', d: 7500, me: ['a1', 'a2', 'lin'], todo: ctl, gear: [[0, '3']], ped: { A: [.2, .12] }, blink: dir !== 'S' ? .5 : 99,
+      gaze: [[0, 'Rétro intérieur', 'ri'], [.25, dir === 'S' ? 'Loin devant' : `Rétro ${side}`, dir === 'S' ? 'loin' : (dir === 'L' ? 'rg' : 'rd')], [.4, dir === 'L' ? 'Angle mort gauche' : 'Devant', dir === 'L' ? 'amg' : 'loin'], [.6, 'Devant', 'loin']] });
+    // 3. ralentir
+    const ral = [[0, 'Je lève le pied de l’accélérateur.'], [.2, 'Je freine doucement, puis un peu plus.'], [.45, 'Je passe la 2e.']];
+    if (mustStop) ral.push([.75, 'Juste avant l’arrêt, j’enfonce l’embrayage pour ne pas caler.']);
+    P.push({ k: 'ral', t: 'Je ralentis', d: 7500, me: ['a2', mustStop ? 'line' : 'roll', 'out'], todo: ral, gear: [[0, '3'], [.5, '2']], blink: dir !== 'S' ? 0 : 99,
+      ped: { A: (p) => p < .15 ? lerp(.12, 0, p / .15) : 0, F: (p) => p < .2 ? 0 : lerp(.2, mustStop ? .6 : .35, seg(p, .2, .9)), E: (p) => (p > .4 && p < .55) ? 1 : (mustStop && p > .75 ? 1 : 0) },
+      gaze: [[0, 'Le carrefour', 'loin'], [.5, E.su ? 'Rétro intérieur' : 'Le carrefour', E.su ? 'ri' : 'loin'], [.7, 'Le carrefour', 'loin']] });
+    // 4. arrêt
+    if (mustStop) {
+      const why = sign === 'stop' ? 'Au stop : arrêt complet, roues bien immobiles, l’avant à la ligne.' : mask ? 'Je m’arrête à la ligne : je ne vois pas assez.' : 'Quelqu’un arrive : je m’arrête à la ligne.';
+      P.push({ k: 'arr', t: sign === 'stop' ? 'Arrêt complet au stop' : 'Je m’arrête', d: 6000, me: ['line', 'line'], todo: [[0, why], [.35, 'Pied sur le frein, embrayage enfoncé.'], [.6, 'Je passe la 1re.']], gear: [[0, '2'], [.6, '1']], blink: 0,
+        ped: { F: [.6, .6], E: [1, 1] }, gaze: [[0, 'À gauche', 'G'], [.45, 'À droite', 'D']] });
+    }
+    // 5. je ne vois pas / 6. j'avance pour voir
+    if (mask) {
+      const where = maskR && maskL ? 'des deux côtés' : maskR ? 'à droite' : 'à gauche';
+      P.push({ k: 'cache', t: 'Je ne vois pas ' + where, d: 6500, me: ['line', 'line'], todo: [[0, `La voiture garée me cache la route ${where} (la zone sombre).`], [.4, 'Je ne sais pas si quelqu’un arrive : je ne m’engage pas.'], [.7, 'Je vais avancer tout doucement pour voir.']], gear: [[0, '1']], blink: 0,
+        ped: { F: [.6, .6], E: [1, 1] }, gaze: [[0, maskR ? 'À droite : je ne vois pas' : 'À gauche : je ne vois pas', maskR ? 'D' : 'G'], [.55, maskR ? 'À gauche' : 'À droite', maskR ? 'G' : 'D'], [.8, maskR ? 'À droite' : 'À gauche', maskR ? 'D' : 'G']], hide: true });
+      const av = [[0, 'Rétro intérieur : personne trop près derrière ?'], [.15, 'Pied léger sur le frein (mes feux stop préviennent). 1re enclenchée.'], [.3, 'Je relâche l’embrayage tout doucement, jusqu’au patinage.'], [.6, 'Je relâche le frein : je gagne quelques centimètres, au pas.'], [.75, `Je regarde ${where === 'à gauche' ? 'à gauche' : 'à droite'} et je surveille ma trajectoire${dir === 'L' ? ', en me décalant un peu vers la gauche' : ''}.`]];
+      P.push({ k: 'avance', t: 'J’avance pour voir', d: 10000, me: ['line', 'creep', 'late'], todo: av, gear: [[0, '1']], blink: 0,
+        ped: { E: (p) => p < .3 ? 1 : lerp(1, .55, seg(p, .3, .6)), F: (p) => p < .15 ? .6 : p < .6 ? .3 : lerp(.3, 0, seg(p, .6, .78)), A: [0, 0] },
+        gaze: [[0, 'Rétro intérieur', 'ri'], [.25, maskR ? 'À droite' : 'À gauche', maskR ? 'D' : 'G'], [.55, 'Ma trajectoire, devant', 'loin'], [.72, maskR ? 'À droite' : 'À gauche', maskR ? 'D' : 'G']], hide: true });
+    }
+    // 7. regarder
+    const stopped = mustStop;
+    if (stopped) {
+      const gz = [[0, 'À gauche', 'G'], [.3, 'À droite', 'D']];
+      if (C.plan === 'X' && dir !== 'R') gz.push([.55, 'En face', 'F']);
+      gz.push([.75, 'À gauche', 'G']);
+      const seen = [];
+      if (E.vr) seen.push('une voiture arrive de droite'); if (E.cr) seen.push('un cycliste arrive de droite'); if (E.vl) seen.push('une voiture arrive de gauche'); if (E.vf) seen.push('une voiture arrive en face');
+      const td = [[0, 'Je regarde à gauche, à droite' + (C.plan === 'X' && dir !== 'R' ? ', en face' : '') + ', et encore à gauche.']];
+      if (seen.length) td.push([.5, 'Je vois : ' + seen.join(', ') + '.']); else td.push([.5, 'Personne ne vient.']);
+      P.push({ k: 'reg', t: 'Gauche, droite, gauche', d: 7500, me: [mask ? 'creep' : 'line', mask ? 'creep' : 'line'], todo: td, gear: [[0, '1']], blink: 0,
+        ped: mask ? { E: [.55, 1], F: [0, .4] } : { E: [1, 1], F: [.6, .5] }, gaze: gz, hide: true });
+    }
+    // 8. laisser passer
+    if (yieldTo.length) {
+      const names = { vr: 'la voiture de droite', cr: 'le cycliste', vl: 'la voiture de gauche', vf: 'la voiture d’en face' };
+      const td = [[0, 'Je laisse passer ' + yieldTo.map((k) => names[k]).join(', ') + '.']];
+      if (yieldTo.includes('vf')) td.push([.35, 'Pour tourner à gauche, je laisse passer celle d’en face qui va tout droit.']);
+      td.push([.7, 'Pied sur le frein, j’attends qu’ils soient passés, puis je regarde encore.']);
+      P.push({ k: 'att', t: 'Je laisse passer', d: 9000, me: [mask ? 'creep' : 'line', mask ? 'creep' : 'line'], todo: td, gear: [[0, '1']], blink: 0, ped: { E: [1, 1], F: [.45, .45] },
+        gaze: [[0, 'Ceux qui arrivent', 'veh'], [.8, 'À gauche puis à droite', 'G'], [.9, 'À droite', 'D']], yields: yieldTo });
+    }
+    if (vlYields) {
+      P.push({ k: 'verif', t: 'Elle doit me laisser passer', d: 7500, me: [stopped ? (mask ? 'creep' : 'line') : 'roll', stopped ? (mask ? 'creep' : 'line') : 'line', 'out'], todo: [[0, 'Priorité à droite : la voiture de gauche doit me laisser passer, car je suis à sa droite.'], [.4, 'Mais je vérifie qu’elle ralentit et s’arrête vraiment.'], [.75, 'Elle s’est arrêtée : je peux y aller.']], gear: [[0, stopped ? '1' : '2']], blink: 0,
+        ped: stopped ? { E: [1, 1], F: [.45, .45] } : { F: [.3, .5], E: [0, 0] }, gaze: [[0, 'La voiture de gauche', 'vl'], [.5, 'À droite', 'D'], [.75, 'La voiture de gauche', 'vl']], vlStop: true });
+    }
+    if (!stopped && !vlYields) { // je ne m'arrête pas : je regarde en roulant au pas
+      P.push({ k: 'regR', t: 'Gauche, droite, gauche', d: 7000, me: ['roll', 'line', 'lin'], todo: [[0, 'J’arrive au pas en regardant à gauche, à droite, et encore à gauche.'], [.6, 'Personne : je n’ai pas besoin de m’arrêter.']], gear: [[0, '2']], blink: 0,
+        ped: { F: [.35, .15], E: [0, 0] }, gaze: [[0, 'À gauche', 'G'], [.3, 'À droite', 'D'], [.6, 'À gauche', 'G']] });
+    }
+    // 9. s'engager
+    const from = mask && stopped ? 'creep' : 'line';
+    const eg = [];
+    if (stopped) eg.push([0, 'Embrayage au patinage, je relâche le frein et j’accélère doucement.']); else eg.push([0, 'J’accélère doucement.']);
+    eg.push([.3, dir === 'L' ? 'Je tourne en passant après le milieu du carrefour, sans couper.' : dir === 'R' ? 'Je tourne court, près du bord droit.' : 'Je traverse tout droit, sans traîner.']);
+    eg.push([.55, 'Je regarde là où je vais.']);
+    if (stopped) eg.push([.75, 'Je relâche complètement l’embrayage.']);
+    P.push({ k: 'eng', t: 'Je m’engage', d: 7500, me: [from, E.pi ? 'ped' : 'end', E.pi ? 'out' : 'in'], todo: eg, gear: [[0, stopped ? '1' : '2']], blink: dir !== 'S' ? 0 : 99,
+      ped: stopped ? { E: (p) => p < .05 ? 1 : lerp(.55, 0, seg(p, .2, .8)), F: (p) => p < .05 ? .4 : lerp(.4, 0, seg(p, .05, .2)), A: (p) => lerp(0, .35, seg(p, .15, .5)) } : { A: [.2, .35], F: [0, 0] },
+      gaze: [[0, dir === 'R' ? 'À gauche' : 'À droite', dir === 'R' ? 'G' : 'D'], [.25, 'Là où je vais', 'sortie']] });
+    if (E.pi) {
+      P.push({ k: 'pie', t: 'Je laisse passer le piéton', d: 7000, me: ['ped', 'ped'], todo: [[0, 'Un piéton traverse la rue où je vais : il est prioritaire.'], [.3, 'Je m’arrête avant le passage piéton, embrayage enfoncé.'], [.8, 'Il est passé : je repars.']], gear: [[0, '1']], blink: dir !== 'S' ? 0 : 99,
+        ped: { E: [1, 1], F: [.5, .5] }, gaze: [[0, 'Le piéton', 'pi']], walk: true });
+    }
+    // 10. fin
+    P.push({ k: 'fin', t: 'Je reprends ma place', d: 6500, me: [E.pi ? 'ped' : 'end', 'end', 'lin'], todo: [[0, 'Je me remets à droite dans ma voie.'], [.3, 'Je passe la 2e.'], [.5, 'Le clignotant s’est coupé ? Sinon je le coupe.'], [.7, 'Coup d’œil au rétro intérieur.']], gear: [[0, stopped || E.pi ? '1' : '2'], [.3, '2']],
+      ped: { A: (p) => (p > .28 && p < .38) ? 0 : .35, E: (p) => (p > .28 && p < .38) ? 1 : 0 }, gaze: [[0, 'Loin devant', 'sortie'], [.7, 'Rétro intérieur', 'ri'], [.85, 'Loin devant', 'sortie']], after: true });
+    // le reste : positions des autres selon les étapes
+    P.forEach((ph, i) => { ph.n = i; });
+    PH = P;
+    PH.meta = { yieldTo, vlYields, mask, stopped };
+  }
+
+  // position des autres usagers à une étape donnée
+  function othersAt(ph, p) {
+    const res = []; const M = PH.meta, E = C.el;
+    const idx = (k) => PH.findIndex((x) => x.k === k);
+    const iAtt = idx('att'), iVer = idx('verif'), cur = ph.n;
+    // repères dans la chronologie
+    const iAv = idx('avance'), iReg = idx('reg') >= 0 ? idx('reg') : idx('regR');
+    ['vr', 'vl', 'cr', 'vf'].forEach((k) => {
+      if (!E[k]) return;
+      let u;
+      const yields = M.yieldTo.includes(k);
+      if (k === 'vf' && C.dir !== 'L') { u = STOP_U.vf; } // elle attend à sa ligne
+      else if (yields) {
+        const iCa = idx('cache');
+        const startI = iCa >= 0 ? iCa : iAv >= 0 ? iAv : iReg >= 0 ? iReg : iAtt;
+        const hideR = (k === 'vr' || k === 'cr') && C.el.pr, hideL = k === 'vl' && C.el.pl;
+        if (cur < startI) u = 0;
+        else if (cur === iCa) u = (hideR || hideL) ? lerp(.1, .13, p) : 0;
+        else if (cur === iAv) u = (hideR || hideL) ? lerp(.13, .16, p) : lerp(0, .16, p);
+        else if (cur === iReg) u = lerp(iAv >= 0 ? .16 : 0, .26, p);
+        else if (cur === iAtt) { const order = M.yieldTo.indexOf(k), n = M.yieldTo.length, a = order / n * .5; u = lerp(.26, 1.05, seg(p, a, a + .5 + .5 / n)); }
+        else u = 1.1;
+        if (k === 'cr' && u > 0 && u < 1.05 && cur === iAtt) { /* cycliste plus lent : déjà dans le calcul */ }
+      } else if (k === 'vl' && M.vlYields) {
+        const startI = iReg >= 0 && iReg < iVer ? iReg : iVer;
+        if (cur < startI) u = 0; else if (cur === iReg && iReg < iVer) u = lerp(0, .18, p); else if (cur === iVer) u = lerp(cur === startI ? 0 : .18, STOP_U.vl, out(seg(p, 0, .7))); else if (ph.k === 'fin') u = lerp(STOP_U.vl, 1.1, seg(p, .35, 1)); else if (ph.k === 'pie') u = STOP_U.vl; else if (iReg < iVer && cur > iReg && cur < iVer) u = .18; else u = cur > iVer ? STOP_U.vl : 0;
+        if (ph.k === 'fin' && PH.findIndex((x) => x.k === 'pie') < 0) u = lerp(STOP_U.vl, 1.1, seg(p, .2, 1));
+      } else u = 0;
+      if (u <= 0 || u >= 1.05) return;
+      const pos = MOV[k](u); res.push({ k, ...pos });
+    });
+    return res;
+  }
+
+  // ---------- regard ----------
+  function gazeAngle(kind, me) {
+    const h = me.h;
+    switch (kind) {
+      case 'loin': return [h, 150, .1];
+      case 'ri': return [h + Math.PI, 60, .2];
+      case 'rg': return [h + Math.PI - .35, 60, .18];
+      case 'rd': return [h + Math.PI + .35, 60, .18];
+      case 'amg': return [h - 2.1, 55, .3];
+      case 'G': return [Math.PI, 200, .16];
+      case 'D': return [0, 200, .16];
+      case 'F': return [-Math.PI / 2, 160, .14];
+      case 'sign': return [Math.atan2(236 - me.y, 232 - me.x), 70, .2];
+      case 'pr': return [Math.atan2(PARK.pr.y - me.y, PARK.pr.x - me.x), 90, .16];
+      case 'pl': return [Math.atan2(PARK.pl.y - me.y, PARK.pl.x - me.x), 90, .16];
+      case 'sortie': return [h, 150, .14];
+      default: return [h, 120, .14];
+    }
+  }
+  function cone(cx, cy, a, r, w) {
+    const x1 = cx + Math.cos(a - w) * r, y1 = cy + Math.sin(a - w) * r, x2 = cx + Math.cos(a + w) * r, y2 = cy + Math.sin(a + w) * r;
+    return `<path d="M${f1(cx)} ${f1(cy)} L${f1(x1)} ${f1(y1)} A${r} ${r} 0 0 1 ${f1(x2)} ${f1(y2)} Z" fill="#F2C230" opacity=".3"/>`;
+  }
+
+  // ---------- rendu ----------
+  const pick = (arr, p) => { let r = arr[0]; arr.forEach((x) => { if (p >= x[0]) r = x; }); return r; };
+  const val = (v, p) => typeof v === 'function' ? v(p) : v ? lerp(v[0], v[1], p) : 0;
+  function meAt(ph, p) {
+    const [a, b, e] = ph.me; const A = a === 'a0' ? 0 : mk(a), B = b === 'a0' ? 0 : mk(b);
+    let q = p; if (e === 'out') q = out(p); else if (e === 'in') q = p * p; else if (e === 'late') q = sm(seg(p, .6, 1)); else if (e === 'lin') q = p;
+    if (A === B) q = 0;
+    return at(lerp(A, B, Math.min(1, q * 1.08)));
+  }
+  function render(ph, p, preview) {
+    let me, othersArr, gz = null;
+    if (preview) { me = at(mk('a1') - 30); othersArr = previewOthers(); }
+    else { me = meAt(ph, p); othersArr = othersAt(ph, p); gz = pick(ph.gaze, p); }
+    $('me').innerHTML = ME;
+    $('meCar').setAttribute('transform', `translate(${f1(me.x)} ${f1(me.y)}) rotate(${f1(me.h * DEG)})`);
+    const eye = { x: me.x + Math.cos(me.h) * 6 + Math.sin(me.h) * 4, y: me.y + Math.sin(me.h) * 6 - Math.cos(me.h) * 4 };
+    // voitures garées + ombres
+    let st = '', sh = '', polys = [];
+    ['pr', 'pl'].forEach((k) => { if (!C.el[k]) return; const o = PARK[k]; st += car(o.x, o.y, '#8A8F98', 0);
+      if (me.y > 150 && me.y < 275) { const poly = shadowPoly(eye, o); polys.push(poly); sh += `<polygon points="${poly.map((c) => f1(c[0]) + ',' + f1(c[1])).join(' ')}" fill="#0B0D10" opacity=".42"/>`; } });
+    if (C.el.su) { const fy = followerY(ph, p, me, preview); if (fy < 420) st += car(200, fy, '#6F7480', -90); }
+    $('stat').innerHTML = st; $('shadow').innerHTML = sh;
+    // autres usagers (cachés s'ils sont dans l'ombre)
+    let mv = '';
+    othersArr.forEach((o) => { const hid = polys.some((poly) => inPoly(o, poly)); const ex = hid ? 'opacity=".22"' : '';
+      mv += o.bike ? bike(o.x, o.y, o.d, ex) : car(o.x, o.y, o.k === 'vf' ? '#F2C230' : '#E5E1D8', o.d, ex);
+      if (hid) mv += `<text x="${f1(o.x)}" y="${f1(o.y + 4)}" text-anchor="middle" ${FONT} font-size="12" fill="#F4F1EA">?</text>`; });
+    if (C.el.pi) { const pp = pedPos(ph, p, preview); mv += person(pp.x, pp.y); }
+    $('mov').innerHTML = mv;
+    // regard
+    if (gz) {
+      let [a, r, w] = gazeAngle(gz[2], me);
+      if (gz[2] === 'veh' && othersArr.length) { const o = othersArr[0]; a = Math.atan2(o.y - eye.y, o.x - eye.x); r = Math.min(220, Math.hypot(o.x - eye.x, o.y - eye.y) + 20); w = .14; }
+      if (gz[2] === 'vl') { const o = othersArr.find((x) => x.k === 'vl'); if (o) { a = Math.atan2(o.y - eye.y, o.x - eye.x); r = Math.hypot(o.x - eye.x, o.y - eye.y) + 20; } else a = Math.PI; }
+      if (gz[2] === 'pi') { const pp = pedPos(ph, p); a = Math.atan2(pp.y - eye.y, pp.x - eye.x); r = 70; }
+      $('eye').innerHTML = cone(eye.x, eye.y, a, r, w);
+      $('dReg').textContent = gz[1];
+    } else $('eye').innerHTML = '';
+    if (preview) { ['blL', 'blR', 'stopL'].forEach((id) => $(id).setAttribute('opacity', 0)); return; }
+    // clignotant
+    const bOn = ph.blink !== undefined && ph.blink !== 99 && p >= ph.blink && Math.floor(performance.now() / 380) % 2 === 0;
+    const blinking = ph.blink !== undefined && ph.blink !== 99 && p >= ph.blink;
+    $('blL').setAttribute('opacity', bOn && C.dir === 'L' ? 1 : 0); $('blR').setAttribute('opacity', bOn && C.dir === 'R' ? 1 : 0);
+    $('dBlink').textContent = blinking ? (C.dir === 'L' ? '◀' : '▶') : ''; $('dBlink').classList.toggle('on', bOn);
+    // pieds
+    const E = val(ph.ped.E, p), F = val(ph.ped.F, p), A = val(ph.ped.A, p);
+    $('pE').style.height = (E * 100) + '%'; $('pF').style.height = (F * 100) + '%'; $('pA').style.height = (A * 100) + '%';
+    $('stopL').setAttribute('opacity', F > .05 ? 1 : 0);
+    const feet = []; if (E > .9) feet.push('embrayage enfoncé'); else if (E > .3) feet.push('embrayage au patinage');
+    if (F > .45) feet.push('frein appuyé'); else if (F > .05) feet.push('frein léger');
+    if (A > .05) feet.push('accélérateur'); if (!feet.length) feet.push('pieds au repos');
+    $('dFeet').textContent = feet.join(' · ');
+    $('dGear').textContent = pick(ph.gear, p)[1];
+    // texte
+    const cur = ph.todo.reduce((r, x, i) => p >= x[0] ? i : r, 0);
+    const html = `<b class="h">${ph.n + 1}. ${ph.t}</b><ol class="todo">${ph.todo.map((x, i) => `<li class="${i === cur ? 'now' : i < cur ? 'done' : ''}">${x[1]}</li>`).join('')}</ol>`;
+    if ($('cap').dataset.k !== ph.k + cur) { $('cap').innerHTML = html; $('cap').dataset.k = ph.k + cur; }
+  }
+  function followerY(ph, p, me, preview) {
+    if (preview) return me.y + 60;
+    const after = ['eng', 'pie', 'fin'];
+    if (!after.includes(ph.k)) return Math.max(me.y + 58, LINE_Y + 58 + (me.y < LINE_Y ? 0 : 0));
+    if (ph.k === 'eng') return lerp(LINE_Y + 58 + (PH.meta.mask ? 0 : 0), LINE_Y + 30, seg(p, .3, 1));
+    return lerp(LINE_Y + 30, LINE_Y, seg(p, 0, 1)) ;
+  }
+  function pedPos(ph, p, preview) {
+    const i = PH.findIndex((x) => x.k === 'pie'); const cur = ph ? ph.n : 0;
+    let t = 0; if (!preview) { if (cur > i) t = 1; else if (cur === i) t = seg(p, .05, .85); }
+    if (C.dir === 'L') return { x: 95, y: lerp(110, 212, t) };
+    if (C.dir === 'R') return { x: 269, y: lerp(212, 110, t) };
+    return { x: lerp(132, 228, t), y: 85 };
+  }
+  function previewOthers() {
+    const res = []; const E = C.el;
+    if (E.vr) res.push({ k: 'vr', ...MOV.vr(.12) }); if (E.vl) res.push({ k: 'vl', ...MOV.vl(.12) });
+    if (E.cr) res.push({ k: 'cr', ...MOV.cr(.1) }); if (E.vf && C.plan === 'X') res.push({ k: 'vf', ...MOV.vf(.15) });
+    return res;
+  }
+
+  // ---------- interface de construction ----------
+  function segUI(id, key) {
+    const el = $(id);
+    el.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { C[key] = b.dataset.v; fix(); refresh(); }));
+  }
+  segUI('sPlan', 'plan'); segUI('sSign', 'sign'); segUI('sDir', 'dir');
+  $('sEl').innerHTML = ELS.map((e) => `<button data-k="${e.k}"><span class="ck">✓</span>${e.t}</button>`).join('');
+  $('sEl').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.k; C.el[k] = C.el[k] ? 0 : 1; if (!C.el[k]) delete C.el[k]; refresh(); }));
+  function refresh() {
+    [['sPlan', 'plan'], ['sSign', 'sign'], ['sDir', 'dir']].forEach(([id, k]) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === C[k]))));
+    $('sDir').querySelector('[data-v="S"]').disabled = C.plan === 'T';
+    $('sEl').querySelectorAll('button').forEach((b) => { const e = ELS.find((x) => x.k === b.dataset.k); b.disabled = !!(e.x && C.plan !== 'X'); b.setAttribute('aria-pressed', String(!!C.el[b.dataset.k])); });
+    buildPath(); $('road').innerHTML = roadSVG(); render(null, 0, true); $('dReg').textContent = '';
+    $('topB').setAttribute('opacity', 0);
+  }
+
+  // ---------- lecture ----------
+  let idx = 0, t0 = 0, paused = false, pauseAt = 0, mode = 'build';
+  function start(i) {
+    build(); $('road').innerHTML = roadSVG(); mode = 'play'; $('build').hidden = true; $('play').hidden = false;
+    $('stepsN').innerHTML = PH.map((ph, k) => `<button aria-label="Étape ${k + 1} : ${ph.t}">${k + 1}</button>`).join('');
+    [...$('stepsN').children].forEach((b, k) => b.addEventListener('click', () => go(k)));
+    go(i || 0); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function go(i) { idx = Math.max(0, Math.min(PH.length - 1, i)); t0 = performance.now(); if (paused) pauseAt = t0; $('cap').dataset.k = '';
+    [...$('stepsN').children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); $('next').textContent = idx === PH.length - 1 ? 'Revoir ›' : 'Suivant ›'; }
+  function loop(now) {
+    if (mode === 'play') { const ph = PH[idx];
+      let p; if (!paused) { p = (now - t0) / ph.d; if (p >= 1 + 1400 / ph.d) { t0 = now; p = 0; } } else p = (pauseAt - t0) / ph.d;
+      render(ph, Math.max(0, Math.min(1, p))); }
+    else if (C.el.pr || C.el.pl) render(null, 0, true);
+    requestAnimationFrame(loop);
+  }
+  $('go').addEventListener('click', () => { history.replaceState(null, '', '#s=' + code()); start(0); });
+  $('edit').addEventListener('click', () => { mode = 'build'; $('play').hidden = true; $('build').hidden = false; refresh(); });
+  $('prev').addEventListener('click', () => go(idx - 1));
+  $('next').addEventListener('click', () => go(idx === PH.length - 1 ? 0 : idx + 1));
+  $('pp').addEventListener('click', () => { if (paused) { t0 += performance.now() - pauseAt; paused = false; $('pp').textContent = '⏸ Pause'; } else { paused = true; pauseAt = performance.now(); $('pp').textContent = '▶ Lecture'; } });
+  $('share').addEventListener('click', async () => {
+    const url = location.href.split('#')[0] + '#s=' + code();
+    try { if (navigator.share) { await navigator.share({ title: 'Situation de conduite', url }); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(url); $('shareMsg').textContent = 'Lien copié : colle-le dans un message.'; } catch (e) { $('shareMsg').textContent = url; }
+    $('shareMsg').hidden = false;
+  });
+  window.__sit = { set: (c) => { C = c; fix(); refresh(); }, start, drawAt: (i, p) => { paused = true; go(i); pauseAt = t0 + PH[i].d * p; $('pp').textContent = '▶ Lecture'; }, phases: () => PH.map((x) => x.k) };
+  if (readHash()) { refresh(); start(0); } else refresh();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

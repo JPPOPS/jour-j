@@ -17,5 +17,15 @@ window.FICHES = {
   freinage: { titre: "Doser le freinage", url: "freinage.html", code: "C1.5",
     parts: [["Progressif", ""], ["Dégressif", "#degressif"], ["L’erreur : trop tard", "#tard"], ["S’arrêter en douceur", "#douceur"], ["Freiner à fond : l’ABS", "#abs"]] },
   giratoire: { titre: "Le giratoire du Héron", url: "giratoire.html", code: "C2.6",
-    parts: [["Choisir mon trajet", ""], ["Ma sortie, ma voie", "#voies"], ["Les pièges", "#pieges"]] }
+    parts: [["Choisir mon trajet", ""], ["Ma sortie, ma voie", "#voies"], ["Les pièges", "#pieges"]] },
+  intersections: { titre: "Intersections et priorités", url: "intersections.html", code: "C2.5 · C2.4 · C2.1",
+    parts: [["Repérer l’intersection", ""], ["Priorité à droite", "#droite"], ["Le stop", "#stop"], ["Le cédez-le-passage", "#cedez"], ["Tourner à gauche", "#gauche"], ["Le feu orange", "#feu"], ["Qui passe en premier ?", "#regles"]] },
+  manoeuvres: { titre: "Créneau, épi, bataille", url: "manoeuvres.html", code: "C2.7",
+    parts: [["Créneau : se placer", ""], ["Créneau : reculer", "#creneau-recul"], ["Créneau : finir", "#creneau-fin"], ["L’épi", "#epi"], ["La bataille", "#bataille"], ["Regarder partout", "#controles"], ["Au pas, sans à-coups", "#allure"], ["Les erreurs courantes", "#erreurs"]] },
+  marchearriere: { titre: "Marche arrière et demi-tour", url: "marche-arriere.html", code: "C1.9",
+    parts: [["En ligne droite", ""], ["En tournant", "#courbe"], ["Regarder partout", "#controles"], ["Au pas", "#allure"], ["Le demi-tour", "#demi-tour"], ["Les erreurs courantes", "#erreurs"]] },
+  distances: { titre: "Les distances de sécurité", url: "distances.html", code: "C3.1",
+    parts: [["2 secondes devant", ""], ["Trop près ?", "#trop-pres"], ["À l’arrêt", "#arret"], ["Sous la pluie", "#pluie"], ["Doubler un cycliste", "#cycliste"], ["Voitures garées", "#stationnes"], ["Un obstacle", "#obstacle"]] },
+  placement: { titre: "Bien se placer sur la route", url: "placement.html", code: "C2.2",
+    parts: [["Ma place dans la voie", ""], ["Mon regard", "#regard"], ["Les virages", "#virage"], ["Tourner à gauche", "#gauche"], ["Choisir sa voie", "#voie"], ["La ligne continue", "#ligne"], ["Les lignes au sol", "#lignes"]] }
 };
