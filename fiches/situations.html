@@ -2,525 +2,635 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atelier situations — Jour J</title>
-<meta name="theme-color" content="#F4F1EA">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Plateau — Jour J</title>
+<meta name="theme-color" content="#16181D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fiches.css">
 <style>
-  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
-  .stage svg{display:block;width:100%;height:auto}
-  .seg{display:flex;flex-wrap:wrap;gap:6px}
-  .seg button{min-height:42px;padding:0 12px;border-radius:21px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:700;color:var(--ink2);cursor:pointer}
-  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .seg button:disabled{opacity:.35;cursor:default}
-  .lab{font-weight:700;font-size:13px;color:var(--ink2);margin:10px 0 6px}
-  .lab:first-child{margin-top:0}
-  .el{display:grid;grid-template-columns:1fr;gap:6px}
-  .el button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-size:15px;text-align:left;padding:0 12px;display:flex;gap:10px;align-items:center;cursor:pointer;color:var(--ink)}
-  .el button .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:transparent}
-  .el button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
-  .el button[aria-pressed="true"] .ck{background:var(--ink);border-color:var(--ink);color:#fff}
-  .el button:disabled{opacity:.35;cursor:default}
-  .dash{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:stretch}
-  .dbox{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:8px 10px}
-  .dbox .t{font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
-  .dreg b{display:block;font-family:var(--display);font-size:19px;line-height:1.15;margin-top:2px}
-  .pedals{display:flex;gap:8px;align-items:flex-end;height:74px;margin-top:4px}
-  .ped{display:flex;flex-direction:column;align-items:center;gap:3px;width:40px}
-  .ped .bar{width:22px;height:52px;border-radius:6px;background:#E6E1D6;position:relative;overflow:hidden}
-  .ped .bar i{position:absolute;left:0;right:0;bottom:0;display:block}
-  .ped small{font-size:10.5px;font-weight:700;color:var(--ink2)}
-  .gear{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px}
-  .gear b{font-family:var(--display);font-size:34px;line-height:1}
-  .blinkI{font-size:20px;font-weight:800;color:#C9CCD1;height:24px}
-  .blinkI.on{color:#FFA41B}
-  .caption{font-size:16px;line-height:1.45}
-  .caption b.h{font-family:var(--display);font-size:20px;display:block;margin-bottom:4px}
-  ol.todo{margin:0;padding-left:22px}
-  ol.todo li{margin:3px 0;color:var(--ink2)}
-  ol.todo li.now{color:var(--ink);font-weight:700}
-  ol.todo li.done{color:var(--ink2);opacity:.75}
-  .ctrl{display:flex;gap:10px;align-items:center}
-  .stepsN{display:flex;gap:4px;flex-wrap:wrap}
-  .stepsN button{min-width:34px;min-height:34px;border-radius:17px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2)}
-  .stepsN button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{background:#16181D}
+  #pl{position:fixed;inset:0;display:flex;flex-direction:column;color:#F4F1EA}
+  .top{display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;background:#16181D}
+  .top h1{font-size:18px;font-weight:800;flex:1;color:#F4F1EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb{min-width:40px;height:40px;border-radius:20px;border:1px solid #3A3F48;background:#22262D;color:#F4F1EA;font-weight:700;font-size:14px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;text-decoration:none}
+  .tb:disabled{opacity:.35}
+  .tb.on{background:#F4F1EA;color:#16181D;border-color:#F4F1EA}
+  #stage{flex:1;position:relative;touch-action:none;overflow:hidden;background:#A9C08A}
+  #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+  #sel{position:absolute;left:6px;right:6px;top:6px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none}
+  #sel .tb{pointer-events:auto;background:rgba(22,24,29,.92);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  #sel .lbl{pointer-events:none;align-self:center;background:rgba(22,24,29,.85);border-radius:14px;padding:4px 10px;font-size:13px;font-weight:700}
+  .zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
+  .zoom .tb{background:rgba(22,24,29,.85)}
+  #hint{position:absolute;left:8px;bottom:8px;right:60px;font-size:12.5px;line-height:1.35;background:rgba(22,24,29,.8);border-radius:10px;padding:6px 9px;pointer-events:none}
+  .pal{background:#16181D;padding-bottom:env(safe-area-inset-bottom)}
+  .tabs{display:flex;overflow-x:auto;gap:4px;padding:6px 6px 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar,.items::-webkit-scrollbar{display:none}
+  .tabs button{flex-shrink:0;min-height:36px;border-radius:18px;border:0;background:transparent;color:#C9CCD1;font-weight:700;font-size:14px;padding:0 12px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:#F4F1EA;color:#16181D}
+  .items{display:flex;overflow-x:auto;gap:6px;padding:4px 6px 8px;scrollbar-width:none}
+  .it{flex-shrink:0;width:74px;min-height:78px;border-radius:12px;border:1px solid #3A3F48;background:#22262D;color:#F4F1EA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;cursor:pointer;font-size:11px;font-weight:700;line-height:1.1;text-align:center}
+  .it svg{width:48px;height:40px;display:block}
+  .it.on{border-color:#F2C230;box-shadow:inset 0 0 0 2px #F2C230}
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+  .sheet[hidden]{display:none}
+  .sheet .box{background:#F4F1EA;color:#16181D;border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:80vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+  .sheet h2{font-size:20px}
+  .sheet .row2{display:flex;gap:8px;align-items:center}
+  .sheet input{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line2);padding:0 12px;font-size:16px}
+  .plan{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line2);padding:8px 0}
+  .plan b{flex:1}
+  .plan button{min-height:40px;border-radius:10px;border:1px solid var(--line2);background:#fff;padding:0 10px;font-weight:700;cursor:pointer}
+  .small2{font-size:13px;color:#5A5F6B;line-height:1.4}
   [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<main id="app" style="gap:16px">
-  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Toutes les fiches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
-    <div><div class="small muted" style="font-weight:700">Atelier</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Créer une situation</h1></div></div>
-
-  <div class="stage" aria-label="Plan vu du ciel de la situation">
-    <svg id="scene" viewBox="0 60 360 300" role="img" aria-label="Plan de la situation">
-      <rect x="0" y="0" width="360" height="400" fill="#B9B4A9"/>
-      <g id="road"></g>
-      <g id="shadow"></g>
-      <g id="eye"></g>
-      <g id="stat"></g>
-      <g id="mov"></g>
-      <g id="me"></g>
-      <g id="topB" opacity="0"><rect id="topR" x="20" y="66" width="320" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="81" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10.5" fill="#16181D"></text></g>
-    </svg>
+<div id="pl">
+  <div class="top">
+    <a class="tb" href="./" id="back" aria-label="Retour aux fiches">‹</a>
+    <h1 id="title">Plateau</h1>
+    <button class="tb" id="undo" aria-label="Annuler">↶</button>
+    <button class="tb" id="redo" aria-label="Rétablir">↷</button>
+    <button class="tb" id="menuB">Menu</button>
   </div>
+  <div id="stage">
+    <svg id="cv" xmlns="http://www.w3.org/2000/svg"><g id="w"></g></svg>
+    <div id="sel"></div>
+    <div id="hint"></div>
+    <div class="zoom"><button class="tb" id="zin" aria-label="Zoomer">+</button><button class="tb" id="zout" aria-label="Dézoomer">−</button><button class="tb" id="zfit" aria-label="Tout voir">⤢</button></div>
+  </div>
+  <div class="pal">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="items" id="items"></div>
+  </div>
+</div>
 
-  <!-- ====== construction ====== -->
-  <section id="build" class="stack" style="gap:12px">
-    <div class="card">
-      <div class="lab">Le carrefour</div>
-      <div class="seg" id="sPlan"><button data-v="T">Intersection en T</button><button data-v="X">Carrefour en croix</button></div>
-      <div class="lab">Pour moi, il y a…</div>
-      <div class="seg" id="sSign"><button data-v="stop">Un stop</button><button data-v="cedez">Un cédez-le-passage</button><button data-v="pad">Rien : priorité à droite</button></div>
-      <div class="lab">Je vais…</div>
-      <div class="seg" id="sDir"><button data-v="L">À gauche</button><button data-v="R">À droite</button><button data-v="S">Tout droit</button></div>
-    </div>
-    <div class="card">
-      <div class="lab">Ce qu’il y a autour (touche pour ajouter)</div>
-      <div class="el" id="sEl"></div>
-    </div>
-    <button class="btn btn-primary" id="go">▶ Voir la bonne marche à suivre</button>
-    <button class="btn btn-light" id="share">Partager cette situation</button>
-    <p class="small muted" id="shareMsg" style="margin:0" hidden></p>
-  </section>
+<div class="sheet" id="menu" hidden><div class="box">
+  <h2>Menu</h2>
+  <button class="btn btn-primary" id="mImg">Envoyer en image</button>
+  <button class="btn btn-light" id="mShare">Envoyer le plan (lien modifiable)</button>
+  <div class="row2"><input id="mName" placeholder="Nom du plan (ex. : T rue Carnot)" maxlength="60"><button class="btn btn-dark" id="mSave" style="width:auto;padding:0 16px">Garder</button></div>
+  <div id="mList"></div>
+  <button class="btn btn-light" id="mNew">Nouveau plan vide</button>
+  <p class="small2" id="mMsg"></p>
+  <p class="small2">Les plans sont gardés sur ce téléphone seulement. Rien n’est envoyé ailleurs, sauf quand tu partages.</p>
+  <button class="btn btn-light" id="mClose">Fermer</button>
+</div></div>
 
-  <!-- ====== lecture ====== -->
-  <section id="play" class="stack" style="gap:12px" hidden>
-    <div class="dash">
-      <div class="dbox dreg"><div class="t">Mes yeux</div><b id="dReg"></b></div>
-      <div class="dbox gear"><div class="t">Vitesse</div><b id="dGear"></b><div class="blinkI" id="dBlink" aria-label="Clignotant"></div></div>
-    </div>
-    <div class="dbox"><div class="t">Mes pieds</div>
-      <div class="pedals">
-        <div class="ped"><div class="bar"><i id="pE" style="background:#6F7480"></i></div><small>Embrayage</small></div>
-        <div class="ped"><div class="bar"><i id="pF" style="background:#E5484D"></i></div><small>Frein</small></div>
-        <div class="ped"><div class="bar"><i id="pA" style="background:#2E9E5B"></i></div><small>Accélér.</small></div>
-        <div style="flex:1;font-size:13px;line-height:1.35;color:var(--ink2);padding-left:4px" id="dFeet"></div>
-      </div>
-    </div>
-    <div class="caption" id="cap" aria-live="polite"></div>
-    <div class="stepsN" id="stepsN"></div>
-    <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="pp" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
-    <button class="btn btn-light" id="edit">✎ Changer la situation</button>
-  </section>
-
-  <p class="footer">Outil de ton enseignant pour revoir une situation vue en leçon. La marche à suivre est la méthode générale : ton enseignant peut l’adapter à chaque cas. Rien n’est collecté.</p>
-</main>
 <script>
 (function () {
   'use strict';
-  (function backlink() {
-    const bl = document.getElementById('backlink');
-    if (new URLSearchParams(location.search).has('o')) bl.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
-  })();
   const $ = (id) => document.getElementById(id);
-  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
-  const sm = (t) => t * t * (3 - 2 * t);
-  const out = (t) => 1 - (1 - t) * (1 - t);
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const f1 = (n) => n.toFixed(1);
-  const DEG = 180 / Math.PI;
-  const W = '#F4F1EA';
-  const FONT = 'font-family="Atkinson Hyperlegible, sans-serif" font-weight="700"';
+  const NS = 'http://www.w3.org/2000/svg';
+  const LW = 35; // largeur d'une voie (1 unité = 10 cm)
+  const f1 = (n) => (Math.round(n * 10) / 10).toString();
+  const rad = (d) => d * Math.PI / 180, deg = (r) => r * 180 / Math.PI;
+  const norm360 = (a) => ((a % 360) + 360) % 360;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const FONT = 'font-family="Arial, Helvetica, sans-serif" font-weight="700"';
+  const W = '#F4F1EA', ROAD = '#4A4F58', WALK = '#C8C2B4', GRASS = '#A9C08A';
 
-  // ---------- la situation ----------
-  const ELS = [
-    { k: 'pr', t: 'Une voiture garée à droite (elle cache la vue)' },
-    { k: 'pl', t: 'Une voiture garée à gauche (elle cache la vue)' },
-    { k: 'vr', t: 'Une voiture arrive de droite' },
-    { k: 'vl', t: 'Une voiture arrive de gauche' },
-    { k: 'cr', t: 'Un cycliste arrive de droite' },
-    { k: 'vf', t: 'Une voiture en face', x: true },
-    { k: 'pi', t: 'Un piéton traverse là où je vais' },
-    { k: 'su', t: 'Une voiture me suit' }
-  ];
-  let C = { plan: 'T', sign: 'stop', dir: 'L', el: { pr: 1, vr: 1 } };
-  function readHash() {
-    const m = location.hash.match(/s=([^&]+)/); if (!m) return false;
-    const [plan, sign, dir, els] = decodeURIComponent(m[1]).split('.');
-    if (!/^(T|X)$/.test(plan) || !/^(stop|cedez|pad)$/.test(sign) || !/^(L|R|S)$/.test(dir)) return false;
-    C = { plan, sign, dir, el: {} }; (els || '').split(',').forEach((k) => { if (ELS.some((e) => e.k === k)) C.el[k] = 1; });
-    fix(); return true;
-  }
-  function fix() { if (C.plan === 'T' && C.dir === 'S') C.dir = 'L'; if (C.plan === 'T') delete C.el.vf; }
-  const code = () => [C.plan, C.sign, C.dir, Object.keys(C.el).filter((k) => C.el[k]).join(',')].join('.');
+  // ======================= ÉTAT =======================
+  let S = null; // { road, items:[], strokes:[] }
+  let sel = null; // {kind:'item'|'stroke'|'arm'|'ring'|'road', id}
+  let tab = 'routes', pen = { color: '#1F4FD1', dash: false }, penMode = false;
+  const hist = [], fut = [];
+  const snap = () => JSON.stringify(S);
+  function commit() { hist.push(lastSnap); if (hist.length > 60) hist.shift(); fut.length = 0; lastSnap = snap(); save(); updUndo(); }
+  let lastSnap = '';
+  function updUndo() { $('undo').disabled = !hist.length; $('redo').disabled = !fut.length; }
+  $('undo').onclick = () => { if (!hist.length) return; fut.push(snap()); S = JSON.parse(hist.pop()); lastSnap = snap(); sel = null; save(); render(); updUndo(); };
+  $('redo').onclick = () => { if (!fut.length) return; hist.push(snap()); S = JSON.parse(fut.pop()); lastSnap = snap(); sel = null; save(); render(); updUndo(); };
+  function save() { try { localStorage.setItem('jj_plateau_cur', snap()); } catch (e) { /* stockage indisponible */ } }
 
-  // ---------- dessin de base ----------
-  function carSVG(fill) {
-    return `<rect x="-17" y="-8" width="34" height="16" rx="4" fill="${fill}" stroke="${W}" stroke-width="1.2"/><rect x="4" y="-6" width="7" height="12" rx="1.5" fill="#C9D6F7"/><rect x="-14" y="-6" width="4" height="12" rx="1.5" fill="#C9D6F7" opacity=".8"/>`;
-  }
-  const car = (x, y, fill, deg, extra) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg || 0)})" ${extra || ''}>${carSVG(fill)}</g>`;
-  const bike = (x, y, deg, extra) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg)}) scale(1.3)" ${extra || ''}><rect x="-7" y="-1.5" width="14" height="3" rx="1.5" fill="#16181D"/><ellipse cx="0" cy="0" rx="3.6" ry="5" fill="#2E9E5B" stroke="${W}" stroke-width="1"/><circle cx="1" cy="0" r="2.2" fill="${W}"/></g>`;
-  const person = (x, y) => `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="5.5" fill="#E5484D" stroke="${W}" stroke-width="1.2"/><circle r="2.4" fill="${W}"/></g>`;
-  const ME = `<g id="meCar">${carSVG('#1F4FD1')}<g id="blL" opacity="0"><rect x="14" y="-8" width="3" height="3" fill="#FFA41B"/><rect x="-17" y="-8" width="3" height="3" fill="#FFA41B"/></g><g id="blR" opacity="0"><rect x="14" y="5" width="3" height="3" fill="#FFA41B"/><rect x="-17" y="5" width="3" height="3" fill="#FFA41B"/></g><g id="stopL" opacity="0"><rect x="-18" y="-7" width="2" height="4" fill="#FF3B3B"/><rect x="-18" y="3" width="2" height="4" fill="#FF3B3B"/></g></g>`;
-
-  // route principale y 116–204 (voie du haut : vers la gauche, voie du bas : vers la droite) ; ma route x 140–220
-  const Y_TOP = 142, Y_BOT = 178, LINE_Y = 227;
-  function roadSVG() {
-    let s = `<rect x="0" y="116" width="360" height="88" fill="#4A4F58"/><rect x="140" y="200" width="80" height="210" fill="#4A4F58"/>`;
-    if (C.plan === 'X') s += `<rect x="140" y="0" width="80" height="120" fill="#4A4F58"/>`;
-    s += `<path d="M0 204 H140 M220 204 H360" stroke="${W}" stroke-width="2"/>`;
-    s += C.plan === 'X' ? `<path d="M0 116 H140 M220 116 H360" stroke="${W}" stroke-width="2"/>` : `<line x1="0" y1="116" x2="360" y2="116" stroke="${W}" stroke-width="2"/>`;
-    s += `<path d="M0 160 H140 M220 160 H360" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".7"/>`;
-    s += `<line x1="180" y1="250" x2="180" y2="400" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".7"/><line x1="180" y1="210" x2="180" y2="250" stroke="${W}" stroke-width="2"/>`;
-    if (C.plan === 'X') s += `<line x1="180" y1="0" x2="180" y2="110" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".7"/>`;
-    // ligne d'arrêt / cédez et panneau
-    if (C.sign === 'stop') s += `<line x1="181" y1="209" x2="220" y2="209" stroke="${W}" stroke-width="4"/>` + signStop(232, 236);
-    if (C.sign === 'cedez') s += `<line x1="181" y1="209" x2="220" y2="209" stroke="${W}" stroke-width="3" stroke-dasharray="6 5"/>` + signCedez(232, 236);
-    if (C.sign === 'pad') s += signPAD(232, 240);
-    if (C.plan === 'X') { // même règle pour la route d'en face
-      if (C.sign === 'stop') s += `<line x1="140" y1="111" x2="179" y2="111" stroke="${W}" stroke-width="4"/>`;
-      if (C.sign === 'cedez') s += `<line x1="140" y1="111" x2="179" y2="111" stroke="${W}" stroke-width="3" stroke-dasharray="6 5"/>`;
-    }
-    // passages piétons
-    if (C.el.pi) s += zebra();
-    return s;
-  }
-  const signStop = (x, y) => `<g transform="translate(${x} ${y})"><line x1="0" y1="0" x2="0" y2="14" stroke="#6F7480" stroke-width="2"/><polygon points="-5,-12 5,-12 12,-5 12,5 5,12 -5,12 -12,5 -12,-5" fill="#D7263D" stroke="#fff" stroke-width="1.5"/><text x="0" y="3" text-anchor="middle" ${FONT} font-size="7" fill="#fff">STOP</text></g>`;
-  const signCedez = (x, y) => `<g transform="translate(${x} ${y})"><line x1="0" y1="0" x2="0" y2="14" stroke="#6F7480" stroke-width="2"/><polygon points="-12,-10 12,-10 0,10" fill="#fff" stroke="#D7263D" stroke-width="3" stroke-linejoin="round"/></g>`;
-  const signPAD = (x, y) => `<g transform="translate(${x} ${y})"><text x="0" y="0" text-anchor="middle" ${FONT} font-size="8.5" fill="#16181D">pas de</text><text x="0" y="10" text-anchor="middle" ${FONT} font-size="8.5" fill="#16181D">panneau</text></g>`;
-  function zebra() {
-    let s = '';
-    if (C.dir === 'L') for (let y = 120; y < 202; y += 9) s += `<rect x="88" y="${y}" width="14" height="5" fill="${W}" opacity=".85"/>`;
-    if (C.dir === 'R') for (let y = 120; y < 202; y += 9) s += `<rect x="262" y="${y}" width="14" height="5" fill="${W}" opacity=".85"/>`;
-    if (C.dir === 'S') for (let x = 143; x < 218; x += 9) s += `<rect x="${x}" y="78" width="5" height="14" fill="${W}" opacity=".85"/>`;
-    return s;
-  }
-
-  // ---------- mon trajet ----------
-  let PATH = null;
-  function buildPath() {
-    const pts = [], M = {};
-    const line = (x1, y1, x2, y2) => { const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1))); for (let i = pts.length ? 1 : 0; i <= n; i++) pts.push({ x: lerp(x1, x2, i / n), y: lerp(y1, y2, i / n) }); };
-    const mark = (k) => { M[k] = pts.length - 1; };
-    const xl = C.dir === 'L' ? 189 : C.dir === 'R' ? 206 : 200;
-    line(200, 420, 200, 312); mark('a1');
-    for (let i = 1; i <= 44; i++) pts.push({ x: lerp(200, xl, sm(i / 44)), y: 312 - i }); mark('a2');
-    line(xl, 268, xl, 244); mark('roll');
-    line(xl, 244, xl, LINE_Y); mark('line');
-    const xc = C.dir === 'L' ? xl - 3 : xl;
-    line(xl, LINE_Y, xc, 213); mark('creep');
-    if (C.dir === 'L') { line(xc, 213, xc, 172); const cx = xc - 30, cy = 172; for (let i = 1; i <= 47; i++) { const a = -i / 47 * Math.PI / 2; pts.push({ x: cx + 30 * Math.cos(a), y: cy + 30 * Math.sin(a) }); } line(cx, Y_TOP, 125, Y_TOP); mark('ped'); line(125, Y_TOP, -60, Y_TOP); }
-    if (C.dir === 'R') { line(xc, 213, xc, 202); const cx = 230, cy = 202; for (let i = 1; i <= 38; i++) { const a = Math.PI + i / 38 * Math.PI / 2; pts.push({ x: cx + 24 * Math.cos(a), y: cy + 24 * Math.sin(a) }); } line(230, Y_BOT, 240, Y_BOT); mark('ped'); line(240, Y_BOT, 430, Y_BOT); }
-    if (C.dir === 'S') { line(xc, 213, xc, 112); mark('ped'); line(xc, 112, xc, -60); }
-    mark('end');
-    for (let i = 0; i < pts.length; i++) { const a = pts[Math.max(0, i - 2)], b = pts[Math.min(pts.length - 1, i + 2)]; pts[i].h = Math.atan2(b.y - a.y, b.x - a.x); }
-    PATH = { pts, M };
-  }
-  const at = (s) => { const P = PATH.pts, i = Math.max(0, Math.min(P.length - 1, s)), i0 = Math.floor(i), i1 = Math.min(P.length - 1, i0 + 1), t = i - i0; return { x: lerp(P[i0].x, P[i1].x, t), y: lerp(P[i0].y, P[i1].y, t), h: P[t < .5 ? i0 : i1].h }; };
-  const mk = (k) => PATH.M[k];
-
-  // ---------- les autres ----------
-  // u = 0 : hors de l'écran avant, 1 : parti. Positions selon u.
-  const MOV = {
-    vr: (u) => ({ x: 400 - u * 460, y: Y_TOP, d: 180 }),
-    vl: (u) => ({ x: -40 + u * 460, y: Y_BOT, d: 0 }),
-    cr: (u) => ({ x: 390 - u * 440, y: 125, d: 180, bike: true }),
-    vf: (u) => ({ x: 160, y: 10 + u * 420, d: 90 })
+  // ======================= MODÈLES DE ROUTES =======================
+  const arm = (a, o) => Object.assign({ a, len: 260, lin: 1, lout: 1, axis: 'dash' }, o || {});
+  const TPL = {
+    rue: { t: 'Rue droite', road: () => ({ kind: 'j', x: 0, y: 0, fil: 40, arms: [arm(0), arm(180)] }) },
+    virage: { t: 'Virage', road: () => ({ kind: 'j', x: 0, y: 0, fil: 90, arms: [arm(180), arm(300)] }) },
+    T: { t: 'En T', road: () => ({ kind: 'j', x: 0, y: 0, fil: 40, arms: [arm(0), arm(90, { len: 220 }), arm(180)] }) },
+    X: { t: 'En croix (X)', road: () => ({ kind: 'j', x: 0, y: 0, fil: 40, arms: [arm(0), arm(90, { len: 220 }), arm(180), arm(270, { len: 220 })] }) },
+    Y: { t: 'En Y', road: () => ({ kind: 'j', x: 0, y: 0, fil: 50, arms: [arm(90, { len: 220 }), arm(235, { len: 220 }), arm(305, { len: 220 })] }) },
+    decale: { t: 'Carrefour décalé', road: () => ({ kind: 'j', x: 0, y: 0, fil: 40, arms: [arm(0), arm(180), arm(240, { len: 220 }), arm(60, { len: 220 })] }) },
+    gir: { t: 'Giratoire', road: () => ({ kind: 'j', x: 0, y: 0, fil: 45, ring: { r: 95, lanes: 1 }, arms: [arm(0), arm(90), arm(180), arm(270)] }) },
+    gir2: { t: 'Giratoire 2 voies', road: () => ({ kind: 'j', x: 0, y: 0, fil: 55, ring: { r: 130, lanes: 2 }, arms: [arm(0, { lin: 2, lout: 1 }), arm(90, { lin: 2, lout: 1 }), arm(180, { lin: 2, lout: 1 }), arm(270, { lin: 2, lout: 1 })] }) },
+    mini: { t: 'Mini-giratoire', road: () => ({ kind: 'j', x: 0, y: 0, fil: 35, ring: { r: 62, lanes: 1, mini: true }, arms: [arm(0), arm(120), arm(240)] }) },
+    deuxvoies: { t: '2 voies par sens', road: () => ({ kind: 'j', x: 0, y: 0, fil: 40, arms: [arm(0, { lin: 2, lout: 2, axis: 'solid', len: 320 }), arm(180, { lin: 2, lout: 2, axis: 'solid', len: 320 })] }) },
+    sensu: { t: 'Sens unique', road: () => ({ kind: 'j', x: 0, y: 0, fil: 40, arms: [arm(0, { lin: 0, lout: 2 }), arm(180, { lin: 2, lout: 0 }), arm(90, { lin: 1, lout: 1, len: 220 })] }) },
+    chauci: { t: 'Chaucidou', road: () => ({ kind: 'j', x: 0, y: 0, fil: 40, arms: [arm(0, { axis: 'chauci', len: 320 }), arm(180, { axis: 'chauci', len: 320 })] }) },
+    insert: { t: 'Insertion voie rapide', road: () => ({ kind: 'hw', x: 0, y: 0, L: 420, n: 2, mode: 'in', x0: -160, acc: 230, taper: 90, rlen: 260, rang: 22 }) },
+    sortie: { t: 'Sortie voie rapide', road: () => ({ kind: 'hw', x: 0, y: 0, L: 420, n: 2, mode: 'out', x0: -200, acc: 200, taper: 90, rlen: 260, rang: 22 }) },
+    parking: { t: 'Parking / aire', road: () => ({ kind: 'lot', x: 0, y: 0, w: 520, h: 300 }), items: () => { const r = []; for (let i = 0; i < 8; i++) { r.push({ type: 'place', x: -210 + i * 60, y: -110, r: 90 }); r.push({ type: 'place', x: -210 + i * 60, y: 110, r: 90 }); } return r; } },
+    vide: { t: 'Fond vide', road: () => ({ kind: 'none', x: 0, y: 0 }) }
   };
-  const STOP_U = { vl: .3, vf: .2 }; // là où elle s'arrête si elle doit me céder
-  const PARK = { pr: { x: 252, y: 195 }, pl: { x: 110, y: 195 } };
 
-  // zone cachée derrière une voiture garée, vue depuis mes yeux
-  function shadowPoly(eye, o) {
-    const cs = [[o.x - 17, o.y - 8], [o.x + 17, o.y - 8], [o.x + 17, o.y + 8], [o.x - 17, o.y + 8]];
-    const ang = cs.map(([x, y]) => Math.atan2(y - eye.y, x - eye.x));
-    let iMin = 0, iMax = 0; ang.forEach((a, i) => { if (a < ang[iMin]) iMin = i; if (a > ang[iMax]) iMax = i; });
-    const far = (c) => [eye.x + (c[0] - eye.x) * 40, eye.y + (c[1] - eye.y) * 40];
-    const a = cs[iMin], b = cs[iMax];
-    return [a, far(a), far(b), b];
+  // ======================= GÉOMÉTRIE =======================
+  const V = (x, y) => ({ x, y });
+  const add = (a, b) => V(a.x + b.x, a.y + b.y), sub = (a, b) => V(a.x - b.x, a.y - b.y), mul = (a, k) => V(a.x * k, a.y * k);
+  const dot = (a, b) => a.x * b.x + a.y * b.y, cross = (a, b) => a.x * b.y - a.y * b.x, len = (a) => Math.hypot(a.x, a.y);
+  const P = (p) => f1(p.x) + ' ' + f1(p.y);
+  function lineX(p1, d1, p2, d2) { const c = cross(d1, d2); if (Math.abs(c) < 1e-6) return null; const t = cross(sub(p2, p1), d2) / c; return add(p1, mul(d1, t)); }
+  function armVec(A) { const d = V(Math.cos(rad(A.a)), Math.sin(rad(A.a))); return { d, n: V(-d.y, d.x), ro: A.lout * LW, lo: A.lin * LW }; }
+
+  function geomJ(R) {
+    const arms = R.arms.map((A, i) => Object.assign({ i }, A, armVec(A))).sort((p, q) => norm360(p.a) - norm360(q.a));
+    const n = arms.length, mouth = {}; arms.forEach((A) => { mouth[A.i] = 0; });
+    let d = '';
+    const ring = R.ring, Ro = ring ? ring.r : 0, Rf0 = R.fil;
+    if (!n) return { d: ring ? circlePath(Ro) : '', mouth, arms };
+    for (let k = 0; k < n; k++) {
+      const A = arms[k], B = arms[(k + 1) % n];
+      const farL = add(mul(A.n, -A.lo), mul(A.d, A.len)), farR = add(mul(A.n, A.ro), mul(A.d, A.len));
+      d += (k ? ' L' : 'M') + P(farL) + ' L' + P(farR);
+      let g = norm360(B.a - A.a); if (n === 1) g = 360; if (g === 0) g = 360;
+      if (ring) {
+        const Rf = Rf0;
+        const ta = Math.sqrt(Math.max(0, (Ro + Rf) ** 2 - (A.ro + Rf) ** 2)), CfA = add(mul(A.n, A.ro + Rf), mul(A.d, ta));
+        const T1 = add(mul(A.n, A.ro), mul(A.d, ta)), T2 = mul(CfA, Ro / (Ro + Rf));
+        const tb = Math.sqrt(Math.max(0, (Ro + Rf) ** 2 - (B.lo + Rf) ** 2)), CfB = add(mul(B.n, -(B.lo + Rf)), mul(B.d, tb));
+        const T3 = mul(CfB, Ro / (Ro + Rf)), T4 = add(mul(B.n, -B.lo), mul(B.d, tb));
+        mouth[A.i] = Math.max(mouth[A.i], ta); mouth[B.i] = Math.max(mouth[B.i], tb);
+        const a2 = Math.atan2(T2.y, T2.x), a3 = Math.atan2(T3.y, T3.x); let sw = norm360(deg(a3 - a2)); if (n === 1) sw = sw || 360;
+        d += ' L' + P(T1) + arcTo(Rf, T1, T2, CfA) + ` A${f1(Ro)} ${f1(Ro)} 0 ${sw > 180 ? 1 : 0} 1 ` + P(T3) + arcTo(Rf, T3, T4, CfB) + ' L' + P(add(mul(B.n, -B.lo), mul(B.d, B.len)));
+        continue;
+      }
+      const pA = mul(A.n, A.ro), pB = mul(B.n, -B.lo);
+      if (g < 172) {
+        const Pq = lineX(pA, A.d, pB, B.d);
+        const gr = rad(g); let Rf = Rf0, kk = Rf / Math.tan(gr / 2);
+        const maxk = Math.min(A.len - dot(Pq, A.d), B.len - dot(Pq, B.d)) * .85; if (kk > maxk) { kk = Math.max(0, maxk); Rf = kk * Math.tan(gr / 2); }
+        const T1 = add(Pq, mul(A.d, kk)), T2 = add(Pq, mul(B.d, kk));
+        const bis = add(A.d, B.d), bl = len(bis) || 1, Cf = add(Pq, mul(bis, (Rf / Math.sin(gr / 2)) / bl));
+        mouth[A.i] = Math.max(mouth[A.i], dot(T1, A.d)); mouth[B.i] = Math.max(mouth[B.i], dot(T2, B.d));
+        d += ' L' + P(T1) + arcTo(Rf, T1, T2, Cf);
+      } else if (g <= 188) {
+        d += ' L' + P(pA) + ' L' + P(pB);
+      } else {
+        const r = (len(pA) + len(pB)) / 2 || 1, sw = g - 180;
+        d += ' L' + P(pA) + ` A${f1(r)} ${f1(r)} 0 ${sw > 180 ? 1 : 0} 1 ` + P(pB);
+      }
+    }
+    d += ' Z';
+    return { d, mouth, arms };
   }
-  function inPoly(pt, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / (yj - yi) + xi)) c = !c; } return c; }
+  function arcTo(r, a, b, c) { const s = cross(sub(a, c), sub(b, c)) > 0 ? 1 : 0; return ` A${f1(r)} ${f1(r)} 0 0 ${s} ` + P(b); }
+  const circlePath = (r) => `M${f1(r)} 0 A${f1(r)} ${f1(r)} 0 1 1 ${f1(-r)} 0 A${f1(r)} ${f1(r)} 0 1 1 ${f1(r)} 0 Z`;
+  const segL = (a, b, o) => `<line x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}" ${o}/>`;
 
-  // ---------- la marche à suivre ----------
-  const DIRW = { L: 'à gauche', R: 'à droite', S: 'tout droit' };
-  let PH = [];
-  function build() {
-    fix(); buildPath();
-    const E = C.el, dir = C.dir, sign = C.sign, maskR = !!E.pr, maskL = !!E.pl, mask = maskR || maskL;
-    // qui je dois laisser passer ?
-    const yieldTo = [];
-    if (E.vr) yieldTo.push('vr'); if (E.cr) yieldTo.push('cr');
-    if (E.vl && sign !== 'pad') yieldTo.push('vl');
-    if (E.vf && dir === 'L') yieldTo.push('vf');
-    const vlYields = E.vl && sign === 'pad'; // la voiture de gauche a un « priorité à droite » : elle doit me laisser passer
-    const mustStop = sign === 'stop' || mask || yieldTo.length > 0;
-    const side = dir === 'L' ? 'gauche' : 'droite';
-    const P = [];
-    // 1. repérer
-    let rep = [[0, 'Je regarde loin : un carrefour arrive.']];
-    rep.push([.35, sign === 'stop' ? 'Panneau STOP : je devrai m’arrêter complètement.' : sign === 'cedez' ? 'Cédez-le-passage : je laisse passer ceux de gauche et de droite.' : 'Pas de panneau : priorité à droite.']);
-    if (mask) rep.push([.7, maskR && maskL ? 'Des voitures garées me cachent la vue des deux côtés.' : `Une voiture garée me cache la vue ${maskR ? 'à droite' : 'à gauche'}.`]);
-    P.push({ k: 'rep', t: 'Je repère', d: 7000, me: ['a0', 'a1', 'lin'], todo: rep, gear: [[0, '3']], ped: { A: [.35, .2] },
-      gaze: [[0, 'Loin devant', 'loin'], [.35, sign === 'pad' ? 'Les panneaux : aucun' : 'Le panneau', 'sign'], [.7, mask ? 'La voiture garée' : 'Loin devant', mask ? (maskR ? 'pr' : 'pl') : 'loin']] });
-    // 2. contrôles
-    const ctl = [[0, 'Rétro intérieur.']];
-    if (dir !== 'S') ctl.push([.25, `Rétro ${side}${dir === 'L' ? ', angle mort gauche' : ''}.`], [.5, `Clignotant ${side === 'gauche' ? 'à gauche' : 'à droite'}.`], [.65, dir === 'L' ? 'Je me rapproche de la ligne du milieu.' : 'Je reste bien à droite.']);
-    else ctl.push([.4, 'Je reste au milieu de ma voie, pas de clignotant.']);
-    if (E.su) ctl.push([.85, 'Une voiture me suit : je la préviens tôt.']);
-    P.push({ k: 'ctl', t: dir === 'S' ? 'Rétro et placement' : 'Rétro, clignotant, placement', d: 7500, me: ['a1', 'a2', 'lin'], todo: ctl, gear: [[0, '3']], ped: { A: [.2, .12] }, blink: dir !== 'S' ? .5 : 99,
-      gaze: [[0, 'Rétro intérieur', 'ri'], [.25, dir === 'S' ? 'Loin devant' : `Rétro ${side}`, dir === 'S' ? 'loin' : (dir === 'L' ? 'rg' : 'rd')], [.4, dir === 'L' ? 'Angle mort gauche' : 'Devant', dir === 'L' ? 'amg' : 'loin'], [.6, 'Devant', 'loin']] });
-    // 3. ralentir
-    const ral = [[0, 'Je lève le pied de l’accélérateur.'], [.2, 'Je freine doucement, puis un peu plus.'], [.45, 'Je passe la 2e.']];
-    if (mustStop) ral.push([.75, 'Juste avant l’arrêt, j’enfonce l’embrayage pour ne pas caler.']);
-    P.push({ k: 'ral', t: 'Je ralentis', d: 7500, me: ['a2', mustStop ? 'line' : 'roll', 'out'], todo: ral, gear: [[0, '3'], [.5, '2']], blink: dir !== 'S' ? 0 : 99,
-      ped: { A: (p) => p < .15 ? lerp(.12, 0, p / .15) : 0, F: (p) => p < .2 ? 0 : lerp(.2, mustStop ? .6 : .35, seg(p, .2, .9)), E: (p) => (p > .4 && p < .55) ? 1 : (mustStop && p > .75 ? 1 : 0) },
-      gaze: [[0, 'Le carrefour', 'loin'], [.5, E.su ? 'Rétro intérieur' : 'Le carrefour', E.su ? 'ri' : 'loin'], [.7, 'Le carrefour', 'loin']] });
-    // 4. arrêt
-    if (mustStop) {
-      const why = sign === 'stop' ? 'Au stop : arrêt complet, roues bien immobiles, l’avant à la ligne.' : mask ? 'Je m’arrête à la ligne : je ne vois pas assez.' : 'Quelqu’un arrive : je m’arrête à la ligne.';
-      P.push({ k: 'arr', t: sign === 'stop' ? 'Arrêt complet au stop' : 'Je m’arrête', d: 6000, me: ['line', 'line'], todo: [[0, why], [.35, 'Pied sur le frein, embrayage enfoncé.'], [.6, 'Je passe la 1re.']], gear: [[0, '2'], [.6, '1']], blink: 0,
-        ped: { F: [.6, .6], E: [1, 1] }, gaze: [[0, 'À gauche', 'G'], [.45, 'À droite', 'D']] });
+  function roadSVG(R) {
+    if (!R || R.kind === 'none') return '';
+    let s = `<g transform="translate(${f1(R.x)} ${f1(R.y)})">`;
+    if (R.kind === 'lot') {
+      s += `<rect x="${f1(-R.w / 2 - 12)}" y="${f1(-R.h / 2 - 12)}" width="${f1(R.w + 24)}" height="${f1(R.h + 24)}" rx="20" fill="${WALK}"/><rect x="${f1(-R.w / 2)}" y="${f1(-R.h / 2)}" width="${f1(R.w)}" height="${f1(R.h)}" rx="12" fill="${ROAD}"/>`;
+      return s + '</g>';
     }
-    // 5. je ne vois pas / 6. j'avance pour voir
-    if (mask) {
-      const where = maskR && maskL ? 'des deux côtés' : maskR ? 'à droite' : 'à gauche';
-      P.push({ k: 'cache', t: 'Je ne vois pas ' + where, d: 6500, me: ['line', 'line'], todo: [[0, `La voiture garée me cache la route ${where} (la zone sombre).`], [.4, 'Je ne sais pas si quelqu’un arrive : je ne m’engage pas.'], [.7, 'Je vais avancer tout doucement pour voir.']], gear: [[0, '1']], blink: 0,
-        ped: { F: [.6, .6], E: [1, 1] }, gaze: [[0, maskR ? 'À droite : je ne vois pas' : 'À gauche : je ne vois pas', maskR ? 'D' : 'G'], [.55, maskR ? 'À gauche' : 'À droite', maskR ? 'G' : 'D'], [.8, maskR ? 'À droite' : 'À gauche', maskR ? 'D' : 'G']], hide: true });
-      const av = [[0, 'Rétro intérieur : personne trop près derrière ?'], [.15, 'Pied léger sur le frein (mes feux stop préviennent). 1re enclenchée.'], [.3, 'Je relâche l’embrayage tout doucement, jusqu’au patinage.'], [.6, 'Je relâche le frein : je gagne quelques centimètres, au pas.'], [.75, `Je regarde ${where === 'à gauche' ? 'à gauche' : 'à droite'} et je surveille ma trajectoire${dir === 'L' ? ', en me décalant un peu vers la gauche' : ''}.`]];
-      P.push({ k: 'avance', t: 'J’avance pour voir', d: 10000, me: ['line', 'creep', 'late'], todo: av, gear: [[0, '1']], blink: 0,
-        ped: { E: (p) => p < .3 ? 1 : lerp(1, .55, seg(p, .3, .6)), F: (p) => p < .15 ? .6 : p < .6 ? .3 : lerp(.3, 0, seg(p, .6, .78)), A: [0, 0] },
-        gaze: [[0, 'Rétro intérieur', 'ri'], [.25, maskR ? 'À droite' : 'À gauche', maskR ? 'D' : 'G'], [.55, 'Ma trajectoire, devant', 'loin'], [.72, maskR ? 'À droite' : 'À gauche', maskR ? 'D' : 'G']], hide: true });
-    }
-    // 7. regarder
-    const stopped = mustStop;
-    if (stopped) {
-      const gz = [[0, 'À gauche', 'G'], [.3, 'À droite', 'D']];
-      if (C.plan === 'X' && dir !== 'R') gz.push([.55, 'En face', 'F']);
-      gz.push([.75, 'À gauche', 'G']);
-      const seen = [];
-      if (E.vr) seen.push('une voiture arrive de droite'); if (E.cr) seen.push('un cycliste arrive de droite'); if (E.vl) seen.push('une voiture arrive de gauche'); if (E.vf) seen.push('une voiture arrive en face');
-      const td = [[0, 'Je regarde à gauche, à droite' + (C.plan === 'X' && dir !== 'R' ? ', en face' : '') + ', et encore à gauche.']];
-      if (seen.length) td.push([.5, 'Je vois : ' + seen.join(', ') + '.']); else td.push([.5, 'Personne ne vient.']);
-      P.push({ k: 'reg', t: 'Gauche, droite, gauche', d: 7500, me: [mask ? 'creep' : 'line', mask ? 'creep' : 'line'], todo: td, gear: [[0, '1']], blink: 0,
-        ped: mask ? { E: [.55, 1], F: [0, .4] } : { E: [1, 1], F: [.6, .5] }, gaze: gz, hide: true });
-    }
-    // 8. laisser passer
-    if (yieldTo.length) {
-      const names = { vr: 'la voiture de droite', cr: 'le cycliste', vl: 'la voiture de gauche', vf: 'la voiture d’en face' };
-      const td = [[0, 'Je laisse passer ' + yieldTo.map((k) => names[k]).join(', ') + '.']];
-      if (yieldTo.includes('vf')) td.push([.35, 'Pour tourner à gauche, je laisse passer celle d’en face qui va tout droit.']);
-      td.push([.7, 'Pied sur le frein, j’attends qu’ils soient passés, puis je regarde encore.']);
-      P.push({ k: 'att', t: 'Je laisse passer', d: 9000, me: [mask ? 'creep' : 'line', mask ? 'creep' : 'line'], todo: td, gear: [[0, '1']], blink: 0, ped: { E: [1, 1], F: [.45, .45] },
-        gaze: [[0, 'Ceux qui arrivent', 'veh'], [.8, 'À gauche puis à droite', 'G'], [.9, 'À droite', 'D']], yields: yieldTo });
-    }
-    if (vlYields) {
-      P.push({ k: 'verif', t: 'Elle doit me laisser passer', d: 7500, me: [stopped ? (mask ? 'creep' : 'line') : 'roll', stopped ? (mask ? 'creep' : 'line') : 'line', 'out'], todo: [[0, 'Priorité à droite : la voiture de gauche doit me laisser passer, car je suis à sa droite.'], [.4, 'Mais je vérifie qu’elle ralentit et s’arrête vraiment.'], [.75, 'Elle s’est arrêtée : je peux y aller.']], gear: [[0, stopped ? '1' : '2']], blink: 0,
-        ped: stopped ? { E: [1, 1], F: [.45, .45] } : { F: [.3, .5], E: [0, 0] }, gaze: [[0, 'La voiture de gauche', 'vl'], [.5, 'À droite', 'D'], [.75, 'La voiture de gauche', 'vl']], vlStop: true });
-    }
-    if (!stopped && !vlYields) { // je ne m'arrête pas : je regarde en roulant au pas
-      P.push({ k: 'regR', t: 'Gauche, droite, gauche', d: 7000, me: ['roll', 'line', 'lin'], todo: [[0, 'J’arrive au pas en regardant à gauche, à droite, et encore à gauche.'], [.6, 'Personne : je n’ai pas besoin de m’arrêter.']], gear: [[0, '2']], blink: 0,
-        ped: { F: [.35, .15], E: [0, 0] }, gaze: [[0, 'À gauche', 'G'], [.3, 'À droite', 'D'], [.6, 'À gauche', 'G']] });
-    }
-    // 9. s'engager
-    const from = mask && stopped ? 'creep' : 'line';
-    const eg = [];
-    if (stopped) eg.push([0, 'Embrayage au patinage, je relâche le frein et j’accélère doucement.']); else eg.push([0, 'J’accélère doucement.']);
-    eg.push([.3, dir === 'L' ? 'Je tourne en passant après le milieu du carrefour, sans couper.' : dir === 'R' ? 'Je tourne court, près du bord droit.' : 'Je traverse tout droit, sans traîner.']);
-    eg.push([.55, 'Je regarde là où je vais.']);
-    if (stopped) eg.push([.75, 'Je relâche complètement l’embrayage.']);
-    P.push({ k: 'eng', t: 'Je m’engage', d: 7500, me: [from, E.pi ? 'ped' : 'end', E.pi ? 'out' : 'in'], todo: eg, gear: [[0, stopped ? '1' : '2']], blink: dir !== 'S' ? 0 : 99,
-      ped: stopped ? { E: (p) => p < .05 ? 1 : lerp(.55, 0, seg(p, .2, .8)), F: (p) => p < .05 ? .4 : lerp(.4, 0, seg(p, .05, .2)), A: (p) => lerp(0, .35, seg(p, .15, .5)) } : { A: [.2, .35], F: [0, 0] },
-      gaze: [[0, dir === 'R' ? 'À gauche' : 'À droite', dir === 'R' ? 'G' : 'D'], [.25, 'Là où je vais', 'sortie']] });
-    if (E.pi) {
-      P.push({ k: 'pie', t: 'Je laisse passer le piéton', d: 7000, me: ['ped', 'ped'], todo: [[0, 'Un piéton traverse la rue où je vais : il est prioritaire.'], [.3, 'Je m’arrête avant le passage piéton, embrayage enfoncé.'], [.8, 'Il est passé : je repars.']], gear: [[0, '1']], blink: dir !== 'S' ? 0 : 99,
-        ped: { E: [1, 1], F: [.5, .5] }, gaze: [[0, 'Le piéton', 'pi']], walk: true });
-    }
-    // 10. fin
-    P.push({ k: 'fin', t: 'Je reprends ma place', d: 6500, me: [E.pi ? 'ped' : 'end', 'end', 'lin'], todo: [[0, 'Je me remets à droite dans ma voie.'], [.3, 'Je passe la 2e.'], [.5, 'Le clignotant s’est coupé ? Sinon je le coupe.'], [.7, 'Coup d’œil au rétro intérieur.']], gear: [[0, stopped || E.pi ? '1' : '2'], [.3, '2']],
-      ped: { A: (p) => (p > .28 && p < .38) ? 0 : .35, E: (p) => (p > .28 && p < .38) ? 1 : 0 }, gaze: [[0, 'Loin devant', 'sortie'], [.7, 'Rétro intérieur', 'ri'], [.85, 'Loin devant', 'sortie']], after: true });
-    // le reste : positions des autres selon les étapes
-    P.forEach((ph, i) => { ph.n = i; });
-    PH = P;
-    PH.meta = { yieldTo, vlYields, mask, stopped };
-  }
-
-  // position des autres usagers à une étape donnée
-  function othersAt(ph, p) {
-    const res = []; const M = PH.meta, E = C.el;
-    const idx = (k) => PH.findIndex((x) => x.k === k);
-    const iAtt = idx('att'), iVer = idx('verif'), cur = ph.n;
-    // repères dans la chronologie
-    const iAv = idx('avance'), iReg = idx('reg') >= 0 ? idx('reg') : idx('regR');
-    ['vr', 'vl', 'cr', 'vf'].forEach((k) => {
-      if (!E[k]) return;
-      let u;
-      const yields = M.yieldTo.includes(k);
-      if (k === 'vf' && C.dir !== 'L') { u = STOP_U.vf; } // elle attend à sa ligne
-      else if (yields) {
-        const iCa = idx('cache');
-        const startI = iCa >= 0 ? iCa : iAv >= 0 ? iAv : iReg >= 0 ? iReg : iAtt;
-        const hideR = (k === 'vr' || k === 'cr') && C.el.pr, hideL = k === 'vl' && C.el.pl;
-        if (cur < startI) u = 0;
-        else if (cur === iCa) u = (hideR || hideL) ? lerp(.1, .13, p) : 0;
-        else if (cur === iAv) u = (hideR || hideL) ? lerp(.13, .16, p) : lerp(0, .16, p);
-        else if (cur === iReg) u = lerp(iAv >= 0 ? .16 : 0, .26, p);
-        else if (cur === iAtt) { const order = M.yieldTo.indexOf(k), n = M.yieldTo.length, a = order / n * .5; u = lerp(.26, 1.05, seg(p, a, a + .5 + .5 / n)); }
-        else u = 1.1;
-        if (k === 'cr' && u > 0 && u < 1.05 && cur === iAtt) { /* cycliste plus lent : déjà dans le calcul */ }
-      } else if (k === 'vl' && M.vlYields) {
-        const startI = iReg >= 0 && iReg < iVer ? iReg : iVer;
-        if (cur < startI) u = 0; else if (cur === iReg && iReg < iVer) u = lerp(0, .18, p); else if (cur === iVer) u = lerp(cur === startI ? 0 : .18, STOP_U.vl, out(seg(p, 0, .7))); else if (ph.k === 'fin') u = lerp(STOP_U.vl, 1.1, seg(p, .35, 1)); else if (ph.k === 'pie') u = STOP_U.vl; else if (iReg < iVer && cur > iReg && cur < iVer) u = .18; else u = cur > iVer ? STOP_U.vl : 0;
-        if (ph.k === 'fin' && PH.findIndex((x) => x.k === 'pie') < 0) u = lerp(STOP_U.vl, 1.1, seg(p, .2, 1));
-      } else u = 0;
-      if (u <= 0 || u >= 1.05) return;
-      const pos = MOV[k](u); res.push({ k, ...pos });
+    if (R.kind === 'hw') return s + hwSVG(R) + '</g>';
+    const G = geomJ(R);
+    s += `<path d="${G.d}" fill="${WALK}" stroke="${WALK}" stroke-width="28" stroke-linejoin="round"/>`;
+    if (R.ring) s += `<circle r="${f1(R.ring.r + 14)}" fill="${WALK}"/>`;
+    s += `<path d="${G.d}" fill="${ROAD}"/>`;
+    if (R.ring) s += `<circle r="${f1(R.ring.r)}" fill="${ROAD}"/>`;
+    // marquages des branches
+    G.arms.forEach((A) => {
+      const m = G.mouth[A.i] + (R.ring ? 0 : 8), a = (o, t) => add(mul(A.n, o), mul(A.d, t));
+      if (m >= A.len) return;
+      const dash = 'stroke="#F4F1EA" stroke-width="2.4" stroke-dasharray="30 30"';
+      if (A.axis === 'chauci') { s += segL(a(-A.lo + 14, m), a(-A.lo + 14, A.len), dash.replace('30 30', '22 14')) + segL(a(A.ro - 14, m), a(A.ro - 14, A.len), dash.replace('30 30', '22 14')); }
+      else if (A.lin && A.lout && A.axis !== 'none') s += segL(a(0, m), a(0, A.len), A.axis === 'solid' ? 'stroke="#F4F1EA" stroke-width="2.6"' : dash);
+      for (let i = 1; i < A.lin; i++) s += segL(a(-i * LW, m), a(-i * LW, A.len), dash);
+      for (let i = 1; i < A.lout; i++) s += segL(a(i * LW, m), a(i * LW, A.len), dash);
+      if (R.ring && A.lin) s += segL(a(-A.lo + 2, m + 4), a(-2, m + 4), 'stroke="#F4F1EA" stroke-width="4" stroke-dasharray="10 8"');
     });
-    return res;
+    if (R.ring) {
+      const Ri = Math.max(14, R.ring.r - R.ring.lanes * LW - 4);
+      if (R.ring.lanes > 1) s += `<circle r="${f1(R.ring.r - LW)}" fill="none" stroke="#F4F1EA" stroke-width="2.4" stroke-dasharray="20 22"/>`;
+      s += R.ring.mini ? `<circle r="${f1(Ri)}" fill="#8E949C" stroke="#F4F1EA" stroke-width="3"/>` : `<circle r="${f1(Ri + 10)}" fill="${WALK}"/><circle r="${f1(Ri)}" fill="${GRASS}"/>`;
+    }
+    return s + '</g>';
+  }
+  function hwSVG(R) {
+    const med = 14, n = R.n, L = R.L, yb = med / 2 + n * LW, s0 = [];
+    let s = `<rect x="${-L}" y="${f1(-yb - 16)}" width="${2 * L}" height="${f1(2 * yb + 32)}" fill="${WALK}"/>`;
+    // bretelle
+    const ang = rad(R.rang), yl = yb + LW / 2;
+    let rampPoly = '', laneD = '';
+    if (R.mode === 'in') {
+      const J = V(R.x0, yl), Sx = V(R.x0 - R.rlen * Math.cos(ang), yl + R.rlen * Math.sin(ang)), dd = V(Math.cos(ang), -Math.sin(ang)), nn = V(-dd.y, dd.x);
+      rampPoly = [add(Sx, mul(nn, LW / 2)), add(J, mul(nn, LW / 2)), add(J, mul(nn, -LW / 2)), add(Sx, mul(nn, -LW / 2))];
+      laneD = `M${f1(R.x0 - 6)} ${f1(yb)} H${f1(R.x0 + R.acc)} L${f1(R.x0 + R.acc + R.taper)} ${f1(yb)} V${f1(yb)} L${f1(R.x0 + R.acc)} ${f1(yb + LW)} H${f1(R.x0 - 6)} Z`;
+    } else {
+      const x1 = R.x0 + R.taper + R.acc, J = V(x1, yl), dd = V(Math.cos(ang), Math.sin(ang)), Sx = add(J, mul(dd, R.rlen)), nn = V(-dd.y, dd.x);
+      rampPoly = [add(J, mul(nn, -LW / 2)), add(Sx, mul(nn, -LW / 2)), add(Sx, mul(nn, LW / 2)), add(J, mul(nn, LW / 2))];
+      laneD = `M${f1(R.x0)} ${f1(yb)} H${f1(x1 + 6)} V${f1(yb + LW)} H${f1(R.x0 + R.taper)} Z`;
+    }
+    const rp = 'M' + rampPoly.map(P).join(' L') + ' Z';
+    s += `<path d="${rp}" fill="${WALK}" stroke="${WALK}" stroke-width="30" stroke-linejoin="round"/><path d="${laneD}" fill="${WALK}" stroke="${WALK}" stroke-width="30" stroke-linejoin="round"/>`;
+    s += `<rect x="${-L}" y="${f1(-yb)}" width="${2 * L}" height="${f1(2 * yb)}" fill="${ROAD}"/><path d="${rp}" fill="${ROAD}"/><path d="${laneD}" fill="${ROAD}"/>`;
+    // terre-plein central + glissière
+    s += `<rect x="${-L}" y="${-med / 2 + 2}" width="${2 * L}" height="${med - 4}" fill="#8E949C"/><line x1="${-L}" y1="0" x2="${L}" y2="0" stroke="#D9D9D9" stroke-width="2"/>`;
+    const line = (y, o, x1, x2) => `<line x1="${f1(x1 === undefined ? -L : x1)}" y1="${f1(y)}" x2="${f1(x2 === undefined ? L : x2)}" y2="${f1(y)}" ${o}/>`;
+    const solid = 'stroke="#F4F1EA" stroke-width="2.4"', dash = 'stroke="#F4F1EA" stroke-width="2.4" stroke-dasharray="40 60"';
+    [-1, 1].forEach((sg) => { s += line(sg * (med / 2 + 3), solid); for (let i = 1; i < n; i++) s += line(sg * (med / 2 + i * LW), dash); });
+    s += line(-yb + 3, solid);
+    // rive droite : interrompue au niveau de la voie d'insertion / sortie
+    const a0 = R.mode === 'in' ? R.x0 : R.x0, a1 = R.mode === 'in' ? R.x0 + R.acc + R.taper : R.x0 + R.taper + R.acc;
+    s += line(yb - 3, solid, -L, a0) + line(yb - 3, solid, a1, L);
+    s += line(yb, 'stroke="#F4F1EA" stroke-width="4" stroke-dasharray="14 10"', R.mode === 'in' ? R.x0 : R.x0 + R.taper, R.mode === 'in' ? R.x0 + R.acc : a1);
+    return s;
   }
 
-  // ---------- regard ----------
-  function gazeAngle(kind, me) {
-    const h = me.h;
-    switch (kind) {
-      case 'loin': return [h, 150, .1];
-      case 'ri': return [h + Math.PI, 60, .2];
-      case 'rg': return [h + Math.PI - .35, 60, .18];
-      case 'rd': return [h + Math.PI + .35, 60, .18];
-      case 'amg': return [h - 2.1, 55, .3];
-      case 'G': return [Math.PI, 200, .16];
-      case 'D': return [0, 200, .16];
-      case 'F': return [-Math.PI / 2, 160, .14];
-      case 'sign': return [Math.atan2(236 - me.y, 232 - me.x), 70, .2];
-      case 'pr': return [Math.atan2(PARK.pr.y - me.y, PARK.pr.x - me.x), 90, .16];
-      case 'pl': return [Math.atan2(PARK.pl.y - me.y, PARK.pl.x - me.x), 90, .16];
-      case 'sortie': return [h, 150, .14];
-      default: return [h, 120, .14];
+  // poignées de la route (onglet Routes)
+  function roadHandles(R) {
+    const h = [];
+    if (!R || R.kind === 'none') return h;
+    const o = V(R.x, R.y);
+    h.push({ k: 'move', p: o, ic: '✥' });
+    if (R.kind === 'j') {
+      R.arms.forEach((A, i) => { const v = armVec(A); h.push({ k: 'arm', i, p: add(o, mul(v.d, A.len)), ic: '' }); });
+      if (R.ring) h.push({ k: 'ring', p: add(o, V(R.ring.r * Math.cos(rad(-45)), R.ring.r * Math.sin(rad(-45)))), ic: '' });
+    }
+    if (R.kind === 'lot') h.push({ k: 'lot', p: add(o, V(R.w / 2, R.h / 2)), ic: '' });
+    if (R.kind === 'hw') {
+      const yb = 7 + R.n * LW, yl = yb + LW / 2, ang = rad(R.rang);
+      h.push({ k: 'hwL', p: add(o, V(R.L, -yb / 2)), ic: '' }, { k: 'hwL2', p: add(o, V(-R.L, -yb / 2)), ic: '' });
+      if (R.mode === 'in') { h.push({ k: 'hwX0', p: add(o, V(R.x0, yl)), ic: '' }, { k: 'hwAcc', p: add(o, V(R.x0 + R.acc, yb + LW)), ic: '' }, { k: 'hwR', p: add(o, V(R.x0 - R.rlen * Math.cos(ang), yl + R.rlen * Math.sin(ang))), ic: '' }); }
+      else { const x1 = R.x0 + R.taper + R.acc; h.push({ k: 'hwX0', p: add(o, V(R.x0, yb + 4)), ic: '' }, { k: 'hwAcc', p: add(o, V(x1, yl)), ic: '' }, { k: 'hwR', p: add(o, V(x1 + R.rlen * Math.cos(ang), yl + R.rlen * Math.sin(ang))), ic: '' }); }
+    }
+    return h;
+  }
+
+  // ======================= OBJETS =======================
+  const carBody = (c, L, Wd) => `<rect x="${-L / 2}" y="${-Wd / 2}" width="${L}" height="${Wd}" rx="5" fill="${c}" stroke="#16181D" stroke-width="1.2"/><rect x="${L * .08}" y="${-Wd / 2 + 2.5}" width="${L * .17}" height="${Wd - 5}" rx="2" fill="#BFD0F2"/><rect x="${-L * .4}" y="${-Wd / 2 + 3}" width="${L * .1}" height="${Wd - 6}" rx="2" fill="#BFD0F2" opacity=".85"/><rect x="${L * .14}" y="${-Wd / 2 - 2}" width="4" height="2.4" rx="1" fill="${c}" stroke="#16181D" stroke-width=".6"/><rect x="${L * .14}" y="${Wd / 2 - .4}" width="4" height="2.4" rx="1" fill="${c}" stroke="#16181D" stroke-width=".6"/>`;
+  const COLORS = [['#1F4FD1', 'bleue'], ['#E5484D', 'rouge'], ['#2E9E5B', 'verte'], ['#F2C230', 'jaune'], ['#F4F1EA', 'blanche'], ['#2B2F36', 'noire'], ['#9B5DE5', 'violette']];
+  const SPEEDS = [30, 50, 70, 80, 90, 110, 130];
+  const signRound = (inner, ring) => `<circle r="15" fill="#fff" stroke="${ring || '#D7263D'}" stroke-width="4"/>${inner}`;
+  const tri = (inner, up) => `<polygon points="${up === false ? '-16,-13 16,-13 0,15' : '0,-16 16,13 -16,13'}" fill="#fff" stroke="#D7263D" stroke-width="3.6" stroke-linejoin="round"/>${inner}`;
+  const T = {
+    // véhicules
+    moi: { cat: 'veh', l: 'Ma voiture', layer: 3, r: 26, draw: (it) => carBody(it.c || '#1F4FD1', 45, 19) + `<circle cx="-4" cy="0" r="4.2" fill="#F2C230" stroke="#16181D" stroke-width=".8"/>` },
+    car: { cat: 'veh', l: 'Voiture', layer: 3, r: 26, color: true, draw: (it) => carBody(it.c || '#E5484D', 45, 19) },
+    van: { cat: 'veh', l: 'Utilitaire', layer: 3, r: 30, color: true, draw: (it) => carBody(it.c || '#F4F1EA', 52, 21) },
+    truck: { cat: 'veh', l: 'Camion', layer: 3, r: 50, color: true, draw: (it) => `<rect x="-48" y="-12" width="70" height="24" rx="2" fill="${it.c || '#F4F1EA'}" stroke="#16181D" stroke-width="1.2"/><rect x="24" y="-11" width="22" height="22" rx="4" fill="#8E949C" stroke="#16181D" stroke-width="1.2"/><rect x="38" y="-9" width="5" height="18" rx="1.5" fill="#BFD0F2"/>` },
+    bus: { cat: 'veh', l: 'Bus', layer: 3, r: 58, draw: () => `<rect x="-55" y="-12.5" width="110" height="25" rx="5" fill="#F2C230" stroke="#16181D" stroke-width="1.2"/><rect x="44" y="-10" width="7" height="20" rx="2" fill="#BFD0F2"/><rect x="-46" y="-6" width="84" height="12" rx="3" fill="#E0B020"/>` },
+    moto: { cat: 'veh', l: 'Moto', layer: 4, r: 14, color: true, draw: (it) => `<rect x="-11" y="-2" width="22" height="4" rx="2" fill="#16181D"/><ellipse cx="-1" cy="0" rx="6" ry="5" fill="${it.c || '#E5484D'}" stroke="#16181D" stroke-width="1"/><circle cx="-2" cy="0" r="3.4" fill="#2B2F36"/><line x1="6" y1="-6" x2="6" y2="6" stroke="#16181D" stroke-width="1.6"/>` },
+    velo: { cat: 'veh', l: 'Vélo', layer: 4, r: 12, color: true, draw: (it) => `<rect x="-9" y="-1.2" width="18" height="2.4" rx="1.2" fill="#16181D"/><ellipse cx="-1" cy="0" rx="4" ry="5.2" fill="${it.c || '#2E9E5B'}" stroke="#16181D" stroke-width="1"/><circle cx="0" cy="0" r="2.6" fill="#F2D0A9"/><line x1="5" y1="-5" x2="5" y2="5" stroke="#16181D" stroke-width="1.3"/>` },
+    pieton: { cat: 'veh', l: 'Piéton', layer: 4, r: 10, color: true, draw: (it) => `<ellipse rx="4.5" ry="7" fill="${it.c || '#E5484D'}" stroke="#16181D" stroke-width="1"/><circle r="3.6" fill="#F2D0A9" stroke="#16181D" stroke-width=".8"/>` },
+    enfant: { cat: 'veh', l: 'Enfant', layer: 4, r: 8, draw: () => `<ellipse rx="3.4" ry="5" fill="#F2C230" stroke="#16181D" stroke-width="1"/><circle r="2.7" fill="#F2D0A9" stroke="#16181D" stroke-width=".8"/>` },
+    tracteur: { cat: 'veh', l: 'Tracteur', layer: 3, r: 26, draw: () => `<rect x="-20" y="-12" width="22" height="24" rx="3" fill="#2E9E5B" stroke="#16181D" stroke-width="1.2"/><rect x="2" y="-8" width="20" height="16" rx="3" fill="#2E9E5B" stroke="#16181D" stroke-width="1.2"/><rect x="-18" y="-16" width="14" height="5" rx="2" fill="#16181D"/><rect x="-18" y="11" width="14" height="5" rx="2" fill="#16181D"/><rect x="10" y="-11" width="9" height="4" rx="1.5" fill="#16181D"/><rect x="10" y="7" width="9" height="4" rx="1.5" fill="#16181D"/>` },
+    // panneaux
+    stop: { cat: 'sign', l: 'Stop', layer: 5, r: 18, draw: () => `<polygon points="-6.5,-15.5 6.5,-15.5 15.5,-6.5 15.5,6.5 6.5,15.5 -6.5,15.5 -15.5,6.5 -15.5,-6.5" fill="#D7263D" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" ${FONT} font-size="9.5" fill="#fff">STOP</text>` },
+    cedez: { cat: 'sign', l: 'Cédez le passage', layer: 5, r: 18, draw: () => tri('', false) },
+    pad: { cat: 'sign', l: 'Priorité à droite', layer: 5, r: 18, draw: () => tri('<path d="M0 -4 V9 M-6 3 L6 3" stroke="none"/><line x1="-5" y1="-1" x2="5" y2="9" stroke="#16181D" stroke-width="2.6"/><line x1="5" y1="-1" x2="-5" y2="9" stroke="#16181D" stroke-width="2.6"/>') },
+    ponct: { cat: 'sign', l: 'Priorité ponctuelle', layer: 5, r: 18, draw: () => tri('<line x1="0" y1="-5" x2="0" y2="10" stroke="#16181D" stroke-width="4"/><line x1="-6" y1="4" x2="6" y2="4" stroke="#16181D" stroke-width="2"/>') },
+    prio: { cat: 'sign', l: 'Route prioritaire', layer: 5, r: 18, draw: () => `<polygon points="0,-17 17,0 0,17 -17,0" fill="#fff" stroke="#16181D" stroke-width="1.4"/><polygon points="0,-11 11,0 0,11 -11,0" fill="#F2C230"/>` },
+    finprio: { cat: 'sign', l: 'Fin de prioritaire', layer: 5, r: 18, draw: () => `<polygon points="0,-17 17,0 0,17 -17,0" fill="#fff" stroke="#16181D" stroke-width="1.4"/><polygon points="0,-11 11,0 0,11 -11,0" fill="#F2C230"/><line x1="-10" y1="10" x2="10" y2="-10" stroke="#16181D" stroke-width="3"/>` },
+    girs: { cat: 'sign', l: 'Giratoire', layer: 5, r: 18, draw: () => tri('<circle cx="0" cy="3" r="5.5" fill="none" stroke="#16181D" stroke-width="2.2"/><path d="M5.5 3 l2 -3 M-5.5 3 l-2 3 M0 -2.5 l3 -1.5" stroke="#16181D" stroke-width="2"/>') },
+    feu: { cat: 'sign', l: 'Feu tricolore', layer: 5, r: 20, tap: 'feu', draw: (it) => { const c = it.v || 'r'; return `<rect x="-8" y="-19" width="16" height="38" rx="4" fill="#16181D" stroke="#fff" stroke-width="1"/><circle cy="-11" r="4.6" fill="${c === 'r' ? '#FF3B3B' : '#4A1515'}"/><circle cy="0" r="4.6" fill="${c === 'o' ? '#FFA41B' : '#4A3515'}"/><circle cy="11" r="4.6" fill="${c === 'v' ? '#2ED06E' : '#153A25'}"/>`; } },
+    sensint: { cat: 'sign', l: 'Sens interdit', layer: 5, r: 18, draw: () => `<circle r="16" fill="#D7263D" stroke="#fff" stroke-width="1.5"/><rect x="-10" y="-3" width="20" height="6" fill="#fff"/>` },
+    limite: { cat: 'sign', l: 'Limitation', layer: 5, r: 18, tap: 'speed', draw: (it) => signRound(`<text y="5.5" text-anchor="middle" ${FONT} font-size="${(it.v || 50) > 99 ? 11.5 : 14}" fill="#16181D">${it.v || 50}</text>`) },
+    nodep: { cat: 'sign', l: 'Interdit de dépasser', layer: 5, r: 18, draw: () => signRound('<rect x="-10" y="-4" width="8" height="9" rx="2" fill="#D7263D"/><rect x="2" y="-4" width="8" height="9" rx="2" fill="#16181D"/>') },
+    notg: { cat: 'sign', l: 'Interdit à gauche', layer: 5, r: 18, draw: () => signRound('<path d="M4 9 V-1 Q4 -5 0 -5 H-6 M-3 -9 L-7 -5 L-3 -1" fill="none" stroke="#16181D" stroke-width="2.6"/><line x1="-11" y1="11" x2="11" y2="-11" stroke="#D7263D" stroke-width="3"/>') },
+    notd: { cat: 'sign', l: 'Interdit à droite', layer: 5, r: 18, draw: () => signRound('<path d="M-4 9 V-1 Q-4 -5 0 -5 H6 M3 -9 L7 -5 L3 -1" fill="none" stroke="#16181D" stroke-width="2.6"/><line x1="-11" y1="-11" x2="11" y2="11" stroke="#D7263D" stroke-width="3"/>') },
+    oblig: { cat: 'sign', l: 'Obligation tout droit', layer: 5, r: 18, draw: () => `<circle r="16" fill="#1F5FB8" stroke="#fff" stroke-width="1.5"/><path d="M0 10 V-6 M-6 -1 L0 -8 L6 -1" fill="none" stroke="#fff" stroke-width="3"/>` },
+    obligd: { cat: 'sign', l: 'Obligation à droite', layer: 5, r: 18, draw: () => `<circle r="16" fill="#1F5FB8" stroke="#fff" stroke-width="1.5"/><path d="M-4 10 V0 Q-4 -4 0 -4 H7 M2 -9 L7 -4 L2 1" fill="none" stroke="#fff" stroke-width="3"/>` },
+    obligg: { cat: 'sign', l: 'Obligation à gauche', layer: 5, r: 18, draw: () => `<circle r="16" fill="#1F5FB8" stroke="#fff" stroke-width="1.5"/><path d="M4 10 V0 Q4 -4 0 -4 H-7 M-2 -9 L-7 -4 L-2 1" fill="none" stroke="#fff" stroke-width="3"/>` },
+    pietons: { cat: 'sign', l: 'Passage piétons', layer: 5, r: 18, draw: () => `<rect x="-15" y="-15" width="30" height="30" rx="3" fill="#1F5FB8" stroke="#fff" stroke-width="1.5"/><polygon points="0,-11 11,9 -11,9" fill="#fff"/><circle cx="0" cy="-1" r="2" fill="#16181D"/><line x1="0" y1="1" x2="-2" y2="7" stroke="#16181D" stroke-width="2"/>` },
+    danger: { cat: 'sign', l: 'Danger', layer: 5, r: 18, draw: () => tri(`<text y="10" text-anchor="middle" ${FONT} font-size="15" fill="#16181D">!</text>`) },
+    travaux: { cat: 'sign', l: 'Travaux', layer: 5, r: 18, draw: () => `<polygon points="0,-16 16,13 -16,13" fill="#F2C230" stroke="#D7263D" stroke-width="3.6" stroke-linejoin="round"/><circle cx="-1" cy="-2" r="2" fill="#16181D"/><path d="M-1 0 L-3 7 M-2 3 L4 1 M4 1 L7 8" stroke="#16181D" stroke-width="2" fill="none"/>` },
+    // marquages au sol
+    lstop: { cat: 'mark', l: 'Ligne stop', layer: 1, r: 20, size: true, draw: (it) => { const h = (it.s || 1) * LW; return `<rect x="-2.5" y="${-h / 2}" width="5" height="${h}" fill="#F4F1EA"/>`; } },
+    lcedez: { cat: 'mark', l: 'Ligne cédez', layer: 1, r: 20, size: true, draw: (it) => { const h = (it.s || 1) * LW; return `<line x1="0" y1="${-h / 2}" x2="0" y2="${h / 2}" stroke="#F4F1EA" stroke-width="4" stroke-dasharray="8 6"/>`; } },
+    zebra: { cat: 'mark', l: 'Passage piétons', layer: 1, r: 26, size: true, draw: (it) => { const h = (it.s || 2) * LW; let s = ''; for (let y = -h / 2 + 2; y < h / 2 - 2; y += 10) s += `<rect x="-12" y="${f1(y)}" width="24" height="5.5" fill="#F4F1EA"/>`; return s; } },
+    fdroit: { cat: 'mark', l: 'Flèche tout droit', layer: 1, r: 18, draw: () => `<path d="M-18 -2.5 H6 V-8 L18 0 L6 8 V2.5 H-18 Z" fill="#F4F1EA"/>` },
+    fgauche: { cat: 'mark', l: 'Flèche à gauche', layer: 1, r: 18, draw: () => `<path d="M-18 -2.5 H2 V-10 H-3 L5 -20 L13 -10 H8 V2.5 H-18 Z" fill="#F4F1EA"/>` },
+    fdroite: { cat: 'mark', l: 'Flèche à droite', layer: 1, r: 18, draw: () => `<path d="M-18 2.5 H2 V10 H-3 L5 20 L13 10 H8 V-2.5 H-18 Z" fill="#F4F1EA"/>` },
+    lcont: { cat: 'mark', l: 'Ligne continue', layer: 1, r: 40, size: true, draw: (it) => { const h = (it.s || 2) * 60; return `<rect x="${-h / 2}" y="-1.4" width="${h}" height="2.8" fill="#F4F1EA"/>`; } },
+    ldisc: { cat: 'mark', l: 'Ligne discontinue', layer: 1, r: 40, size: true, draw: (it) => { const h = (it.s || 2) * 60; return `<line x1="${-h / 2}" y1="0" x2="${h / 2}" y2="0" stroke="#F4F1EA" stroke-width="2.6" stroke-dasharray="30 30"/>`; } },
+    place: { cat: 'mark', l: 'Place de parking', layer: 1, r: 26, draw: () => `<path d="M-25 -12 H25 M-25 12 H25 M-25 -12 V12" stroke="#F4F1EA" stroke-width="2.4" fill="none"/>` },
+    hachures: { cat: 'mark', l: 'Zébras', layer: 1, r: 30, draw: () => { let s = '<rect x="-30" y="-14" width="60" height="28" fill="none" stroke="#F4F1EA" stroke-width="2"/>'; for (let x = -26; x < 30; x += 10) s += `<line x1="${x}" y1="14" x2="${x + 8}" y2="-14" stroke="#F4F1EA" stroke-width="2.4"/>`; return s; } },
+    // décor
+    maison: { cat: 'deco', l: 'Maison', layer: 2, r: 40, draw: () => `<rect x="-38" y="-30" width="76" height="60" fill="#C96A4A" stroke="#7A3A26" stroke-width="2"/><line x1="-38" y1="0" x2="38" y2="0" stroke="#7A3A26" stroke-width="2"/>` },
+    immeuble: { cat: 'deco', l: 'Immeuble', layer: 2, r: 60, draw: () => `<rect x="-60" y="-40" width="120" height="80" fill="#9AA0A8" stroke="#5A5F6B" stroke-width="2"/><rect x="-50" y="-30" width="100" height="60" fill="none" stroke="#7A8088" stroke-width="2"/>` },
+    mur: { cat: 'deco', l: 'Mur', layer: 2, r: 50, size: true, draw: (it) => { const h = (it.s || 2) * 50; return `<rect x="${-h / 2}" y="-4" width="${h}" height="8" fill="#8A7E6E" stroke="#5E5446" stroke-width="1.2"/>`; } },
+    haie: { cat: 'deco', l: 'Haie', layer: 2, r: 50, size: true, draw: (it) => { const h = (it.s || 2) * 50; return `<rect x="${-h / 2}" y="-9" width="${h}" height="18" rx="9" fill="#4F7A3A" stroke="#355428" stroke-width="1.5"/>`; } },
+    arbre: { cat: 'deco', l: 'Arbre', layer: 6, r: 24, draw: () => `<circle r="22" fill="#4F7A3A" opacity=".92" stroke="#355428" stroke-width="2"/><circle cx="-6" cy="-6" r="8" fill="#6A9850" opacity=".8"/>` },
+    cone: { cat: 'deco', l: 'Cône', layer: 4, r: 8, draw: () => `<circle r="6" fill="#FF7A1A" stroke="#fff" stroke-width="1.5"/><circle r="2" fill="#fff"/>` },
+    barriere: { cat: 'deco', l: 'Barrière travaux', layer: 4, r: 24, draw: () => `<rect x="-22" y="-3.5" width="44" height="7" fill="#fff" stroke="#D7263D" stroke-width="1"/>${[-16, -4, 8].map((x) => `<rect x="${x}" y="-3.5" width="6" height="7" fill="#D7263D"/>`).join('')}` },
+    obstacle: { cat: 'deco', l: 'Obstacle', layer: 4, r: 14, draw: () => `<rect x="-12" y="-10" width="24" height="20" rx="3" fill="#8A6A3A" stroke="#5A4426" stroke-width="1.5"/><line x1="-12" y1="-10" x2="12" y2="10" stroke="#5A4426" stroke-width="1.5"/><line x1="12" y1="-10" x2="-12" y2="10" stroke="#5A4426" stroke-width="1.5"/>` },
+    // annotations
+    regard: { cat: 'note', l: 'Regard', layer: 7, r: 30, size: true, draw: (it) => { const r = 40 + (it.s || 2) * 40; return `<path d="M0 0 L${f1(r * Math.cos(.35))} ${f1(-r * Math.sin(.35))} A${r} ${r} 0 0 1 ${f1(r * Math.cos(.35))} ${f1(r * Math.sin(.35))} Z" fill="#F2C230" opacity=".38" stroke="#F2C230" stroke-width="1.5"/>`; } },
+    ombre: { cat: 'note', l: 'Zone cachée', layer: 7, r: 40, size: true, draw: (it) => { const r = 40 + (it.s || 2) * 40; return `<path d="M0 -12 L${r} ${f1(-12 - r * .45)} L${r} ${f1(12 + r * .45)} L0 12 Z" fill="#0B0D10" opacity=".42"/>`; } },
+    danger2: { cat: 'note', l: 'Point de danger', layer: 7, r: 14, draw: () => `<circle r="12" fill="#D7263D" opacity=".85" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" ${FONT} font-size="15" fill="#fff">!</text>` },
+    num: { cat: 'note', l: 'Numéro', layer: 7, r: 12, tap: 'num', draw: (it) => `<circle r="11" fill="#16181D" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" ${FONT} font-size="13" fill="#fff">${it.v || 1}</text>` },
+    croix: { cat: 'note', l: 'Croix (erreur)', layer: 7, r: 12, draw: () => `<path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#D7263D" stroke-width="5" stroke-linecap="round"/>` },
+    ok: { cat: 'note', l: 'Coche (bien)', layer: 7, r: 12, draw: () => `<path d="M-9 0 L-3 7 L10 -8" stroke="#2E9E5B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` }
+  };
+  const CATS = [['routes', 'Carrefours'], ['veh', 'Véhicules'], ['sign', 'Panneaux'], ['mark', 'Marquages'], ['deco', 'Décor'], ['note', 'Stylo et repères']];
+
+  // ======================= VUE (zoom / déplacement) =======================
+  const cv = $('cv'), wG = $('w');
+  let vb = { x: -400, y: -300, w: 800, h: 600 };
+  function stageRect() { return cv.getBoundingClientRect(); }
+  function applyVB() { const r = stageRect(); vb.h = vb.w * r.height / Math.max(1, r.width); cv.setAttribute('viewBox', `${f1(vb.x)} ${f1(vb.y)} ${f1(vb.w)} ${f1(vb.h)}`); }
+  function toW(cx, cy) { const r = stageRect(); return V(vb.x + (cx - r.left) / r.width * vb.w, vb.y + (cy - r.top) / r.height * vb.h); }
+  const scale = () => vb.w / Math.max(1, stageRect().width); // unités par pixel
+  function zoomAt(f, cx, cy) { const p = toW(cx, cy); const nw = clamp(vb.w * f, 150, 4000); const k = nw / vb.w; vb.x = p.x - (p.x - vb.x) * k; vb.y = p.y - (p.y - vb.y) * k; vb.w = nw; applyVB(); render(); }
+  function fit() {
+    const bb = boundsAll(); const r = stageRect(); const pad = 40;
+    const w = Math.max(300, bb.x2 - bb.x1 + pad * 2), h = Math.max(220, bb.y2 - bb.y1 + pad * 2);
+    vb.w = Math.max(w, h * r.width / Math.max(1, r.height)); applyVB(); vb.x = (bb.x1 + bb.x2) / 2 - vb.w / 2; vb.y = (bb.y1 + bb.y2) / 2 - vb.h / 2; applyVB(); render();
+  }
+  function boundsAll() {
+    let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9; const ex = (x, y) => { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); };
+    const R = S.road;
+    if (R && R.kind === 'j') { ex(R.x - 60, R.y - 60); ex(R.x + 60, R.y + 60); R.arms.forEach((A) => { const v = armVec(A); ex(R.x + v.d.x * A.len, R.y + v.d.y * A.len); }); if (R.ring) { ex(R.x - R.ring.r, R.y - R.ring.r); ex(R.x + R.ring.r, R.y + R.ring.r); } }
+    if (R && R.kind === 'lot') { ex(R.x - R.w / 2, R.y - R.h / 2); ex(R.x + R.w / 2, R.y + R.h / 2); }
+    if (R && R.kind === 'hw') { ex(R.x - R.L, R.y - 100); ex(R.x + R.L, R.y + 100 + R.rlen * Math.sin(rad(R.rang))); }
+    S.items.forEach((it) => ex(it.x, it.y)); S.strokes.forEach((s) => s.p.forEach((q) => ex(q[0], q[1])));
+    if (x1 > x2) { x1 = -300; x2 = 300; y1 = -200; y2 = 200; }
+    return { x1, y1, x2, y2 };
+  }
+  $('zin').onclick = () => { const r = stageRect(); zoomAt(1 / 1.3, r.left + r.width / 2, r.top + r.height / 2); };
+  $('zout').onclick = () => { const r = stageRect(); zoomAt(1.3, r.left + r.width / 2, r.top + r.height / 2); };
+  $('zfit').onclick = fit;
+  window.addEventListener('resize', () => { applyVB(); render(); });
+
+  // ======================= RENDU =======================
+  function strokeSVG(s, selected) {
+    if (s.p.length < 2) return '';
+    const pts = s.p; let d = 'M' + pts.map((q) => f1(q[0]) + ' ' + f1(q[1])).join(' L');
+    const a = pts[pts.length - 1], b = pts[Math.max(0, pts.length - 6)];
+    const ang = Math.atan2(a[1] - b[1], a[0] - b[0]), L = 16;
+    const head = `M${f1(a[0] - L * Math.cos(ang - .45))} ${f1(a[1] - L * Math.sin(ang - .45))} L${f1(a[0])} ${f1(a[1])} L${f1(a[0] - L * Math.cos(ang + .45))} ${f1(a[1] - L * Math.sin(ang + .45))}`;
+    return `<g data-s="${s.id}">${selected ? `<path d="${d}" stroke="#fff" stroke-width="12" fill="none" opacity=".6" stroke-linecap="round" stroke-linejoin="round"/>` : ''}<path d="${d}" stroke="transparent" stroke-width="22" fill="none"/><path d="${d}" stroke="${s.c}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="12 10"' : ''}/>${s.arrow === false ? '' : `<path d="${head}" stroke="${s.c}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`;
+  }
+  const itemSVG = (it) => `<g data-id="${it.id}" transform="translate(${f1(it.x)} ${f1(it.y)}) rotate(${f1(it.r || 0)})"><circle r="${T[it.type].r + 4}" fill="transparent"/>${T[it.type].draw(it)}</g>`;
+  function render() {
+    applyVB();
+    const sc = scale();
+    let s = `<rect x="-6000" y="-6000" width="12000" height="12000" fill="${GRASS}"/>`;
+    s += roadSVG(S.road);
+    const items = S.items.slice().sort((a, b) => T[a.type].layer - T[b.type].layer);
+    s += items.filter((it) => T[it.type].layer < 7).map(itemSVG).join('');
+    s += S.strokes.map((st) => strokeSVG(st, sel && sel.kind === 'stroke' && sel.id === st.id)).join('');
+    s += items.filter((it) => T[it.type].layer >= 7).map(itemSVG).join('');
+    // sélection
+    if (sel && sel.kind === 'item') { const it = S.items.find((x) => x.id === sel.id); if (it) {
+      const r = T[it.type].r + 6 * sc, hp = rotHandle(it);
+      s += `<g pointer-events="none"><circle cx="${f1(it.x)}" cy="${f1(it.y)}" r="${f1(r)}" fill="none" stroke="#F2C230" stroke-width="${f1(2.5 * sc)}" stroke-dasharray="${f1(6 * sc)} ${f1(4 * sc)}"/><line x1="${f1(it.x)}" y1="${f1(it.y)}" x2="${f1(hp.x)}" y2="${f1(hp.y)}" stroke="#F2C230" stroke-width="${f1(2 * sc)}"/></g>`;
+      s += `<g data-h="rot"><circle cx="${f1(hp.x)}" cy="${f1(hp.y)}" r="${f1(16 * sc)}" fill="#F2C230" stroke="#16181D" stroke-width="${f1(2 * sc)}"/><text x="${f1(hp.x)}" y="${f1(hp.y + 5 * sc)}" text-anchor="middle" ${FONT} font-size="${f1(15 * sc)}" fill="#16181D" pointer-events="none">↻</text></g>`;
+    } }
+    if (tab === 'routes') roadHandles(S.road).forEach((h, k) => {
+      const on = sel && ((sel.kind === 'arm' && h.k === 'arm' && sel.i === h.i) || (sel.kind === 'ring' && h.k === 'ring'));
+      s += `<g data-h="${k}"><circle cx="${f1(h.p.x)}" cy="${f1(h.p.y)}" r="${f1(17 * sc)}" fill="${on ? '#F2C230' : '#fff'}" stroke="#16181D" stroke-width="${f1(2.5 * sc)}" opacity=".95"/>${h.ic ? `<text x="${f1(h.p.x)}" y="${f1(h.p.y + 6 * sc)}" text-anchor="middle" font-size="${f1(18 * sc)}" fill="#16181D" pointer-events="none">${h.ic}</text>` : `<circle cx="${f1(h.p.x)}" cy="${f1(h.p.y)}" r="${f1(5 * sc)}" fill="#16181D" pointer-events="none"/>`}</g>`;
+    });
+    wG.innerHTML = s;
+    toolbar(); hint();
+  }
+  function rotHandle(it) { const sc = scale(), d = T[it.type].r + 30 * sc, a = rad((it.r || 0) - 90); return V(it.x + Math.cos(a) * d, it.y + Math.sin(a) * d); }
+
+  // ======================= BARRE DE SÉLECTION =======================
+  function btn(label, fn, title) { const b = document.createElement('button'); b.className = 'tb'; b.textContent = label; if (title) b.setAttribute('aria-label', title); b.onclick = (e) => { e.stopPropagation(); fn(); }; return b; }
+  function toolbar() {
+    const bar = $('sel'); bar.innerHTML = '';
+    if (!sel) return;
+    if (sel.kind === 'item') {
+      const it = S.items.find((x) => x.id === sel.id); if (!it) return; const ty = T[it.type];
+      const l = document.createElement('span'); l.className = 'lbl'; l.textContent = ty.l; bar.appendChild(l);
+      bar.appendChild(btn('↺ 45°', () => { it.r = norm360((it.r || 0) - 45); commit(); render(); }, 'Tourner à gauche'));
+      bar.appendChild(btn('↻ 45°', () => { it.r = norm360((it.r || 0) + 45); commit(); render(); }, 'Tourner à droite'));
+      if (ty.color) bar.appendChild(btn('Couleur', () => { const i = COLORS.findIndex((c) => c[0] === it.c); it.c = COLORS[(i + 1) % COLORS.length][0]; commit(); render(); }));
+      if (ty.tap === 'feu') bar.appendChild(btn('Couleur du feu', () => { it.v = { r: 'v', v: 'o', o: 'r' }[it.v || 'r']; commit(); render(); }));
+      if (ty.tap === 'speed') bar.appendChild(btn('Vitesse', () => { const i = SPEEDS.indexOf(it.v || 50); it.v = SPEEDS[(i + 1) % SPEEDS.length]; commit(); render(); }));
+      if (ty.tap === 'num') bar.appendChild(btn('Numéro +1', () => { it.v = ((it.v || 1) % 9) + 1; commit(); render(); }));
+      if (ty.size) bar.appendChild(btn('Taille', () => { it.s = ((it.s || (it.type === 'lstop' || it.type === 'lcedez' ? 1 : 2)) % 4) + 1; commit(); render(); }));
+      bar.appendChild(btn('Copier', () => { const c = Object.assign({}, it, { id: uid(), x: it.x + 30, y: it.y + 30 }); S.items.push(c); sel = { kind: 'item', id: c.id }; commit(); render(); }));
+      bar.appendChild(btn('Supprimer', () => { S.items = S.items.filter((x) => x !== it); sel = null; commit(); render(); }));
+    }
+    if (sel.kind === 'stroke') {
+      const st = S.strokes.find((x) => x.id === sel.id); if (!st) return;
+      bar.appendChild(btn(st.dash ? 'Trait plein' : 'Pointillés', () => { st.dash = !st.dash; commit(); render(); }));
+      bar.appendChild(btn(st.arrow === false ? 'Avec flèche' : 'Sans flèche', () => { st.arrow = st.arrow === false; commit(); render(); }));
+      bar.appendChild(btn('Supprimer le trait', () => { S.strokes = S.strokes.filter((x) => x !== st); sel = null; commit(); render(); }));
+    }
+    if (sel.kind === 'arm') {
+      const A = S.road.arms[sel.i]; if (!A) return;
+      const l = document.createElement('span'); l.className = 'lbl'; l.textContent = `Branche : ${A.lin} voie${A.lin > 1 ? 's' : ''} vers le carrefour, ${A.lout} pour en sortir`; bar.appendChild(l);
+      bar.appendChild(btn('Entrée −', () => { if (A.lin + A.lout > 1 && A.lin > 0) A.lin--; commit(); render(); }));
+      bar.appendChild(btn('Entrée +', () => { if (A.lin < 3) A.lin++; commit(); render(); }));
+      bar.appendChild(btn('Sortie −', () => { if (A.lin + A.lout > 1 && A.lout > 0) A.lout--; commit(); render(); }));
+      bar.appendChild(btn('Sortie +', () => { if (A.lout < 3) A.lout++; commit(); render(); }));
+      const AX = { dash: 'discontinue', solid: 'continue', none: 'sans ligne', chauci: 'chaucidou' }, ord = ['dash', 'solid', 'none', 'chauci'];
+      bar.appendChild(btn('Ligne : ' + AX[A.axis], () => { A.axis = ord[(ord.indexOf(A.axis) + 1) % ord.length]; commit(); render(); }));
+      bar.appendChild(btn('Supprimer la branche', () => { S.road.arms.splice(sel.i, 1); sel = null; commit(); render(); }));
+    }
+    if (sel.kind === 'ring') {
+      const g = S.road.ring;
+      bar.appendChild(btn(g.lanes === 2 ? 'Anneau : 2 voies' : 'Anneau : 1 voie', () => { g.lanes = g.lanes === 2 ? 1 : 2; if (g.lanes === 2 && g.r < 110) g.r = 120; commit(); render(); }));
+      bar.appendChild(btn(g.mini ? 'Îlot franchissable' : 'Îlot planté', () => { g.mini = !g.mini; commit(); render(); }));
     }
   }
-  function cone(cx, cy, a, r, w) {
-    const x1 = cx + Math.cos(a - w) * r, y1 = cy + Math.sin(a - w) * r, x2 = cx + Math.cos(a + w) * r, y2 = cy + Math.sin(a + w) * r;
-    return `<path d="M${f1(cx)} ${f1(cy)} L${f1(x1)} ${f1(y1)} A${r} ${r} 0 0 1 ${f1(x2)} ${f1(y2)} Z" fill="#F2C230" opacity=".3"/>`;
+  function hint() {
+    let t = '';
+    if (penMode) t = 'Stylo : dessine avec le doigt. Deux doigts pour bouger le plan.';
+    else if (tab === 'routes' && !sel) t = 'Tire les ronds blancs pour allonger ou tourner une rue. Touche un rond pour régler ses voies. ✥ déplace tout.';
+    else if (!sel) t = 'Touche un objet en bas pour l’ajouter, puis fais-le glisser. Un doigt sur le fond : déplacer. Deux doigts : zoom.';
+    else if (sel.kind === 'item') t = 'Fais glisser pour déplacer. Le rond jaune ↻ pour tourner.';
+    if (t === lastHint) return; lastHint = t; $('hint').textContent = t; $('hint').hidden = !t; clearTimeout(hintT); hintT = setTimeout(() => { $('hint').hidden = true; }, 6000);
+  }
+  let lastHint = '', hintT = 0;
+
+  // ======================= PALETTE =======================
+  function preview(type) { const ty = T[type], r = ty.r; const vbx = Math.max(24, r + 4); return `<svg viewBox="${-vbx} ${-vbx * .83} ${vbx * 2} ${vbx * 1.66}">${ty.draw({ c: ty.cat === 'veh' && type !== 'moi' && ty.color ? null : null, s: ty.size ? (type === 'lstop' || type === 'lcedez' ? 1 : 2) : undefined })}</svg>`; }
+  function routePreview(k) { const R = TPL[k].road(); if (R.kind === 'none') return '<svg viewBox="-60 -50 120 100"><rect x="-58" y="-48" width="116" height="96" fill="#A9C08A" rx="8"/></svg>';
+    const box = R.kind === 'hw' ? '-560 -260 1120 640' : R.kind === 'lot' ? '-300 -180 600 360' : '-380 -320 760 640';
+    return `<svg viewBox="${box}"><rect x="-2000" y="-2000" width="4000" height="4000" fill="#A9C08A"/>${roadSVG(R)}</svg>`; }
+  function renderTabs() {
+    $('tabs').innerHTML = CATS.map(([k, l]) => `<button role="tab" data-t="${k}" aria-selected="${k === tab}">${l}</button>`).join('');
+    $('tabs').querySelectorAll('button').forEach((b) => b.onclick = () => { tab = b.dataset.t; penMode = false; if (sel && (sel.kind === 'arm' || sel.kind === 'ring') && tab !== 'routes') sel = null; renderTabs(); render(); });
+    let h = '';
+    if (tab === 'routes') {
+      h += Object.keys(TPL).map((k) => `<button class="it" data-tpl="${k}">${routePreview(k)}${TPL[k].t}</button>`).join('');
+      h += `<button class="it" data-act="addarm"><svg viewBox="-24 -20 48 40"><path d="M-14 0 H14 M0 -14 V14" stroke="#F4F1EA" stroke-width="4"/></svg>Ajouter une branche</button>`;
+      h += `<button class="it" data-act="fil"><svg viewBox="-24 -20 48 40"><path d="M-14 12 V0 Q-14 -12 0 -12 H14" stroke="#F4F1EA" stroke-width="4" fill="none"/></svg>Arrondi des trottoirs</button>`;
+    } else if (tab === 'note') {
+      h += [['#1F4FD1', 'Stylo bleu'], ['#E5484D', 'Stylo rouge'], ['#2E9E5B', 'Stylo vert'], ['#F2C230', 'Stylo jaune'], ['#16181D', 'Stylo noir']].map(([c, l]) => `<button class="it${penMode && pen.color === c ? ' on' : ''}" data-pen="${c}"><svg viewBox="-24 -20 48 40"><path d="M-16 10 Q-4 -14 14 -6" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 -12 L14 -6 L6 0" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${l}</button>`).join('');
+      h += `<button class="it${penMode && pen.dash ? ' on' : ''}" data-act="dash"><svg viewBox="-24 -20 48 40"><path d="M-16 0 H16" stroke="#F4F1EA" stroke-width="4" stroke-dasharray="6 5"/></svg>${pen.dash ? 'Pointillés : oui' : 'Pointillés : non'}</button>`;
+      h += Object.keys(T).filter((k) => T[k].cat === 'note').map((k) => `<button class="it" data-add="${k}">${preview(k)}${T[k].l}</button>`).join('');
+    } else {
+      const keys = Object.keys(T).filter((k) => T[k].cat === tab);
+      if (tab === 'veh') {
+        h += `<button class="it" data-add="moi">${preview('moi')}Ma voiture</button>`;
+        h += COLORS.slice(1).map(([c, n]) => `<button class="it" data-add="car" data-c="${c}"><svg viewBox="-28 -23 56 46">${carBody(c, 45, 19)}</svg>Voiture ${n}</button>`).join('');
+        h += keys.filter((k) => k !== 'moi' && k !== 'car').map((k) => `<button class="it" data-add="${k}">${preview(k)}${T[k].l}</button>`).join('');
+      } else h += keys.map((k) => `<button class="it" data-add="${k}">${preview(k)}${T[k].l}</button>`).join('');
+    }
+    $('items').innerHTML = h;
+    $('items').querySelectorAll('[data-add]').forEach((b) => b.onclick = () => addItem(b.dataset.add, b.dataset.c));
+    $('items').querySelectorAll('[data-tpl]').forEach((b) => b.onclick = () => setTpl(b.dataset.tpl));
+    $('items').querySelectorAll('[data-pen]').forEach((b) => b.onclick = () => { if (penMode && pen.color === b.dataset.pen) penMode = false; else { penMode = true; pen.color = b.dataset.pen; } sel = null; renderTabs(); render(); });
+    const ab = $('items').querySelector('[data-act="addarm"]'); if (ab) ab.onclick = addArm;
+    const fb = $('items').querySelector('[data-act="fil"]'); if (fb) fb.onclick = () => { if (S.road.kind !== 'j') return; const o = [25, 45, 70, 100]; S.road.fil = o[(o.indexOf(S.road.fil) + 1) % o.length] || 45; commit(); render(); };
+    const db = $('items').querySelector('[data-act="dash"]'); if (db) db.onclick = () => { pen.dash = !pen.dash; renderTabs(); };
+  }
+  function centerW() { return V(vb.x + vb.w / 2, vb.y + vb.h / 2); }
+  function addItem(type, c) {
+    const p = centerW(); const n = S.items.filter((x) => Math.hypot(x.x - p.x, x.y - p.y) < 10).length;
+    const it = { id: uid(), type, x: p.x + n * 24, y: p.y + n * 24, r: 0 };
+    if (c) it.c = c;
+    if (T[type].cat === 'sign') it.r = 0;
+    S.items.push(it); sel = { kind: 'item', id: it.id }; penMode = false; commit(); render();
+  }
+  function setTpl(k) {
+    const t = TPL[k]; const R = t.road(); const c = centerW();
+    R.x = Math.round(c.x); R.y = Math.round(c.y);
+    S.road = R; S.items = S.items.filter((it) => !it.tpl); if (t.items) t.items().forEach((it) => S.items.push(Object.assign({ id: uid(), tpl: 1 }, it, { x: it.x + R.x, y: it.y + R.y })));
+    sel = null; commit(); fit();
+  }
+  function addArm() {
+    const R = S.road; if (R.kind !== 'j') return;
+    const angs = R.arms.map((A) => norm360(A.a)).sort((a, b) => a - b); let best = 0, gap = -1;
+    if (!angs.length) best = 0; else angs.forEach((a, i) => { const b = i + 1 < angs.length ? angs[i + 1] : angs[0] + 360; if (b - a > gap) { gap = b - a; best = norm360(a + (b - a) / 2); } });
+    R.arms.push(arm(Math.round(best), { len: 220 })); sel = { kind: 'arm', i: R.arms.length - 1 }; commit(); render();
   }
 
-  // ---------- rendu ----------
-  const pick = (arr, p) => { let r = arr[0]; arr.forEach((x) => { if (p >= x[0]) r = x; }); return r; };
-  const val = (v, p) => typeof v === 'function' ? v(p) : v ? lerp(v[0], v[1], p) : 0;
-  function meAt(ph, p) {
-    const [a, b, e] = ph.me; const A = a === 'a0' ? 0 : mk(a), B = b === 'a0' ? 0 : mk(b);
-    let q = p; if (e === 'out') q = out(p); else if (e === 'in') q = p * p; else if (e === 'late') q = sm(seg(p, .6, 1)); else if (e === 'lin') q = p;
-    if (A === B) q = 0;
-    return at(lerp(A, B, Math.min(1, q * 1.08)));
-  }
-  function render(ph, p, preview) {
-    let me, othersArr, gz = null;
-    if (preview) { me = at(mk('a1') - 30); othersArr = previewOthers(); }
-    else { me = meAt(ph, p); othersArr = othersAt(ph, p); gz = pick(ph.gaze, p); }
-    $('me').innerHTML = ME;
-    $('meCar').setAttribute('transform', `translate(${f1(me.x)} ${f1(me.y)}) rotate(${f1(me.h * DEG)})`);
-    const eye = { x: me.x + Math.cos(me.h) * 6 + Math.sin(me.h) * 4, y: me.y + Math.sin(me.h) * 6 - Math.cos(me.h) * 4 };
-    // voitures garées + ombres
-    let st = '', sh = '', polys = [];
-    ['pr', 'pl'].forEach((k) => { if (!C.el[k]) return; const o = PARK[k]; st += car(o.x, o.y, '#8A8F98', 0);
-      if (me.y > 150 && me.y < 275) { const poly = shadowPoly(eye, o); polys.push(poly); sh += `<polygon points="${poly.map((c) => f1(c[0]) + ',' + f1(c[1])).join(' ')}" fill="#0B0D10" opacity=".42"/>`; } });
-    if (C.el.su) { const fy = followerY(ph, p, me, preview); if (fy < 420) st += car(200, fy, '#6F7480', -90); }
-    $('stat').innerHTML = st; $('shadow').innerHTML = sh;
-    // autres usagers (cachés s'ils sont dans l'ombre)
-    let mv = '';
-    othersArr.forEach((o) => { const hid = polys.some((poly) => inPoly(o, poly)); const ex = hid ? 'opacity=".22"' : '';
-      mv += o.bike ? bike(o.x, o.y, o.d, ex) : car(o.x, o.y, o.k === 'vf' ? '#F2C230' : '#E5E1D8', o.d, ex);
-      if (hid) mv += `<text x="${f1(o.x)}" y="${f1(o.y + 4)}" text-anchor="middle" ${FONT} font-size="12" fill="#F4F1EA">?</text>`; });
-    if (C.el.pi) { const pp = pedPos(ph, p, preview); mv += person(pp.x, pp.y); }
-    $('mov').innerHTML = mv;
-    // regard
-    if (gz) {
-      let [a, r, w] = gazeAngle(gz[2], me);
-      if (gz[2] === 'veh' && othersArr.length) { const o = othersArr[0]; a = Math.atan2(o.y - eye.y, o.x - eye.x); r = Math.min(220, Math.hypot(o.x - eye.x, o.y - eye.y) + 20); w = .14; }
-      if (gz[2] === 'vl') { const o = othersArr.find((x) => x.k === 'vl'); if (o) { a = Math.atan2(o.y - eye.y, o.x - eye.x); r = Math.hypot(o.x - eye.x, o.y - eye.y) + 20; } else a = Math.PI; }
-      if (gz[2] === 'pi') { const pp = pedPos(ph, p); a = Math.atan2(pp.y - eye.y, pp.x - eye.x); r = 70; }
-      $('eye').innerHTML = cone(eye.x, eye.y, a, r, w);
-      $('dReg').textContent = gz[1];
-    } else $('eye').innerHTML = '';
-    if (preview) { ['blL', 'blR', 'stopL'].forEach((id) => $(id).setAttribute('opacity', 0)); return; }
-    // clignotant
-    const bOn = ph.blink !== undefined && ph.blink !== 99 && p >= ph.blink && Math.floor(performance.now() / 380) % 2 === 0;
-    const blinking = ph.blink !== undefined && ph.blink !== 99 && p >= ph.blink;
-    $('blL').setAttribute('opacity', bOn && C.dir === 'L' ? 1 : 0); $('blR').setAttribute('opacity', bOn && C.dir === 'R' ? 1 : 0);
-    $('dBlink').textContent = blinking ? (C.dir === 'L' ? '◀' : '▶') : ''; $('dBlink').classList.toggle('on', bOn);
-    // pieds
-    const E = val(ph.ped.E, p), F = val(ph.ped.F, p), A = val(ph.ped.A, p);
-    $('pE').style.height = (E * 100) + '%'; $('pF').style.height = (F * 100) + '%'; $('pA').style.height = (A * 100) + '%';
-    $('stopL').setAttribute('opacity', F > .05 ? 1 : 0);
-    const feet = []; if (E > .9) feet.push('embrayage enfoncé'); else if (E > .3) feet.push('embrayage au patinage');
-    if (F > .45) feet.push('frein appuyé'); else if (F > .05) feet.push('frein léger');
-    if (A > .05) feet.push('accélérateur'); if (!feet.length) feet.push('pieds au repos');
-    $('dFeet').textContent = feet.join(' · ');
-    $('dGear').textContent = pick(ph.gear, p)[1];
-    // texte
-    const cur = ph.todo.reduce((r, x, i) => p >= x[0] ? i : r, 0);
-    const html = `<b class="h">${ph.n + 1}. ${ph.t}</b><ol class="todo">${ph.todo.map((x, i) => `<li class="${i === cur ? 'now' : i < cur ? 'done' : ''}">${x[1]}</li>`).join('')}</ol>`;
-    if ($('cap').dataset.k !== ph.k + cur) { $('cap').innerHTML = html; $('cap').dataset.k = ph.k + cur; }
-  }
-  function followerY(ph, p, me, preview) {
-    if (preview) return me.y + 60;
-    const after = ['eng', 'pie', 'fin'];
-    if (!after.includes(ph.k)) return Math.max(me.y + 58, LINE_Y + 58 + (me.y < LINE_Y ? 0 : 0));
-    if (ph.k === 'eng') return lerp(LINE_Y + 58 + (PH.meta.mask ? 0 : 0), LINE_Y + 30, seg(p, .3, 1));
-    return lerp(LINE_Y + 30, LINE_Y, seg(p, 0, 1)) ;
-  }
-  function pedPos(ph, p, preview) {
-    const i = PH.findIndex((x) => x.k === 'pie'); const cur = ph ? ph.n : 0;
-    let t = 0; if (!preview) { if (cur > i) t = 1; else if (cur === i) t = seg(p, .05, .85); }
-    if (C.dir === 'L') return { x: 95, y: lerp(110, 212, t) };
-    if (C.dir === 'R') return { x: 269, y: lerp(212, 110, t) };
-    return { x: lerp(132, 228, t), y: 85 };
-  }
-  function previewOthers() {
-    const res = []; const E = C.el;
-    if (E.vr) res.push({ k: 'vr', ...MOV.vr(.12) }); if (E.vl) res.push({ k: 'vl', ...MOV.vl(.12) });
-    if (E.cr) res.push({ k: 'cr', ...MOV.cr(.1) }); if (E.vf && C.plan === 'X') res.push({ k: 'vf', ...MOV.vf(.15) });
-    return res;
-  }
-
-  // ---------- interface de construction ----------
-  function segUI(id, key) {
-    const el = $(id);
-    el.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { C[key] = b.dataset.v; fix(); refresh(); }));
-  }
-  segUI('sPlan', 'plan'); segUI('sSign', 'sign'); segUI('sDir', 'dir');
-  $('sEl').innerHTML = ELS.map((e) => `<button data-k="${e.k}"><span class="ck">✓</span>${e.t}</button>`).join('');
-  $('sEl').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.k; C.el[k] = C.el[k] ? 0 : 1; if (!C.el[k]) delete C.el[k]; refresh(); }));
-  function refresh() {
-    [['sPlan', 'plan'], ['sSign', 'sign'], ['sDir', 'dir']].forEach(([id, k]) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === C[k]))));
-    $('sDir').querySelector('[data-v="S"]').disabled = C.plan === 'T';
-    $('sEl').querySelectorAll('button').forEach((b) => { const e = ELS.find((x) => x.k === b.dataset.k); b.disabled = !!(e.x && C.plan !== 'X'); b.setAttribute('aria-pressed', String(!!C.el[b.dataset.k])); });
-    buildPath(); $('road').innerHTML = roadSVG(); render(null, 0, true); $('dReg').textContent = '';
-    $('topB').setAttribute('opacity', 0);
-  }
-
-  // ---------- lecture ----------
-  let idx = 0, t0 = 0, paused = false, pauseAt = 0, mode = 'build';
-  function start(i) {
-    build(); $('road').innerHTML = roadSVG(); mode = 'play'; $('build').hidden = true; $('play').hidden = false;
-    $('stepsN').innerHTML = PH.map((ph, k) => `<button aria-label="Étape ${k + 1} : ${ph.t}">${k + 1}</button>`).join('');
-    [...$('stepsN').children].forEach((b, k) => b.addEventListener('click', () => go(k)));
-    go(i || 0); window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  function go(i) { idx = Math.max(0, Math.min(PH.length - 1, i)); t0 = performance.now(); if (paused) pauseAt = t0; $('cap').dataset.k = '';
-    [...$('stepsN').children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); $('next').textContent = idx === PH.length - 1 ? 'Revoir ›' : 'Suivant ›'; }
-  function loop(now) {
-    if (mode === 'play') { const ph = PH[idx];
-      let p; if (!paused) { p = (now - t0) / ph.d; if (p >= 1 + 1400 / ph.d) { t0 = now; p = 0; } } else p = (pauseAt - t0) / ph.d;
-      render(ph, Math.max(0, Math.min(1, p))); }
-    else if (C.el.pr || C.el.pl) render(null, 0, true);
-    requestAnimationFrame(loop);
-  }
-  $('go').addEventListener('click', () => { history.replaceState(null, '', '#s=' + code()); start(0); });
-  $('edit').addEventListener('click', () => { mode = 'build'; $('play').hidden = true; $('build').hidden = false; refresh(); });
-  $('prev').addEventListener('click', () => go(idx - 1));
-  $('next').addEventListener('click', () => go(idx === PH.length - 1 ? 0 : idx + 1));
-  $('pp').addEventListener('click', () => { if (paused) { t0 += performance.now() - pauseAt; paused = false; $('pp').textContent = '⏸ Pause'; } else { paused = true; pauseAt = performance.now(); $('pp').textContent = '▶ Lecture'; } });
-  $('share').addEventListener('click', async () => {
-    const url = location.href.split('#')[0] + '#s=' + code();
-    try { if (navigator.share) { await navigator.share({ title: 'Situation de conduite', url }); return; } } catch (e) { return; }
-    try { await navigator.clipboard.writeText(url); $('shareMsg').textContent = 'Lien copié : colle-le dans un message.'; } catch (e) { $('shareMsg').textContent = url; }
-    $('shareMsg').hidden = false;
+  // ======================= GESTES =======================
+  const ptrs = new Map(); let drag = null;
+  cv.addEventListener('pointerdown', (e) => {
+    cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 2) { // pincer : zoom + déplacement
+      if (drag && drag.kind === 'pen' && drag.st) S.strokes = S.strokes.filter((s) => s !== drag.st);
+      const [a, b] = [...ptrs.values()]; drag = { kind: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y), m0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, vb0: Object.assign({}, vb) }; return;
+    }
+    if (ptrs.size > 2) return;
+    const w = toW(e.clientX, e.clientY);
+    const hEl = e.target.closest('[data-h]'), iEl = e.target.closest('[data-id]'), sEl = e.target.closest('[data-s]');
+    if (hEl) {
+      const hk = hEl.dataset.h;
+      if (hk === 'rot') { const it = S.items.find((x) => x.id === sel.id); drag = { kind: 'rot', it, moved: false }; return; }
+      const h = roadHandles(S.road)[+hk]; drag = { kind: 'road', h, w0: w, r0: JSON.parse(JSON.stringify(S.road)), moved: false };
+      if (h.k === 'arm') sel = { kind: 'arm', i: h.i }; else if (h.k === 'ring') sel = { kind: 'ring' };
+      render(); return;
+    }
+    if (penMode) { const st = { id: uid(), c: pen.color, dash: pen.dash, p: [[w.x, w.y]] }; drag = { kind: 'pen', st, added: false }; return; }
+    if (iEl) { const it = S.items.find((x) => x.id === iEl.dataset.id); if (it) { sel = { kind: 'item', id: it.id }; drag = { kind: 'item', it, off: sub(w, V(it.x, it.y)), moved: false, sx: e.clientX, sy: e.clientY }; render(); return; } }
+    if (sEl) { sel = { kind: 'stroke', id: sEl.dataset.s }; drag = { kind: 'pan', sx: e.clientX, sy: e.clientY, vb0: Object.assign({}, vb), moved: false, keepSel: true }; render(); return; }
+    drag = { kind: 'pan', sx: e.clientX, sy: e.clientY, vb0: Object.assign({}, vb), moved: false };
   });
-  window.__sit = { set: (c) => { C = c; fix(); refresh(); }, start, drawAt: (i, p) => { paused = true; go(i); pauseAt = t0 + PH[i].d * p; $('pp').textContent = '▶ Lecture'; }, phases: () => PH.map((x) => x.k) };
-  if (readHash()) { refresh(); start(0); } else refresh();
-  requestAnimationFrame(loop);
+  cv.addEventListener('pointermove', (e) => {
+    if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!drag) return;
+    if (drag.kind === 'pinch' && ptrs.size >= 2) {
+      const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const r = stageRect(); const f = clamp(drag.d0 / Math.max(1, d), .1, 10);
+      const nw = clamp(drag.vb0.w * f, 150, 4000), k = nw / drag.vb0.w;
+      const p0 = V(drag.vb0.x + (drag.m0.x - r.left) / r.width * drag.vb0.w, drag.vb0.y + (drag.m0.y - r.top) / r.height * drag.vb0.h);
+      vb.w = nw; applyVB();
+      vb.x = p0.x - (m.x - r.left) / r.width * vb.w; vb.y = p0.y - (m.y - r.top) / r.height * vb.h; applyVB(); render(); return;
+    }
+    const w = toW(e.clientX, e.clientY);
+    if (drag.kind === 'pan') { const sc = drag.vb0.w / stageRect().width; if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true; vb.x = drag.vb0.x - (e.clientX - drag.sx) * sc; vb.y = drag.vb0.y - (e.clientY - drag.sy) * sc; applyVB(); return; }
+    if (drag.kind === 'item') { if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) return; drag.moved = true; drag.it.x = w.x - drag.off.x; drag.it.y = w.y - drag.off.y; const g = wG.querySelector(`[data-id="${drag.it.id}"]`); if (g) g.setAttribute('transform', `translate(${f1(drag.it.x)} ${f1(drag.it.y)}) rotate(${f1(drag.it.r || 0)})`); if (!drag.hid) { drag.hid = true; render(); } return; }
+    if (drag.kind === 'rot') { const it = drag.it; let a = deg(Math.atan2(w.y - it.y, w.x - it.x)) + 90; const sn = Math.round(a / 15) * 15; if (Math.abs(a - sn) < 5) a = sn; it.r = norm360(Math.round(a)); drag.moved = true; render(); return; }
+    if (drag.kind === 'pen') { const st = drag.st, q = st.p[st.p.length - 1]; if (Math.hypot(w.x - q[0], w.y - q[1]) > 3 * scale()) { st.p.push([Math.round(w.x), Math.round(w.y)]); if (!drag.added && st.p.length > 2) { S.strokes.push(st); drag.added = true; } render(); } return; }
+    if (drag.kind === 'road') { moveRoad(drag, w); drag.moved = true; render(); }
+  });
+  function endPtr(e) {
+    ptrs.delete(e.pointerId);
+    if (!drag) return;
+    if (drag.kind === 'pinch') { if (ptrs.size === 0) drag = null; return; }
+    if (drag.kind === 'pan' && !drag.moved && !drag.keepSel) { if (sel) { sel = null; render(); } }
+    if (drag.kind === 'pan') render();
+    if ((drag.kind === 'item' || drag.kind === 'rot' || drag.kind === 'road') && drag.moved) commit();
+    if (drag.kind === 'pen' && drag.added) { simplify(drag.st); commit(); }
+    if (drag.kind === 'item' || drag.kind === 'rot') render();
+    drag = null;
+  }
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(e.deltaY > 0 ? 1.12 : 1 / 1.12, e.clientX, e.clientY); }, { passive: false });
+  function simplify(st) { if (st.p.length < 4) return; const out = [st.p[0]]; for (let i = 1; i < st.p.length - 1; i++) { const q = out[out.length - 1]; if (Math.hypot(st.p[i][0] - q[0], st.p[i][1] - q[1]) > 6) out.push(st.p[i]); } out.push(st.p[st.p.length - 1]); st.p = out; }
+  function moveRoad(dr, w) {
+    const R = S.road, R0 = dr.r0, h = dr.h, o = V(R0.x, R0.y), dv = sub(w, dr.w0), lp = sub(w, o);
+    if (h.k === 'move') { R.x = Math.round(R0.x + dv.x); R.y = Math.round(R0.y + dv.y); return; }
+    if (h.k === 'arm') { const A = R.arms[h.i]; let a = deg(Math.atan2(lp.y, lp.x)); const sn = Math.round(a / 15) * 15; if (Math.abs(a - sn) < 4) a = sn; A.a = Math.round(norm360(a)); A.len = Math.round(clamp(len(lp), (R.ring ? R.ring.r : 0) + 70, 2000)); return; }
+    if (h.k === 'ring') { R.ring.r = Math.round(clamp(len(lp), R.ring.lanes * LW + 30, 400)); return; }
+    if (h.k === 'lot') { R.w = Math.round(clamp(Math.abs(lp.x) * 2, 120, 2000)); R.h = Math.round(clamp(Math.abs(lp.y) * 2, 100, 2000)); return; }
+    if (h.k === 'hwL' || h.k === 'hwL2') { R.L = Math.round(clamp(Math.abs(lp.x), 250, 2500)); return; }
+    if (h.k === 'hwX0') { R.x0 = Math.round(clamp(R0.x0 + dv.x, -R.L + 60, R.L - 200)); return; }
+    if (h.k === 'hwAcc') { const base = R.mode === 'in' ? R0.x0 : R0.x0 + R0.taper; R.acc = Math.round(clamp(lp.x - base, 60, 900)); return; }
+    if (h.k === 'hwR') {
+      const yl = 7 + R.n * LW + LW / 2;
+      if (R.mode === 'in') { const v = sub(lp, V(R.x0, yl)); R.rang = Math.round(clamp(deg(Math.atan2(v.y, -v.x)), 5, 60)); R.rlen = Math.round(clamp(len(v), 80, 1200)); }
+      else { const v = sub(lp, V(R.x0 + R.taper + R.acc, yl)); R.rang = Math.round(clamp(deg(Math.atan2(v.y, v.x)), 5, 60)); R.rlen = Math.round(clamp(len(v), 80, 1200)); }
+    }
+  }
+
+  // ======================= MENU : garder, partager, image =======================
+  $('menuB').onclick = () => { listPlans(); $('mMsg').textContent = ''; $('menu').hidden = false; };
+  $('mClose').onclick = () => { $('menu').hidden = true; };
+  $('menu').addEventListener('click', (e) => { if (e.target === $('menu')) $('menu').hidden = true; });
+  function plans() { try { return JSON.parse(localStorage.getItem('jj_plateau_plans') || '[]'); } catch (e) { return []; } }
+  function setPlans(p) { try { localStorage.setItem('jj_plateau_plans', JSON.stringify(p)); return true; } catch (e) { return false; } }
+  function listPlans() {
+    const p = plans(); const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    $('mList').innerHTML = p.length ? '<div class="small2" style="font-weight:700">Mes plans</div>' + p.map((x, i) => `<div class="plan"><b>${esc(x.n)}</b><button data-o="${i}">Ouvrir</button><button data-d="${i}" aria-label="Supprimer ${esc(x.n)}">✕</button></div>`).join('') : '';
+    $('mList').querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { S = JSON.parse(JSON.stringify(p[+b.dataset.o].s)); $('mName').value = p[+b.dataset.o].n; setTitle(p[+b.dataset.o].n); sel = null; commit(); $('menu').hidden = true; fit(); });
+    $('mList').querySelectorAll('[data-d]').forEach((b) => b.onclick = () => { p.splice(+b.dataset.d, 1); setPlans(p); listPlans(); });
+  }
+  $('mSave').onclick = () => { const n = $('mName').value.trim() || 'Plan du ' + new Date().toLocaleDateString('fr-FR'); const p = plans(); const i = p.findIndex((x) => x.n === n); const e = { n, s: S }; if (i >= 0) p[i] = e; else p.unshift(e); $('mMsg').textContent = setPlans(p) ? `« ${n} » est gardé sur ce téléphone.` : 'Impossible de garder le plan ici.'; setTitle(n); save(); listPlans(); };
+  $('mNew').onclick = () => { S = { road: TPL.vide.road(), items: [], strokes: [] }; sel = null; setTitle(''); $('mName').value = ''; commit(); $('menu').hidden = true; tab = 'routes'; renderTabs(); fit(); };
+  function setTitle(n) { $('title').textContent = n || 'Plateau'; S.name = n || ''; }
+  // lien : JSON compressé en base64
+  async function encode(obj) {
+    const txt = JSON.stringify(obj);
+    try { if (window.CompressionStream) { const cs = new Blob([txt]).stream().pipeThrough(new CompressionStream('deflate-raw')); const buf = new Uint8Array(await new Response(cs).arrayBuffer()); return 'z' + b64(buf); } } catch (e) { /* repli */ }
+    return 'j' + b64(new TextEncoder().encode(txt));
+  }
+  async function decode(s) {
+    const kind = s[0], bytes = unb64(s.slice(1));
+    if (kind === 'z') { const ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return JSON.parse(await new Response(ds).text()); }
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  $('mShare').onclick = async () => {
+    const url = location.href.split('#')[0] + '#p=' + await encode(S);
+    try { if (navigator.share) { await navigator.share({ title: S.name || 'Plan de conduite', url }); $('mMsg').textContent = 'Lien envoyé.'; return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); $('mMsg').textContent = 'Lien copié : colle-le dans un message.'; } catch (e) { $('mMsg').textContent = url; }
+  };
+  $('mImg').onclick = async () => {
+    $('mMsg').textContent = 'Préparation de l’image…';
+    const prevSel = sel; sel = null; const prevTab = tab; tab = '_'; render();
+    const r = stageRect(), k = 2, svg = cv.cloneNode(true);
+    svg.setAttribute('width', r.width * k); svg.setAttribute('height', r.height * k);
+    const xml = new XMLSerializer().serializeToString(svg);
+    sel = prevSel; tab = prevTab; render();
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    try { await img.decode(); } catch (e) { $('mMsg').textContent = 'Impossible de créer l’image.'; return; }
+    const c = document.createElement('canvas'); c.width = r.width * k; c.height = r.height * k; c.getContext('2d').drawImage(img, 0, 0);
+    const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+    const file = new File([blob], (S.name || 'plan') .replace(/[^\w-]+/g, '_') + '.png', { type: 'image/png' });
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: S.name || 'Plan' }); $('mMsg').textContent = 'Image envoyée.'; return; } } catch (e) { if (e && e.name === 'AbortError') { $('mMsg').textContent = ''; return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); $('mMsg').textContent = 'Image téléchargée.';
+  };
+
+  // ======================= DÉMARRAGE =======================
+  async function boot() {
+    let loaded = false;
+    const m = location.hash.match(/p=([\w-]+)/);
+    if (m) { try { S = await decode(m[1]); loaded = true; history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* lien abîmé */ } }
+    if (!loaded) { try { const c = localStorage.getItem('jj_plateau_cur'); if (c) { S = JSON.parse(c); loaded = true; } } catch (e) { /* rien */ } }
+    if (!loaded || !S || !S.road) { S = { road: TPL.T.road(), items: [], strokes: [] }; }
+    S.items = S.items || []; S.strokes = S.strokes || []; S.items = S.items.filter((it) => T[it.type]);
+    setTitle(S.name); lastSnap = snap(); updUndo();
+    renderTabs(); applyVB(); fit();
+  }
+  window.__pl = { get S() { return S; }, set: (s) => { S = s; lastSnap = snap(); render(); }, vb: () => vb, sel: () => sel, fit, encode, decode, render };
+  boot();
 })();
 </script>
 </body>
