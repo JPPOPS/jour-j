@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panneaux et indices — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Circuler</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Panneaux et indices</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Conduire, c’est <b>voir avant</b>. Les <b>panneaux</b> m’annoncent ce qui arrive. Les <b>indices</b> (un ballon, un bus, quelqu’un dans une voiture garée…) me disent ce qui <b>peut</b> arriver. Je les cherche loin, et je me prépare : pied levé, pied au-dessus du frein.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : adapter sa vitesse">
+    <svg id="scene" viewBox="0 70 360 150" role="img" aria-labelledby="capT">
+      <rect x="0" y="0" width="360" height="260" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="back"></g>
+      <g id="others"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="6" y="76" width="348" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="91" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="memo"><h2 style="font-size:20px;margin-bottom:6px">À retenir</h2>
+    <div class="key"><span class="n">1</span><div><b>Je regarde loin</b>, puis près, puis dans les rétros. Plus je vois tôt, plus j’ai de temps.</div></div>
+    <div class="key"><span class="n">2</span><div><b>La forme du panneau</b> : triangle = <b>danger</b>, je ralentis. Rond = <b>ordre</b> (interdit ou obligatoire), j’obéis. Carré ou rectangle = <b>information</b>.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Un panneau avec une distance</b> (« 150 m ») annonce la suite : je me prépare tout de suite.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Les indices sans panneau</b> : un ballon, un bus à l’arrêt, quelqu’un au volant d’une voiture garée, un feu vert depuis longtemps, un piéton au bord du trottoir.</div></div>
+    <div class="key"><span class="n">5</span><div><b>Un indice ?</b> Je lève le pied, je mets le pied au-dessus du frein, je m’écarte si je peux. Je suis prêt.</div></div>
+    <div class="key"><span class="n">6</span><div><b>En ville</b>, un bus met son clignotant pour quitter son arrêt : je le laisse partir.</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Regard</span>Regarder juste devant le capot : on découvre tout au dernier moment.</li>
+      <li><span class="tag">Panneau</span>Voir le panneau trop tard, ou ne pas le voir du tout.</li>
+      <li><span class="tag">Indice</span>Voir le ballon, le bus ou le piéton, mais ne rien changer à sa conduite.</li>
+      <li><span class="tag">Feu</span>Arriver vite sur un feu vert depuis longtemps : à l’orange, freinage brutal ou passage forcé.</li>
+      <li><span class="tag">Freinage</span>Freiner fort et tard, au lieu de lever le pied tôt.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Tous les dessins sont faits pour Jour J.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script>
+(function () {
+  'use strict';
+  (function backlink() {
+    const bl = document.getElementById('backlink');
+    bl.href = './'; bl.setAttribute('aria-label', 'Toutes les fiches');
+    if (new URLSearchParams(location.search).has('o')) bl.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+  })();
+  const $ = (id) => document.getElementById(id);
+  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+  const sm = (t) => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ramp = (t, a, b, v1, v2) => lerp(v1, v2, sm(seg(t, a, b)));
+  const f1 = (n) => n.toFixed(1);
+  const FONT = 'font-family="Atkinson Hyperlegible, sans-serif" font-weight="700"';
+  const W = '#F4F1EA';
+  const K = 1.4; // points du dessin par seconde, pour 1 km/h (dessin plus rapide que la réalité)
+  const blinkOn = () => Math.floor(performance.now() / 380) % 2 === 1;
+
+  // ---------- dessins ----------
+  function carSVG(fill) {
+    return `<rect x="-17" y="-8" width="34" height="16" rx="4" fill="${fill}" stroke="${W}" stroke-width="1.2"/>
+      <rect x="4" y="-6" width="7" height="12" rx="1.5" fill="#C9D6F7"/><rect x="-14" y="-6" width="4" height="12" rx="1.5" fill="#C9D6F7" opacity=".8"/>`;
+  }
+  const car = (x, y, fill, deg, extra) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg || 0)})">${carSVG(fill)}${extra || ''}</g>`;
+  const ME = `<g id="meCar">${carSVG('#1F4FD1')}<g id="stopL" opacity="0"><rect x="-18" y="-7" width="2" height="4" fill="#FF3B3B"/><rect x="-18" y="3" width="2" height="4" fill="#FF3B3B"/></g></g>`;
+  const kid = (x, y, col) => `<g transform="translate(${f1(x)} ${f1(y)})"><ellipse cx="0" cy="0" rx="4.2" ry="3" fill="${col}" stroke="${W}" stroke-width=".8"/><circle cx="0" cy="0" r="2" fill="#6B4A2B"/></g>`;
+  const label = (x, y, txt, col, anchor, size) => `<text x="${x}" y="${y}" ${FONT} font-size="${size || 9}" fill="${col || '#F2C230'}" ${anchor ? 'text-anchor="' + anchor + '"' : ''}>${txt}</text>`;
+  const ring = (x, y, r) => { const k = 1 + .12 * Math.sin(performance.now() / 160); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * k)}" fill="none" stroke="#F2C230" stroke-width="2.4"/>`; };
+  function cone(cx, cy, a, r, op, w) { w = w || .38;
+    const x1 = cx + Math.cos(a - w) * r, y1 = cy + Math.sin(a - w) * r, x2 = cx + Math.cos(a + w) * r, y2 = cy + Math.sin(a + w) * r;
+    return `<path d="M${f1(cx)} ${f1(cy)} L${f1(x1)} ${f1(y1)} A${r} ${r} 0 0 1 ${f1(x2)} ${f1(y2)} Z" fill="#F2C230" opacity="${op}"/>`; }
+  const octa = (x, y, r) => { let d = ''; for (let i = 0; i < 8; i++) { const a = (i * 45 + 22.5) * Math.PI / 180; d += (i ? 'L' : 'M') + f1(x + Math.cos(a) * r) + ' ' + f1(y + Math.sin(a) * r); } return d + 'Z'; };
+  const stopSign = (x, y) => `<g><path d="${octa(x, y, 9.5)}" fill="#E5484D" stroke="#fff" stroke-width="1.2"/>${label(x, y + 2.4, 'STOP', '#fff', 'middle', 5.8)}</g>`;
+  const preStop = (x, y) => stopSign(x, y - 4) + `<rect x="${x - 11}" y="${y + 7}" width="22" height="9" rx="1" fill="#fff" stroke="#16181D" stroke-width=".8"/>` + label(x, y + 14, '150 m', '#16181D', 'middle', 6.5);
+  const feu = (x, y, st) => `<g><rect x="${x - 6}" y="${y - 14}" width="12" height="28" rx="3" fill="#16181D"/>
+    <circle cx="${x}" cy="${y - 8}" r="3.4" fill="${st === 'r' ? '#FF3B3B' : '#3A1A1A'}"/><circle cx="${x}" cy="${y}" r="3.4" fill="${st === 'o' ? '#FFA41B' : '#3A2A10'}"/><circle cx="${x}" cy="${y + 8}" r="3.4" fill="${st === 'v' ? '#3DDC84' : '#123A22'}"/></g>`;
+  const bus = (x, y, deg, blink) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg || 0)})"><rect x="-37" y="-10" width="74" height="20" rx="3" fill="#E5E1D8" stroke="${W}" stroke-width="1.2"/><rect x="-37" y="-2" width="74" height="4" fill="#2F9BFF"/><rect x="26" y="-8" width="8" height="16" rx="1.5" fill="#8AA0C8"/>${blink ? '<rect x="33" y="-11" width="4" height="4" fill="#FFA41B"/><rect x="-37" y="-11" width="4" height="4" fill="#FFA41B"/>' : ''}</g>`;
+
+  // ---------- routes ----------
+  const STRAIGHT = `<rect x="0" y="112" width="360" height="76" fill="#4A4F58"/><line x1="0" y1="112" x2="360" y2="112" stroke="${W}" stroke-width="2"/><line x1="0" y1="188" x2="360" y2="188" stroke="${W}" stroke-width="2"/><line x1="0" y1="150" x2="360" y2="150" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".75"/>`;
+  const ROADS = {
+    cross: `<rect x="0" y="112" width="360" height="76" fill="#4A4F58"/><rect x="300" y="60" width="46" height="170" fill="#4A4F58"/><path d="M0 112 H300 M346 112 H360 M0 188 H300 M346 188 H360 M300 60 V112 M346 60 V112 M300 188 V230 M346 188 V230" stroke="${W}" stroke-width="2"/><line x1="0" y1="150" x2="296" y2="150" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".75"/><line x1="296" y1="151" x2="296" y2="188" stroke="${W}" stroke-width="4"/>`,
+    city: `<rect x="0" y="112" width="360" height="94" fill="#4A4F58"/><rect x="0" y="188" width="360" height="18" fill="#43474F"/><line x1="0" y1="112" x2="360" y2="112" stroke="${W}" stroke-width="2"/><line x1="0" y1="206" x2="360" y2="206" stroke="${W}" stroke-width="2"/><line x1="0" y1="188" x2="360" y2="188" stroke="${W}" stroke-width="1" stroke-dasharray="4 6" opacity=".6"/><line x1="0" y1="150" x2="360" y2="150" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".75"/>`,
+    panel: `<rect x="0" y="70" width="360" height="150" fill="#F4F1EA"/>`
+  };
+  ROADS.busstop = ROADS.city + `<path d="M196 204 ${Array.from({ length: 10 }, (_, i) => `L${200 + i * 9} ${i % 2 ? 204 : 191}`).join(' ')}" stroke="#F2C230" stroke-width="2" fill="none"/>${label(240, 217, 'BUS', '#16181D', 'middle', 8)}`;
+
+  function track(vf, T, x0) {
+    const n = Math.round(T * 50), xs = [x0], vs = [vf(0, x0)]; let x = x0;
+    for (let i = 1; i <= n; i++) { const v = Math.max(0, vf(i / 50, x)); x += v * K / 50; xs.push(x); vs.push(v); }
+    const ix = (t) => Math.max(0, Math.min(n, Math.round(t * 50)));
+    return { x: (t) => xs[ix(t)], brk: (t) => vs[ix(t)] < vs[Math.max(0, ix(t) - 3)] - .4 };
+  }
+  const stopAt = (x, line) => Math.max(0, (line - 17 - x) * 2.2 / K);
+
+  const T1 = track((t, x) => { let v = t < 1.4 ? 50 : ramp(t, 1.4, 3.5, 50, 30); if (t > 3.5 && t < 8.2) v = Math.min(v, stopAt(x, 296)); if (t >= 8.2) v = ramp(t, 8.2, 9.6, 0, 30); return v; }, 12, -30);
+  const T3 = track((t, x) => { let v = 40; if (t > 2.1 && t < 7.6) v = Math.min(ramp(t, 2.1, 2.8, 40, 20), stopAt(x, 190)); if (t >= 7.6) v = ramp(t, 7.6, 9, 0, 30); return v; }, 11, -30);
+  const busX = (t) => t < 4.6 ? 240 + 10 * sm(seg(t, 3.2, 4.6)) : 250 + 40 * K * (t - 4.6) * Math.min(1, (t - 4.6) / 1.5 + .3);
+  const T4 = track((t, x) => { let v = t < 1.6 ? 40 : ramp(t, 1.6, 2.6, 40, 22); if (t > 2 && t < 5.9) v = Math.min(v, stopAt(x, 186)); if (t >= 5.9) v = ramp(t, 5.9, 7, 0, 38); return v; }, 12, -30);
+  const T5 = track((t) => t < 1.4 ? 40 : t < 6 ? ramp(t, 1.4, 2.6, 40, 25) : ramp(t, 6, 7, 25, 40), 11, -30);
+  const T6 = track((t, x) => { let v = t < 1 ? 50 : ramp(t, 1, 3, 50, 32); if (t > 3.4) v = Math.min(v, stopAt(x, 296)); return v; }, 11, -30);
+
+  const STEPS = [
+    { id: 'annonce', k: '1. Un panneau annonce', road: 'cross', d: 12000, t: '1. Le panneau m’annonce la suite', s: 'Je regarde loin. Le panneau « stop » avec « 150 m » dessous m’annonce un stop plus loin. Je me prépare tout de suite : rétro, je lève le pied, je freine doucement. À la ligne, je m’arrête et je regarde des deux côtés.',
+      f(t) { const x = T1.x(t), y = 169; let eye = cone(x + 10, y, 0, 140, .18, .12);
+        if (t > 6.2 && t < 7.2) eye = cone(x + 10, y, -1.25, 120, .25, .22); else if (t >= 7.2 && t < 8.2) eye = cone(x + 10, y, 1.1, 80, .25, .25);
+        return { me: { x, y, brake: T1.brk(t) }, eye, back: preStop(70, 200) + stopSign(284, 200), ex: t > .6 && t < 2.6 ? ring(70, 201, 15) : '', top: t < .6 ? 'Je regarde loin devant' : t < 2.6 ? 'Panneau : un stop dans 150 m' : t < 5.2 ? 'Je me prépare : rétro, je ralentis' : t < 8.2 ? 'Je m’arrête à la ligne, je regarde' : 'Personne : je repars' }; } },
+    { id: 'formes', k: '2. Les formes', road: 'panel', d: 9000, t: '2. La forme du panneau me dit tout', s: 'Même de loin, je reconnais la forme. Triangle : un danger arrive, je ralentis. Rond : un ordre (interdit ou obligatoire), j’obéis. Carré ou rectangle : une information, je m’en sers.',
+      f(t) { const k = Math.min(2, Math.floor(t / 3)); const op = (i) => (i === k ? 1 : .35);
+        let o = `<g opacity="${op(0)}"><path d="M60 112 L86 156 L34 156 Z" fill="#fff" stroke="#E5484D" stroke-width="5" stroke-linejoin="round"/><path d="M54 148 q0 -12 10 -16 l-3 -4 l9 1 l-2 8 l-2 -3 q-6 3 -6 14" fill="#16181D"/>${label(60, 178, 'DANGER', '#16181D', 'middle', 12)}${label(60, 194, 'je ralentis', '#5A5F6B', 'middle', 10)}</g>`;
+        o += `<g opacity="${op(1)}"><circle cx="180" cy="134" r="22" fill="#fff" stroke="#E5484D" stroke-width="5"/>${label(180, 141, '50', '#16181D', 'middle', 18)}${label(180, 178, 'ORDRE', '#16181D', 'middle', 12)}${label(180, 194, 'j’obéis', '#5A5F6B', 'middle', 10)}</g>`;
+        o += `<g opacity="${op(2)}"><rect x="279" y="113" width="42" height="42" rx="4" fill="#1F4FD1"/>${label(300, 143, 'P', '#fff', 'middle', 28)}${label(300, 178, 'INFO', '#16181D', 'middle', 12)}${label(300, 194, 'je m’en sers', '#5A5F6B', 'middle', 10)}</g>`;
+        return { me: { x: -80, y: 0 }, o, top: ['Triangle : danger, je ralentis', 'Rond : un ordre, j’obéis', 'Carré : une info, je m’en sers'][k] }; } },
+    { id: 'ballon', k: '3. Un ballon', road: 'city', d: 11000, t: '3. Un ballon : un enfant va suivre', s: 'Un ballon sort d’entre deux voitures garées. Je ne vois pas encore l’enfant, mais il va courir derrière, sans regarder. Je freine tout de suite et je m’arrête. J’attends qu’il soit passé.',
+      f(t) { const x = T3.x(t); let o = car(110, 197, '#8A8F98') + car(160, 197, '#E5E1D8') + car(250, 197, '#6F7480') + car(300, 197, '#E5484D');
+        if (t > 2) { const by = lerp(197, 96, seg(t, 2, 3.8)), bx = 205 + 6 * Math.sin(t * 9); o += `<circle cx="${f1(bx)}" cy="${f1(by)}" r="4.5" fill="#FFA41B" stroke="#fff" stroke-width="1"/>`; }
+        if (t > 3.6) o += kid(205, lerp(214, 96, sm(seg(t, 3.6, 7.2))), '#2F9BFF');
+        return { me: { x, y: 169, brake: T3.brk(t) }, o, ex: t > 2 && t < 3.6 ? ring(205, lerp(197, 96, seg(t, 2, 3.8)), 10) : '', top: t < 2 ? 'Des voitures garées : je regarde entre elles' : t < 3.6 ? 'Un ballon ! Un enfant va suivre' : t < 7.6 ? 'Je m’arrête : l’enfant traverse' : 'Il est passé : je repars doucement' }; } },
+    { id: 'bus', k: '4. Un bus', road: 'busstop', d: 12000, t: '4. Le bus quitte son arrêt', s: 'Un bus est arrêté. Des piétons peuvent passer devant lui : je ralentis. En ville, quand il met son clignotant pour repartir, je le laisse partir. Puis je le suis, avec de la place.',
+      f(t) { const x = T4.x(t), bx = busX(t), by = t < 3.2 ? 197 : lerp(197, 169, sm(seg(t, 3.2, 4.8)));
+        const deg = t > 3.2 && t < 4.8 ? -12 * Math.sin(Math.PI * seg(t, 3.2, 4.8)) : 0;
+        return { me: { x, y: 169, brake: T4.brk(t) }, o: bus(bx, by, deg, t > 1.6 && t < 5 && blinkOn()), ex: t > 1.6 && t < 3.2 ? ring(274, 186, 10) : '', top: t < 1.6 ? 'Un bus à son arrêt : je ralentis' : t < 3.2 ? 'Clignotant : il veut partir' : t < 5.9 ? 'En ville, je le laisse partir' : 'Je le suis, avec de la place' }; } },
+    { id: 'garee', k: '5. Voiture garée', road: 'city', d: 11000, t: '5. Quelqu’un dans une voiture garée', s: 'Je vois une tête dans une voiture garée. La portière peut s’ouvrir, ou la voiture peut partir. Je ralentis et je m’écarte un peu, si personne n’arrive en face. Après, je reprends ma place.',
+      f(t) { const x = T5.x(t), y = 169 - 10 * sm(seg(t, 2.2, 3.4)) + 10 * sm(seg(t, 6, 7));
+        const a = sm(seg(t, 4, 4.7)) * 55 * Math.PI / 180, hx = 206, hy = 189, dx = hx - 12 * Math.cos(a), dy = hy - 12 * Math.sin(a);
+        let o = car(90, 197, '#8A8F98') + car(140, 197, '#6F7480') + car(200, 197, '#E5E1D8', 0, '<circle cx="-2" cy="-3.5" r="3" fill="#6B4A2B"/>') + car(262, 197, '#8A8F98') + car(312, 197, '#E5484D');
+        o += `<line x1="${hx}" y1="${hy}" x2="${f1(dx)}" y2="${f1(dy)}" stroke="#E5E1D8" stroke-width="3" stroke-linecap="round"/>`;
+        return { me: { x, y, brake: T5.brk(t) }, o, ex: t > 1.2 && t < 3 ? ring(198, 194, 9) : '', top: t < 1.2 ? 'Des voitures garées' : t < 3 ? 'Quelqu’un au volant : attention' : t < 6 ? 'Je ralentis et je m’écarte' : 'Je reprends ma place' }; } },
+    { id: 'feu', k: '6. Le feu', road: 'cross', d: 11000, t: '6. Un feu vert depuis longtemps', s: 'Le feu est vert depuis que je le vois : il va bientôt changer. Je lève le pied et je mets le pied au-dessus du frein. Quand il passe à l’orange, j’ai le temps de m’arrêter en douceur, sans piler.',
+      f(t) { const x = T6.x(t), st = t < 3.4 ? 'v' : t < 5.4 ? 'o' : 'r';
+        const o = t > 6.2 ? car(312, lerp(40, 260, seg(t, 6.2, 9.5)), '#E5E1D8', 90) : '';
+        return { me: { x, y: 169, brake: T6.brk(t) }, o, back: feu(286, 202, st), ex: t > .6 && t < 3 ? ring(286, 202, 18) : '', top: t < 1 ? 'Le feu est vert depuis que je le vois' : t < 3.4 ? 'Il va changer : je lève le pied' : t < 5.4 ? 'Orange : j’ai le temps de m’arrêter' : 'Rouge : j’attends' }; } }
+  ];
+
+  const VIDS = {};
+  const CLIPS = {};
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+
+  let curId = '';
+  function draw(st, p) {
+    if (curId !== st.id) { curId = st.id; $('me').innerHTML = ME; $('road').innerHTML = ROADS[st.road]; }
+    const r = st.f(p * st.d / 1000);
+    $('back').innerHTML = (r.back || '') + (r.eye || ''); $('others').innerHTML = r.o || ''; $('extra').innerHTML = r.ex || '';
+    $('meCar').setAttribute('transform', `translate(${f1(r.me.x)} ${f1(r.me.y)})`);
+    $('stopL').setAttribute('opacity', r.me.brake ? 1 : 0);
+    $('topT').textContent = r.top; $('topR').setAttribute('fill', r.bad ? '#FCE1E1' : W);
+    $('capT').textContent = st.t; $('capS').textContent = st.s;
+  }
+  // ---------- lecteur vidéo ----------
+  let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, vidPaused = false;
+  const stepsEl = $('steps');
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return; const [vid, src] = VIDS[c[3]];
+    $('vT').textContent = c[2]; $('vSrc').textContent = src;
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${vid}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
+  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+
+  STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
+  function loop(now) {
+    const st = STEPS[idx];
+    if (!paused) { let p = (now - t0) / st.d; if (p >= 1 + 1500 / st.d) { t0 = now; p = 0; } draw(st, Math.max(0, Math.min(1, p))); }
+    else draw(st, Math.max(0, Math.min(1, (pauseAt - t0) / st.d)));
+    requestAnimationFrame(loop);
+  }
+  $('play').addEventListener('click', () => {
+    if (paused) { t0 += performance.now() - pauseAt; paused = false; $('play').textContent = '⏸ Pause'; }
+    else { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  });
+  $('prev').addEventListener('click', () => go(Math.max(0, idx - 1)));
+  $('next').addEventListener('click', () => go((idx + 1) % STEPS.length));
+  function fromHash() {
+    const h = location.hash.replace('#', ''); const i = STEPS.findIndex((s) => s.id === h);
+    go(i >= 0 ? i : 0); if (i < 0 && h && $(h)) setTimeout(() => $(h).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+  window.addEventListener('hashchange', fromHash); fromHash();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  window.__drawAt = (i, p) => { go(i); paused = true; $('play').textContent = '▶ Lecture'; pauseAt = t0 + STEPS[i].d * p; }; // tests
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
