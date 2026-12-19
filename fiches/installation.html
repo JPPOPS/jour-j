@@ -131,7 +131,7 @@
 <div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
   <div class="vt" id="vT"></div>
   <div class="vbox" id="vBox"></div>
-  <div class="vs">Extrait de « Comment bien s’installer au poste de conduite ? » (Vidéo Permis). La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <div class="vs">« Comment bien s’installer au poste de conduite ? » (Vidéo Permis). Les 7 réglages à la suite, dans l’ordre.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
   <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
 </div>
 <script>
@@ -306,14 +306,14 @@
   // ---------- extraits vidéo (secondes) : « L'installation au poste de conduite en 7 étapes » ----------
   // « Comment bien s'installer au poste de conduite ? », Vidéo Permis
   const VID = '34yIOosv2CM';
-  const CLIPS = { hauteur: [66, 85, 'La hauteur du siège'], profondeur: [84, 119, 'Avancer ou reculer le siège'], dossier: [113, 178, 'Le dossier'], appuie: [177, 202, 'L’appuie-tête'],
-    volant: [201, 243, 'Le volant'], retros: [242, 357, 'Les rétroviseurs'], ceinture: [372, 441, 'La ceinture, puis les passagers'], pret: [16, 66, 'Pourquoi bien s’installer'] };
+  // une seule vidéo pour toute l'installation (du pourquoi jusqu'à la ceinture et aux passagers)
+  const CLIP = [16, 441, 'L’installation en entier'];
   const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
 
   let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, vidPaused = false;
   const stepsEl = $('steps');
-  function openClip(key) {
-    const c = CLIPS[key]; if (!c) return;
+  function openClip() {
+    const c = CLIP;
     $('vT').textContent = c[2];
     $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VID}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     $('vYT').href = `https://www.youtube.com/watch?v=${VID}&t=${c[0]}s`;
@@ -324,11 +324,11 @@
   $('vClose').addEventListener('click', closeClip);
   $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
-  $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
-  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = (STEPS[idx].id === 'pret' ? '▶ En vidéo : pourquoi bien s’installer · ' : '▶ Voir en vidéo · ') + dur(c); }
+  $('vid').addEventListener('click', openClip);
+  $('vid').textContent = '▶ Voir toute l’installation en vidéo · ' + dur(CLIP); $('vid').hidden = false;
 
   STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
-  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
   function loop(now) {
     const st = STEPS[idx];
     if (!paused) { let p = (now - t0) / st.d; if (p >= 1 + 1500 / st.d) { t0 = now; p = 0; } draw(st, Math.min(1, p)); }
