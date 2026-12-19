@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suivre un itinéraire — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Conduire seul</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Suivre un itinéraire</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">À l’examen, on peut me demander d’aller quelque part seul, avec les panneaux ou un GPS. Je <b>lis les panneaux tôt</b>, je <b>me place tôt</b>, et si je me trompe, <b>ce n’est pas grave</b> : je continue et je fais demi-tour plus loin, en sécurité.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : Suivre un itinéraire">
+    <svg id="scene" viewBox="0 70 360 150" role="img" aria-labelledby="capT">
+      <rect id="ground" x="0" y="0" width="360" height="260" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="back"></g>
+      <g id="others"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="6" y="76" width="348" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="91" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="memo"><h2 style="font-size:20px;margin-bottom:6px">À retenir</h2>
+    <div class="key"><span class="n">1</span><div><b>La couleur du panneau</b> : bleu = autoroute, vert = grands axes, blanc = routes locales et quartiers. Jaune = déviation (travaux).</div></div>
+    <div class="key"><span class="n">2</span><div><b>Je lis tôt</b> : le panneau avant le carrefour me dit déjà quelle direction prendre et dans quelle voie me placer.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Je compte les rues</b> quand on me dit « la deuxième à droite » : les entrées de parking ou de cour ne comptent pas.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Je me trompe ?</b> Pas de freinage brusque, pas de manœuvre dangereuse. Je continue et je fais demi-tour plus loin : un rond-point, ou un endroit sûr.</div></div>
+    <div class="key"><span class="n">5</span><div><b>GPS</b> : je le règle avant de partir, et je regarde la route, pas l’écran.</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Lecture</span>Voir le panneau trop tard et tourner au dernier moment.</li>
+      <li><span class="tag">Placement</span>Ne pas se placer dans la bonne voie avant le carrefour.</li>
+      <li><span class="tag">Comptage</span>Compter une entrée de parking comme une rue.</li>
+      <li><span class="tag">Panique</span>Freiner fort ou s’arrêter au milieu du carrefour quand on hésite.</li>
+      <li><span class="tag">Rattrapage</span>Faire un demi-tour dangereux pour rattraper une erreur.</li>
+      <li><span class="tag">GPS</span>Regarder l’écran au lieu de la route.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Tous les dessins sont faits pour Jour J.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script src="anim.js"></script>
+<script>
+(function () {
+  'use strict';
+  const A = window.FicheAnim;
+  const { seg, sm, out, lerp, ramp, f1, DEG, W, car, truck, bus, bike, moto, ped, tree, label, tag, ring, cross, check, cone, gapH, gapV, sign, road, track, stopAt, path, smooth, blinkOn } = A;
+  const ROADS = {
+    panel: () => `<rect x="0" y="70" width="360" height="150" fill="#F4F1EA"/>`,
+    carrefour: () => road.straight() + road.side(250, 296, true),
+    rues: () => road.straight() + road.side(120, 166, true) + road.side(250, 296, true) + `<rect x="196" y="186" width="22" height="34" fill="#6F7480"/><rect x="190" y="200" width="34" height="20" fill="#8A8F98"/>` + label(207, 214, 'P', W, 'middle', 9),
+    rond: () => road.straight(112, 188, 'dash').replace('<line x1="0" y1="150" x2="360" y2="150"', '<line x1="0" y1="150" x2="270" y2="150"') + road.side(150, 196, true) + `<circle cx="318" cy="150" r="46" fill="${A.ROAD}"/><circle cx="318" cy="150" r="46" fill="none" stroke="${W}" stroke-width="2" stroke-dasharray="0 0"/><circle cx="318" cy="150" r="16" fill="#5C8A4F" stroke="${W}" stroke-width="2"/>`
+  };
+  const panneauDir = (x, y, rows) => `<g><rect x="${x}" y="${y}" width="96" height="${rows.length * 12 + 4}" rx="3" fill="#fff" stroke="#16181D" stroke-width="1"/>` + rows.map(([txt, arrow, bg], i) => (bg ? `<rect x="${x + 2}" y="${y + 2 + i * 12}" width="92" height="12" rx="2" fill="${bg}"/>` : '') + label(x + 8, y + 12 + i * 12, arrow, bg ? '#fff' : '#16181D', '', 10) + label(x + 22, y + 11 + i * 12, txt, bg ? '#fff' : '#16181D', '', 8.5)).join('') + '</g>';
+  const PR = path(smooth([[-30, 165], [230, 165], [261, 165], [261, 270]], 24));
+  const P2 = path(smooth([[-30, 165], [240, 165], [261, 165], [261, 270]], 24));
+  const ring2 = (() => { const pts = [[-30, 169], [270, 169]]; for (let a = 140; a >= -140; a -= 10) { const r = a * Math.PI / 180; pts.push([318 + Math.cos(r) * 31, 150 + Math.sin(r) * 31]); } pts.push([270, 131], [-40, 131]); return path(pts); })();
+  const KK = 1.5;
+  const RR = track((t, s) => t < 2 ? 40 : 24, 10, 0, KK);
+  const R4 = track(() => 32, 12, 0, KK);
+
+  const STEPS = [
+    { id: 'couleurs', k: '1. Les couleurs', road: 'panel', d: 12000, t: '1. La couleur du panneau', s: 'Bleu : vers l’autoroute. Vert : vers les grandes villes, par les grands axes. Blanc : vers les villages et les quartiers. Jaune : une déviation, à cause de travaux.',
+      f(t) { const k = Math.min(3, Math.floor(t / 3)), op = (i) => (i === k ? 1 : .3);
+        const sg = (x, bg, col, txt, sub, i) => `<g opacity="${op(i)}"><rect x="${x - 38}" y="118" width="76" height="30" rx="4" fill="${bg}" stroke="${bg === '#fff' ? '#16181D' : '#fff'}" stroke-width="1.2"/>${label(x, 137, txt, col, 'middle', 10)}${label(x, 170, sub, '#16181D', 'middle', 9)}</g>`;
+        return { o: sg(50, '#1F4FD1', '#fff', 'A26 →', 'autoroute', 0) + sg(137, '#1E7B3C', '#fff', 'Calais →', 'grands axes', 1) + sg(224, '#fff', '#16181D', 'Arques →', 'local', 2) + sg(311, '#F2C230', '#16181D', 'Déviation', 'travaux', 3),
+          top: ['Bleu : l’autoroute', 'Vert : les grands axes', 'Blanc : les routes locales', 'Jaune : une déviation'][k] }; } },
+    { id: 'lire-tot', k: '2. Lire tôt', road: 'carrefour', d: 10000, t: '2. Je lis le panneau tôt', s: 'Je vais vers « Centre ». Le panneau avant le carrefour me montre que c’est à droite. Je le lis de loin, donc j’ai le temps : rétro, clignotant à droite, je ralentis, et je tourne sans me précipiter.',
+      f(t) { const s = RR.x(t), p = PR.at(s);
+        return { me: { x: p.x, y: p.y, deg: p.deg, blink: t > 1.8 && s < PR.L - 50 ? 'R' : '' }, back: panneauDir(40, 191, [['Centre', '↘', ''], ['Calais', '→', '#1E7B3C']]), ex: t > .4 && t < 1.8 ? ring(88, 205, 50) : '', top: t < 1.8 ? 'Je lis le panneau de loin' : s < PR.L * .7 ? 'Centre : à droite. Clignotant, je ralentis' : 'Je tourne sans me précipiter' }; } },
+    { id: 'compter', k: '3. La 2e à droite', road: 'rues', d: 11000, t: '3. « Prends la deuxième à droite »', s: 'Je compte les vraies rues. La première, je la laisse. L’entrée du parking ne compte pas. La deuxième : c’est la bonne. Je mets le clignotant juste après la première rue, pour ne pas tromper les autres.',
+      f(t) { const s = R4.x(t), p = P2.at(s); const ex = (p.x > 100 ? tag(143, 205, '1') : '') + (p.x > 180 ? tag(207, 195, 'pas une rue') : '') + (p.x > 225 ? tag(273, 205, '2') : '');
+        return { me: { x: p.x, y: p.y, deg: p.deg, blink: p.x > 175 && s < P2.L - 50 ? 'R' : '' }, ex, top: p.x < 100 ? 'Je compte les rues' : p.x < 175 ? 'Une : je la laisse' : p.x < 230 ? 'Le parking ne compte pas' : 'Deux : je tourne ici' }; } },
+    { id: 'erreur', k: '4. Je me trompe', road: 'rond', d: 12000, t: '4. J’ai raté ma rue', s: 'Je voulais tourner, mais c’est trop tard. Je ne freine pas fort et je ne recule pas. Je continue tranquillement jusqu’au rond-point, j’en fais le tour, et je reviens.',
+      f(t) { const s = R4.x(t), p = ring2.at(s);
+        return { me: { x: p.x, y: p.y, deg: p.deg }, ex: s < 140 && s > 90 ? cross(173, 205) : '', top: s < 120 ? 'Trop tard pour cette rue…' : s < 260 ? 'Je continue jusqu’au rond-point' : s < ring2.L - 150 ? 'J’en fais le tour' : 'Je reviens, sans danger' }; } }
+  ];
+  A.run(STEPS, ROADS);
+})();
+</script>
+</body>
+</html>

@@ -189,9 +189,9 @@
     $('stop').setAttribute('fill', s.b > .02 ? '#FF3B30' : '#6B2A2A');
     [...marks.children].forEach((r) => { r.setAttribute('x', f1(+r.dataset.i * 16)); });
     // objet : ligne + stop, ou piéton
-    $('line').setAttribute('opacity', st.obj === 'line' ? 1 : 0); $('line').setAttribute('transform', `translate(${f1(st.lineAt * PX)} 0)`);
+    $('line').setAttribute('opacity', st.obj === 'line' ? 1 : 0); $('line').setAttribute('transform', `translate(${f1((st.lineAt || 0) * PX)} 0)`);
     const pedOn = st.obj === 'ped' && s.t >= st.pedShow;
-    $('ped').setAttribute('opacity', pedOn ? 1 : 0); $('ped').setAttribute('transform', `translate(${f1(st.pedAt * PX + 8)} 0)`);
+    $('ped').setAttribute('opacity', pedOn ? 1 : 0); $('ped').setAttribute('transform', `translate(${f1((st.pedAt || 0) * PX + 8)} 0)`);
     $('jolt').setAttribute('opacity', st.jolt && stopped && since < 1 ? 1 : 0); $('jolt').setAttribute('transform', `translate(${f1(cx + 10)} 0)`);
     // tableau
     $('spd').textContent = Math.round(s.v * 3.6);

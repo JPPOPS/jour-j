@@ -41,5 +41,9 @@ window.FICHES = {
   voierapide: { titre: "Voie rapide", url: "voie-rapide.html", code: "C3.5",
     parts: [["J’accélère", ""], ["Pas de place", "#ceder"], ["Rester à droite", "#circuler"], ["Sortir", "#sortie"], ["Sortie ratée", "#ratee"], ["À retenir", "#memo"]] },
   feux: { titre: "Nuit, pluie, brouillard : les feux", url: "feux.html", code: "C3.8",
-    parts: [["Feux de route", ""], ["Je croise", "#croiser"], ["Je suis quelqu’un", "#suivre"], ["En ville", "#ville"], ["Pluie", "#pluie"], ["Brouillard", "#brouillard"], ["À retenir", "#memo"]] }
+    parts: [["Feux de route", ""], ["Je croise", "#croiser"], ["Je suis quelqu’un", "#suivre"], ["En ville", "#ville"], ["Pluie", "#pluie"], ["Brouillard", "#brouillard"], ["À retenir", "#memo"]] },
+  itineraire: { titre: "Suivre un itinéraire", url: "itineraire.html", code: "C4.1",
+    parts: [["Les couleurs", ""], ["Lire tôt", "#lire-tot"], ["La 2e à droite", "#compter"], ["Je me trompe", "#erreur"], ["À retenir", "#memo"]] },
+  eco: { titre: "Éco-conduite et aides à la conduite", url: "eco.html", code: "C4.7 · C4.5",
+    parts: [["Anticiper", ""], ["Les vitesses", "#rapports"], ["Limiteur", "#limiteur"], ["Régulateur", "#regulateur"], ["Avant de partir", "#avant"], ["À retenir", "#memo"]] }
 };

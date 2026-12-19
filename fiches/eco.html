@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Éco-conduite et aides à la conduite — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Conduire seul</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Éco-conduite et aides à la conduite</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Conduire souple, c’est <b>moins de carburant</b>, <b>moins d’usure</b> et <b>moins de danger</b>. Le secret : <b>anticiper</b>. Et les aides de la voiture (limiteur, régulateur) m’aident, mais c’est toujours moi qui conduis.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : Éco-conduite et aides à la conduite">
+    <svg id="scene" viewBox="0 70 360 150" role="img" aria-labelledby="capT">
+      <rect id="ground" x="0" y="0" width="360" height="260" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="back"></g>
+      <g id="others"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="6" y="76" width="256" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="134" y="91" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+      <g id="badge" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700"><rect x="266" y="76" width="88" height="22" rx="11" fill="#16181D"/><circle cx="278" cy="87" r="8.6" fill="#fff" stroke="#E5484D" stroke-width="2.4"/><text id="limT" x="278" y="90" text-anchor="middle" font-size="8" fill="#16181D"></text><text id="spdT" x="310" y="92" text-anchor="middle" font-size="13" fill="#6FD08C"></text><text x="338" y="91" text-anchor="middle" font-size="6.5" fill="#C9CCD1">km/h</text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+  <p class="small muted" style="margin:-8px 0 0;line-height:1.4">En haut à droite : la limite (rond rouge) et ma vitesse.</p>
+  <div class="card" id="memo"><h2 style="font-size:20px;margin-bottom:6px">À retenir</h2>
+    <div class="key"><span class="n">1</span><div><b>J’anticipe</b> : je vois le feu rouge ou le bouchon de loin, je lève le pied tôt. Pied levé, vitesse passée, la voiture ne consomme presque rien (frein moteur).</div></div>
+    <div class="key"><span class="n">2</span><div><b>Je monte les vitesses tôt</b>, vers 2 000 à 2 500 tours, et je roule dans le rapport le plus haut possible sans faire forcer le moteur.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Allure régulière</b> : pas d’accélérations fortes ni de freinages brusques. Bonne distance = moins de freinages.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Limiteur</b> : je règle la vitesse maximum, la voiture ne la dépasse pas même si j’appuie. Pratique en ville.</div></div>
+    <div class="key"><span class="n">5</span><div><b>Régulateur</b> : la voiture garde la vitesse toute seule. Sur route dégagée, pas en ville, pas sous forte pluie. Mon pied reste prêt à freiner.</div></div>
+    <div class="key"><span class="n">6</span><div><b>Avant de partir</b> : pneus bien gonflés, rien d’inutile dans le coffre, clim avec modération, trajet préparé.</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Anticipation</span>Accélérer vers un feu rouge, puis freiner fort.</li>
+      <li><span class="tag">Régime</span>Rester longtemps en 1re ou en 2e, moteur qui hurle.</li>
+      <li><span class="tag">Sous-régime</span>Rouler trop bas en tours : le moteur cogne.</li>
+      <li><span class="tag">À-coups</span>Accélérer fort au démarrage, freiner tard.</li>
+      <li><span class="tag">Régulateur</span>L’utiliser en ville ou dans les bouchons.</li>
+      <li><span class="tag">Attention</span>Croire que la voiture conduit toute seule avec le régulateur.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Repères de passage des vitesses : voir la fiche « Monter les vitesses ». Tous les dessins sont faits pour Jour J.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script src="anim.js"></script>
+<script>
+(function () {
+  'use strict';
+  const A = window.FicheAnim;
+  const { seg, sm, out, lerp, ramp, f1, DEG, W, car, truck, bus, bike, moto, ped, tree, label, tag, ring, cross, check, cone, gapH, gapV, sign, road, track, stopAt, path, smooth, blinkOn } = A;
+  const K = .9;
+  const ROADS = { route: () => road.straight() + road.side(300, 346, true).replace(/<rect x="302"[^>]*\/>/, ''), simple: () => road.straight(), panel: () => `<rect x="0" y="70" width="360" height="150" fill="#F4F1EA"/>` };
+  const feuX = 296;
+  const RB = track((t, x) => { if (t < 3.4) return 50; return Math.min(50, stopAt(x, feuX, K) * 1.4); }, 6.2, -30, K);
+  const RG = track((t) => t < .6 ? 50 : ramp(t, .6, 4.8, 50, 22), 6, -30, K);
+  const dial = (rpm, gear) => { const a = (-210 + 240 * rpm / 6000) * Math.PI / 180, cx = 300, cy = 140; let s = `<circle cx="${cx}" cy="${cy}" r="30" fill="#16181D" stroke="${W}" stroke-width="1.5"/>`;
+    const arc = (r0, r1, col) => { const a0 = (-210 + 240 * r0 / 6000) * Math.PI / 180, a1 = (-210 + 240 * r1 / 6000) * Math.PI / 180; return `<path d="M${f1(cx + Math.cos(a0) * 24)} ${f1(cy + Math.sin(a0) * 24)} A24 24 0 0 1 ${f1(cx + Math.cos(a1) * 24)} ${f1(cy + Math.sin(a1) * 24)}" stroke="${col}" stroke-width="4" fill="none"/>`; };
+    s += arc(2000, 2500, '#3DDC84') + arc(4500, 6000, '#E5484D');
+    s += `<line x1="${cx}" y1="${cy}" x2="${f1(cx + Math.cos(a) * 22)}" y2="${f1(cy + Math.sin(a) * 22)}" stroke="#F2C230" stroke-width="2.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="3" fill="#F2C230"/>`;
+    return s + label(cx, cy + 18, Math.round(rpm / 100) * 100 + ' tr', W, 'middle', 7) + `<rect x="${cx - 52}" y="${cy - 12}" width="18" height="24" rx="4" fill="#16181D"/>` + label(cx - 43, cy + 6, gear, '#F2C230', 'middle', 15); };
+  const gearAt = (t) => { const sh = [1.3, 3, 5, 7.2]; let g = 1; for (const s of sh) if (t > s) g++; return g; };
+  const rpmAt = (t) => { const sh = [0, 1.3, 3, 5, 7.2, 99], g = gearAt(t), a = sh[g - 1], b = sh[g]; const u = Math.min(1, (t - a) / (b - a)); return g >= 5 ? 1900 : lerp(1500, 2400, u); };
+
+  const STEPS = [
+    { id: 'anticiper', k: '1. Anticiper', road: 'simple', d: 13000, t: '1. J’anticipe le feu rouge', s: 'Mauvais (en rouge) : je garde ma vitesse jusqu’au feu, puis je freine fort. Bien : je vois le feu rouge de loin et je lève le pied tôt. La voiture ralentit toute seule, sans consommer, et le feu passe au vert avant que je m’arrête.',
+      f(t) { const bad = t < 6.2, tt = bad ? t : t - 6.6; if (tt < 0) return { top: '' };
+        const R = bad ? RB : RG, x = R.x(tt), green = !bad && tt > 4.6, st = green ? 'v' : 'r';
+        const ex = !bad && tt > .8 && tt < 4.6 ? tag(x, 140, 'pied levé : presque 0 carburant') : bad && tt > 3.4 ? tag(x, 140, 'freinage fort') : '';
+        return { me: { x, y: 169, brake: bad ? tt > 3.4 && R.v(tt) > 1 : false }, v: R.v(tt), lim: 50, back: sign.feu(feuX - 6, 203, st) + `<line x1="${feuX}" y1="151" x2="${feuX}" y2="188" stroke="${W}" stroke-width="3"/>`, ex, top: bad ? (tt < 3.4 ? 'Je garde ma vitesse vers le feu rouge…' : 'Je freine fort au dernier moment') : tt < 4.6 ? 'Je lève le pied tôt' : 'Vert ! Je n’ai pas eu besoin de m’arrêter', bad }; } },
+    { id: 'rapports', k: '2. Les vitesses', road: 'simple', d: 9500, t: '2. Je monte les vitesses tôt', s: 'Je passe la vitesse suivante quand le moteur arrive vers 2 000 à 2 500 tours (zone verte), sans attendre qu’il hurle. Le moteur tourne doucement : il consomme moins et fait moins de bruit.',
+      f(t) { const x = -30 + 18 * t + 2.4 * t * t; return { me: { x, y: 169 }, v: Math.min(80, 8 + 9 * t), lim: 80, ex: dial(rpmAt(t), gearAt(t)), top: 'Je change vers 2 000 à 2 500 tours' }; } },
+    { id: 'limiteur', k: '3. Limiteur', road: 'simple', d: 8000, t: '3. Le limiteur', s: 'En ville, je règle le limiteur sur 50. Même si j’appuie un peu trop, la voiture ne dépasse pas 50. C’est moi qui accélère et qui freine : il m’évite juste de dépasser sans le voir.',
+      f(t) { const v = Math.min(50, 20 + 18 * t), x = -30 + 0.9 * (20 * t + 9 * t * t > 50 * t ? 50 * t - 10 : 20 * t + 9 * t * t); return { me: { x: Math.min(x, 420), y: 169 }, v, lim: 50, ex: tag(180, 140, 'limiteur réglé sur 50') + (t > 2 ? tag(180, 204, 'j’appuie… il reste à 50') : ''), top: 'Limiteur : jamais plus de 50' }; } },
+    { id: 'regulateur', k: '4. Régulateur', road: 'simple', d: 8000, t: '4. Le régulateur', s: 'Sur une route dégagée, le régulateur garde 80 tout seul. Mon pied se repose, mais reste prêt au-dessus du frein. Dès que je freine, il se coupe. Pas en ville, pas dans les bouchons, pas sous une forte pluie.',
+      f(t) { const x = -30 + 36 * t; return { me: { x, y: 169, brake: t > 5.8 && t < 6.6 }, v: t < 5.8 ? 80 : Math.max(65, 80 - 20 * (t - 5.8)), lim: 80, o: t > 4 ? car(x + 120 - 30 * (t - 4), 169, '#E5E1D8') : car(x + 120, 169, '#E5E1D8'), ex: t < 5.8 ? tag(180, 140, 'régulateur : 80') : tag(180, 140, 'je freine : il se coupe'), top: t < 5.8 ? 'Le régulateur garde 80, je reste attentif' : 'Ralentissement : je freine' }; } },
+    { id: 'avant', k: '5. Avant de partir', road: 'panel', d: 10000, t: '5. Avant de partir', s: 'Des pneus pas assez gonflés font consommer plus et freinent moins bien. Je vide le coffre de ce qui ne sert pas, j’utilise la clim avec modération, et je prépare mon trajet pour ne pas tourner en rond.',
+      f(t) { const k = Math.min(3, Math.floor(t / 2.5)); const items = ['Pneus bien gonflés', 'Coffre vidé', 'Clim avec modération', 'Trajet préparé'];
+        return { o: items.map((it, i) => (i <= k ? check(70, 124 + i * 24) : '') + label(86, 128 + i * 24, it, i <= k ? '#16181D' : '#8A8F98', '', 12)).join(''), top: items[k] }; } }
+  ];
+  A.run(STEPS, ROADS);
+})();
+</script>
+</body>
+</html>
