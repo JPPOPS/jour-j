@@ -26,6 +26,8 @@ window.FICHES = {
     parts: [["En ligne droite", ""], ["En tournant", "#courbe"], ["Regarder partout", "#controles"], ["Au pas", "#allure"], ["Le demi-tour", "#demi-tour"], ["Les erreurs courantes", "#erreurs"]] },
   distances: { titre: "Les distances de sécurité", url: "distances.html", code: "C3.1",
     parts: [["2 secondes devant", ""], ["Trop près ?", "#trop-pres"], ["À l’arrêt", "#arret"], ["Sous la pluie", "#pluie"], ["Doubler un cycliste", "#cycliste"], ["Voitures garées", "#stationnes"], ["Un obstacle", "#obstacle"]] },
+  allure: { titre: "Adapter l’allure", url: "allure.html", code: "C2.3",
+    parts: [["Entrer en ville", ""], ["Sans panneau", "#sans-panneau"], ["Les virages", "#virage"], ["Je ne vois pas loin", "#visibilite"], ["École, piétons", "#ecole"], ["Trop lent ?", "#trop-lent"], ["Pluie et brouillard", "#pluie"], ["À retenir", "#memo"]] },
   placement: { titre: "Bien se placer sur la route", url: "placement.html", code: "C2.2",
     parts: [["Ma place dans la voie", ""], ["Mon regard", "#regard"], ["Les virages", "#virage"], ["Tourner à gauche", "#gauche"], ["Choisir sa voie", "#voie"], ["La ligne continue", "#ligne"], ["Les lignes au sol", "#lignes"]] }
 };

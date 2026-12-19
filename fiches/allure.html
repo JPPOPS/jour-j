@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adapter l’allure — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Circuler</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Adapter l’allure</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">La limite, c’est le <b>maximum</b>, pas un objectif. La bonne vitesse, c’est celle qui me laisse <b>le temps de m’arrêter</b> dans ce que je vois. Et je ralentis toujours <b>avant</b> : avant le panneau, avant le virage, avant le danger.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : adapter sa vitesse">
+    <svg id="scene" viewBox="0 70 360 150" role="img" aria-labelledby="capT">
+      <rect x="0" y="0" width="360" height="260" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="back"></g>
+      <g id="others"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="6" y="76" width="256" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="134" y="91" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+      <g id="badge" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700"><rect x="266" y="76" width="88" height="22" rx="11" fill="#16181D"/><circle cx="278" cy="87" r="8.6" fill="#fff" stroke="#E5484D" stroke-width="2.4"/><text id="limT" x="278" y="90" text-anchor="middle" font-size="8" fill="#16181D"></text><text id="spdT" x="310" y="92" text-anchor="middle" font-size="13" fill="#6FD08C"></text><text x="338" y="91" text-anchor="middle" font-size="6.5" fill="#C9CCD1">km/h</text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+  <p class="small muted" style="margin:-8px 0 0;line-height:1.4">En haut à droite : la limite (rond rouge) et ma vitesse. <span style="color:#1E8A4C;font-weight:700">Vert</span> = ça va, <span style="color:#C62828;font-weight:700">rouge</span> = trop vite, <span style="color:#B45309;font-weight:700">orange</span> = trop lent sans raison.</p>
+
+  <div class="card" id="memo"><h2 style="font-size:20px;margin-bottom:6px">À retenir</h2>
+    <div class="key"><span class="n">1</span><div><b>Sans panneau</b> : <b>50</b> en ville, <b>80</b> sur la route, <b>110</b> avec un terre-plein au milieu, <b>130</b> sur l’autoroute. Un panneau (30, 70, 90…) passe avant.</div></div>
+    <div class="key"><span class="n">2</span><div><b>Permis probatoire</b> : <b>80</b> au lieu de 90, <b>100</b> au lieu de 110, <b>110</b> au lieu de 130.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Je ralentis avant</b> : au panneau, je suis déjà à la bonne vitesse. Avant le virage, je freine en ligne droite.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Je ne vois pas loin ?</b> (rue cachée, virage, sommet de côte, école) Je lève le pied : je dois pouvoir m’arrêter dans ce que je vois.</div></div>
+    <div class="key"><span class="n">5</span><div><b>Pluie</b> : 130 devient 110, 110 devient 100, 90 devient 80. <b>Brouillard</b> (je vois à moins de 50 m) : 50 partout.</div></div>
+    <div class="key"><span class="n">6</span><div><b>Trop lent sans raison</b>, c’est aussi une erreur : ça gêne et ça pousse les autres à doubler n’importe comment.</div></div>
+    <div class="key"><span class="n">7</span><div><b>Mon compteur</b> : un petit coup d’œil, surtout juste après un panneau. Pas les yeux bloqués dessus.</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Trop vite</span>Dépasser la limite, même de peu, surtout en entrant dans une ville.</li>
+      <li><span class="tag">Trop tard</span>Freiner au panneau au lieu d’être déjà à la bonne vitesse.</li>
+      <li><span class="tag">Virage</span>Arriver trop vite et freiner dans le virage : la voiture part vers l’extérieur.</li>
+      <li><span class="tag">Visibilité</span>Garder la même vitesse alors qu’on ne voit pas ce qui arrive (haie, camion garé, école).</li>
+      <li><span class="tag">Trop lent</span>Rouler bien en dessous de la limite sur une route dégagée : ça bouchonne derrière.</li>
+      <li><span class="tag">Pluie</span>Oublier que les limites baissent et qu’il faut plus de place pour s’arrêter.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Limites de vitesse : service-public.fr, « Vitesse au volant » (fiche vérifiée le 29 décembre 2025).</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script>
+(function () {
+  'use strict';
+  (function backlink() {
+    const bl = document.getElementById('backlink');
+    bl.href = './'; bl.setAttribute('aria-label', 'Toutes les fiches');
+    if (new URLSearchParams(location.search).has('o')) bl.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
+  })();
+  const $ = (id) => document.getElementById(id);
+  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+  const sm = (t) => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ramp = (t, a, b, v1, v2) => lerp(v1, v2, sm(seg(t, a, b)));
+  const f1 = (n) => n.toFixed(1);
+  const DEG = 180 / Math.PI;
+  const FONT = 'font-family="Atkinson Hyperlegible, sans-serif" font-weight="700"';
+  const W = '#F4F1EA';
+  const K = 0.9; // points du dessin par seconde, pour 1 km/h
+
+  // ---------- dessins ----------
+  function carSVG(fill) { // origine = centre, avant vers la droite
+    return `<rect x="-17" y="-8" width="34" height="16" rx="4" fill="${fill}" stroke="${W}" stroke-width="1.2"/>
+      <rect x="4" y="-6" width="7" height="12" rx="1.5" fill="#C9D6F7"/><rect x="-14" y="-6" width="4" height="12" rx="1.5" fill="#C9D6F7" opacity=".8"/>`;
+  }
+  const car = (x, y, fill, deg) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg || 0)})">${carSVG(fill)}</g>`;
+  const ME = `<g id="meCar">${carSVG('#1F4FD1')}<g id="stopL" opacity="0"><rect x="-18" y="-7" width="2" height="4" fill="#FF3B3B"/><rect x="-18" y="3" width="2" height="4" fill="#FF3B3B"/></g></g>`;
+  const bike = (x, y, deg) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg || 0)}) scale(1.3)"><rect x="-7" y="-1.5" width="14" height="3" rx="1.5" fill="#16181D"/><ellipse cx="0" cy="0" rx="3.6" ry="5" fill="#E5484D" stroke="${W}" stroke-width="1"/><circle cx="1" cy="0" r="2.2" fill="${W}"/></g>`;
+  const kid = (x, y, col) => `<g transform="translate(${f1(x)} ${f1(y)})"><ellipse cx="0" cy="0" rx="4.2" ry="3" fill="${col}" stroke="${W}" stroke-width=".8"/><circle cx="0" cy="0" r="2" fill="#6B4A2B"/></g>`;
+  const label = (x, y, txt, col, anchor, size) => `<text x="${x}" y="${y}" ${FONT} font-size="${size || 9}" fill="${col || '#F2C230'}" ${anchor ? 'text-anchor="' + anchor + '"' : ''}>${txt}</text>`;
+  const limitSign = (x, y, n) => `<g><circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#E5484D" stroke-width="2.6"/>${label(x, y + 3, n, '#16181D', 'middle', 8)}</g>`;
+  const villeSign = (x, y, end) => `<g><rect x="${x - 17}" y="${y - 7}" width="34" height="14" rx="1.5" fill="#fff" stroke="#E5484D" stroke-width="1.8"/>${label(x, y + 3, 'VILLE', '#16181D', 'middle', 7.5)}${end ? `<line x1="${x - 15}" y1="${y + 6}" x2="${x + 15}" y2="${y - 6}" stroke="#E5484D" stroke-width="2"/>` : ''}</g>`;
+  const zoneSign = (x, y) => `<g><rect x="${x - 15}" y="${y - 12}" width="30" height="24" rx="2" fill="#fff" stroke="#16181D" stroke-width="1"/><circle cx="${x}" cy="${y - 3}" r="6.5" fill="#fff" stroke="#E5484D" stroke-width="2"/>${label(x, y - 0.6, '30', '#16181D', 'middle', 6.5)}${label(x, y + 9.5, 'ZONE', '#16181D', 'middle', 5.5)}</g>`;
+  const kidsSign = (x, y) => `<g><path d="M${x} ${y - 10} L${x + 11} ${y + 8} L${x - 11} ${y + 8} Z" fill="#fff" stroke="#E5484D" stroke-width="2" stroke-linejoin="round"/><circle cx="${x - 3}" cy="${y}" r="2" fill="#16181D"/><circle cx="${x + 3}" cy="${y + 1}" r="1.7" fill="#16181D"/><rect x="${x - 4.5}" y="${y + 2.4}" width="3" height="4" fill="#16181D"/><rect x="${x + 1.8}" y="${y + 3}" width="2.6" height="3.4" fill="#16181D"/></g>`;
+  const gapH = (x1, x2, y, txt) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#F2C230" stroke-width="2"/><line x1="${x1}" y1="${y - 3}" x2="${x1}" y2="${y + 3}" stroke="#F2C230" stroke-width="2"/><line x1="${x2}" y1="${y - 3}" x2="${x2}" y2="${y + 3}" stroke="#F2C230" stroke-width="2"/>` + (txt ? label((x1 + x2) / 2, y - 5, txt, '#F2C230', 'middle') : '');
+
+  // ---------- routes ----------
+  const STRAIGHT = `<rect x="0" y="112" width="360" height="76" fill="#4A4F58"/><line x1="0" y1="112" x2="360" y2="112" stroke="${W}" stroke-width="2"/><line x1="0" y1="188" x2="360" y2="188" stroke="${W}" stroke-width="2"/><line x1="0" y1="150" x2="360" y2="150" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".75"/>`;
+  const ROADS = {
+    straight: STRAIGHT,
+    hedge: STRAIGHT.replace('<line x1="0" y1="188" x2="360" y2="188" stroke="#F4F1EA" stroke-width="2"/>', '') + `<path d="M0 188 H206 M254 188 H360" stroke="${W}" stroke-width="2"/><rect x="206" y="187" width="48" height="40" fill="#4A4F58"/>
+      <g fill="#3F6B3A"><rect x="110" y="194" width="92" height="30" rx="8"/><circle cx="122" cy="196" r="9"/><circle cx="142" cy="195" r="10"/><circle cx="163" cy="196" r="9"/><circle cx="184" cy="195" r="10"/></g><g fill="#5C8A4F" opacity=".8"><circle cx="130" cy="203" r="5"/><circle cx="170" cy="205" r="6"/><circle cx="192" cy="208" r="5"/></g>`,
+    school: STRAIGHT + `<g fill="${W}">${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="252" y="${116 + i * 12}" width="20" height="7" rx="1"/>`).join('')}</g>`,
+    divided: `<rect x="0" y="104" width="360" height="12" fill="#5C8A4F"/><rect x="0" y="116" width="360" height="72" fill="#4A4F58"/><line x1="0" y1="118" x2="360" y2="118" stroke="${W}" stroke-width="2"/><line x1="0" y1="188" x2="360" y2="188" stroke="${W}" stroke-width="2"/><line x1="0" y1="152" x2="360" y2="152" stroke="${W}" stroke-width="2" stroke-dasharray="14 12" opacity=".75"/>`
+  };
+  // virage à gauche (la route monte vers la droite), suivi à la longueur
+  const CURVE = (() => { const P0 = [-50, 190], P1 = [205, 190], P2 = [340, 30], N = 400, pts = []; let L = 0, prev = null;
+    for (let i = 0; i <= N; i++) { const t = i / N, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
+      const x = a * P0[0] + b * P1[0] + c * P2[0], y = a * P0[1] + b * P1[1] + c * P2[1];
+      const dx = 2 * (1 - t) * (P1[0] - P0[0]) + 2 * t * (P2[0] - P1[0]), dy = 2 * (1 - t) * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1]);
+      if (prev) L += Math.hypot(x - prev.x, y - prev.y); prev = { x, y, a: Math.atan2(dy, dx), L }; pts.push(prev); }
+    const d = 'M' + pts.filter((p, i) => i % 4 === 0).map((p) => f1(p.x) + ' ' + f1(p.y)).join(' L');
+    ROADS.curve = `<path d="${d}" stroke="${W}" stroke-width="76" fill="none"/><path d="${d}" stroke="#4A4F58" stroke-width="72" fill="none"/><path d="${d}" stroke="${W}" stroke-width="2" fill="none" stroke-dasharray="12 10" opacity=".75"/>`;
+    const at = (s, off) => { let i = 0; while (i < N && pts[i + 1].L < s) i++; const p = pts[Math.min(N, i)];
+      return { x: p.x - Math.sin(p.a) * off, y: p.y + Math.cos(p.a) * off, deg: p.a * DEG }; };
+    return { at, L }; })();
+
+  // vitesse -> position (on avance pas à pas). vf(t, x) donne la vitesse en km/h.
+  function track(vf, T, x0) {
+    const n = Math.round(T * 50), xs = [x0], vs = [vf(0, x0)]; let x = x0;
+    for (let i = 1; i <= n; i++) { const v = Math.max(0, vf(i / 50, x)); x += v * K / 50; xs.push(x); vs.push(v); }
+    const ix = (t) => Math.max(0, Math.min(n, Math.round(t * 50)));
+    return { x: (t) => xs[ix(t)], v: (t) => vs[ix(t)], brk: (t) => vs[ix(t)] < vs[Math.max(0, ix(t) - 3)] - .4 };
+  }
+  // s’arrêter en douceur devant un point (avant de la voiture)
+  const stopAt = (x, line) => Math.max(0, (line - 17 - x) * 2.4 / K);
+
+  // ---------- les étapes ----------
+  const S1 = track((t) => t < 1.5 ? 80 : ramp(t, 1.5, 3.6, 80, 50), 10, -30), S1sign = S1.x(3.6) + 22;
+  const S2 = track((t) => t < 1.9 ? 50 : ramp(t, 1.9, 4.4, 50, 80), 9, -30);
+  const S3bad = track(() => 80, 6.4, 0);
+  const S3good = track((t, x) => { const u = x / CURVE.L; return u < .62 ? (t < .7 ? 80 : ramp(t, .7, 2.5, 80, 48)) : 48; }, 7, 0);
+  const S3goodOut = (() => { let tOut = 0; for (let t = 0; t <= 7; t += .02) if (S3good.x(t) / CURVE.L < .62) tOut = t; return tOut; })();
+  const S3g = track((t) => t < S3goodOut ? S3good.v(t) : ramp(t, S3goodOut, S3goodOut + 1.6, 48, 80), 7, 0);
+  const S4 = track((t, x) => { let v = t < 1.2 ? 50 : ramp(t, 1.2, 3, 50, 25); if (t > 3.3 && t < 6.6) v = Math.min(v, stopAt(x, 200)); if (t >= 6.6) v = ramp(t, 6.6, 8.6, 0, 40); return v; }, 11, -40);
+  const S5 = track((t, x) => { let v = t < .6 ? 50 : ramp(t, .6, 2.4, 50, 30); if (t > 3 && t < 8.6) v = Math.min(v, stopAt(x, 244)); if (t >= 8.6) v = ramp(t, 8.6, 10, 0, 30); return v; }, 12.5, -30);
+
+  const STEPS = [
+    { id: 'entree', k: '1. Entrer en ville', road: 'straight', d: 9500, t: '1. J’entre dans une ville', s: 'Le panneau blanc bordé de rouge, c’est le début de la ville : 50 km/h. Je le vois de loin, donc je lève le pied et je freine un peu avant. Quand je passe le panneau, je suis déjà à 50.',
+      f(t) { const x = S1.x(t), front = x + 17; const lim = front < S1sign ? 80 : 50;
+        return { me: { x, y: 169, brake: S1.brk(t) }, v: S1.v(t), lim, back: villeSign(S1sign, 200), top: t < 1.5 ? 'Panneau de ville en vue' : t < 3.6 ? 'Je lève le pied, je freine doucement' : 'Au panneau, je suis déjà à 50' }; } },
+    { id: 'sans-panneau', k: '2. Sans panneau', road: 'straight', d: 9000, t: '2. Pas de panneau ? Je connais la règle', s: 'En ville : 50. Sur la route : 80. Avec un terre-plein au milieu : 110. Sur l’autoroute : 130. Jeune permis : 80 au lieu de 90, 100 au lieu de 110, 110 au lieu de 130. Un panneau 30, 70 ou 90 passe toujours avant la règle.',
+      f(t) { const x = S2.x(t), lim = x + 17 < 70 ? 50 : 80;
+        const ex = t > 4.6 ? `<rect x="108" y="194" width="248" height="22" rx="6" fill="#16181D" opacity=".92"/>` + label(232, 208.5, 'Ville 50 · Route 80 · Terre-plein 110 · Autoroute 130', W, 'middle', 9) : '';
+        return { me: { x, y: 169 }, v: S2.v(t), lim, back: villeSign(70, 200, true), ex, top: t < 1.9 ? 'En ville : 50' : 'Fin de la ville : 80, même sans panneau' }; } },
+    { id: 'virage', k: '3. Les virages', road: 'curve', d: 13500, t: '3. Ralentir avant le virage', s: 'Mauvais (en rouge) : j’arrive trop vite, la voiture part vers l’extérieur et sort de sa voie. Bien : je freine en ligne droite, avant le virage. Dans le virage, je garde le pied léger sur l’accélérateur, sans freiner. À la sortie, je réaccélère.',
+      f(t) { if (t < 6.4) { const s = S3bad.x(t), u = s / CURVE.L; const p = CURVE.at(s, 18 + 24 * sm(seg(u, .38, .7)));
+          return { me: { x: p.x, y: p.y, deg: p.deg }, v: 80, lim: 80, top: u < .36 ? 'J’arrive à 80, je ne ralentis pas…' : 'Trop vite : je sors de ma voie !', bad: u >= .36, fast: u >= .36 }; }
+        const tt = t - 6.6; if (tt < 0) return { me: { x: -80, y: 0 }, v: 0, lim: 80, top: '' };
+        const s = S3g.x(tt), u = s / CURVE.L, p = CURVE.at(s, 18);
+        return { me: { x: p.x, y: p.y, deg: p.deg, brake: S3g.brk(tt) }, v: S3g.v(tt), lim: 80, top: tt < .7 ? 'Le virage arrive' : u < .3 ? 'En ligne droite, je ralentis avant' : u < .62 ? 'Dans le virage : pied léger, pas de frein' : 'À la sortie, je réaccélère' }; } },
+    { id: 'visibilite', k: '4. Je ne vois pas', road: 'hedge', d: 11000, t: '4. Je ne vois pas loin : je lève le pied', s: 'Une haie cache une petite rue à droite. Je ne vois pas si quelqu’un arrive, alors je ralentis avant. Un cycliste sort : comme je roule doucement, je m’arrête sans danger. La règle : je dois pouvoir m’arrêter dans ce que je vois.',
+      f(t) { const x = S4.x(t); let o = '';
+        if (t > 3.1) { let bx = 230, by, deg = -90; if (t < 5) by = lerp(236, 172, sm(seg(t, 3.1, 5))); else { by = 172; deg = lerp(-90, 0, sm(seg(t, 5, 5.6))); bx = 230 + 26 * Math.max(0, t - 5.3); } o = bike(bx, by, deg); }
+        const ex = t < 3.1 ? label(230, 214, '?', '#F2C230', 'middle', 16) : '';
+        return { me: { x, y: 169, brake: S4.brk(t) }, v: S4.v(t), lim: 50, o, ex, top: t < 1.2 ? 'Une rue cachée par la haie' : t < 3.3 ? 'Je ne vois pas : je ralentis' : t < 6.6 ? 'Un vélo sort : j’ai le temps de m’arrêter' : 'Je repars, je garde de la place' }; } },
+    { id: 'ecole', k: '5. École, piétons', road: 'school', d: 12500, t: '5. Près d’une école', s: 'Le panneau « zone 30 » et le triangle « enfants » me préviennent. Je suis à 30 avant le panneau. Un enfant peut traverser sans regarder : je suis prêt à freiner et je m’arrête avant le passage piéton.',
+      f(t) { const x = S5.x(t), front = x + 17, lim = front < 90 ? 50 : 30;
+        const cy = t < 4.6 ? 200 : t < 8.4 ? lerp(200, 100, sm(seg(t, 4.6, 8.4))) : 100;
+        const o = kid(cy === 200 ? 252 + 4 * Math.sin(t * 3) : 262, cy, '#F2C230') + kid(292, 204, '#E5484D') + kid(306, 200, '#2F9BFF') + kid(320, 206, '#5C8A4F');
+        return { me: { x, y: 169, brake: S5.brk(t) }, v: S5.v(t), lim, o, back: zoneSign(90, 204) + kidsSign(56, 205), top: t < 2.4 ? 'Zone 30 : je ralentis avant' : t < 4.6 ? 'Des enfants : je suis prêt à freiner' : t < 8.6 ? 'Un enfant traverse : je m’arrête' : 'Je repars doucement' }; } },
+    { id: 'trop-lent', k: '6. Trop lent ?', road: 'straight', d: 13000, t: '6. Trop lent, c’est aussi une erreur', s: 'Mauvais (en orange) : la route est dégagée, je vois loin, et je roule à 45 au lieu de 80. Ça bouchonne derrière et quelqu’un me double en prenant des risques. Bien : quand tout est dégagé, je roule près de la limite.',
+      f(t) { if (t < 6.3) { const x = 20 + 45 * K * t, p = sm(seg(t, 2.4, 5.6)); const fx = x - 46 + 112 * p, fy = 169 - 38 * sm(seg(t, 2.4, 3.2)) + 38 * sm(seg(t, 4.8, 5.6));
+          return { me: { x, y: 169 }, v: 45, lim: 80, slow: true, o: car(fx, fy, '#E5484D') + car(x - 92, 169, '#E5E1D8') + car(x - 138, 169, '#8A8F98'), top: t < 2.4 ? 'Route dégagée, je roule à 45 : ça bouchonne' : 'On me double : c’est dangereux', bad: t >= 2.4 }; }
+        const tt = t - 6.5; if (tt < 0) return { me: { x: -80, y: 169 }, v: 0, lim: 80, top: '' };
+        const x = -30 + 80 * K * tt;
+        return { me: { x, y: 169 }, v: 80, lim: 80, o: car(x - 110, 169, '#E5484D') + car(x - 220, 169, '#E5E1D8'), ex: tt > .8 ? gapH(x - 93, x - 17, 157, '') : '', top: 'Je vois loin, rien ne gêne : je roule à 80' }; } },
+    { id: 'pluie', k: '7. Pluie', road: 'divided', d: 8500, t: '7. Pluie et brouillard', s: 'Quand il pleut, les limites baissent : 130 devient 110, 110 devient 100, 90 devient 80. Je laisse aussi plus de place devant, car il faut plus de distance pour s’arrêter. Brouillard épais (je vois à moins de 50 m) : 50 km/h partout.',
+      wet: true, f(t) { const x = -30 + 38 * t;
+        const ex = (t > 1.5 ? gapH(x + 17, x + 113, 160, 'plus de place') : '') + `<g>${limitSign(70, 202, '110')}${label(84, 205, 'sous la pluie : 100', '#16181D', '', 8.5)}</g>`;
+        return { me: { x, y: 171 }, v: 100, lim: 100, o: car(x + 130, 171, '#E5E1D8'), ex, top: t < 3 ? 'Il pleut : 110 devient 100' : 'Je laisse plus de place devant' }; } }
+  ];
+
+  // pluie : des traits qui tombent
+  function rain(now) { let s = '<g stroke="#C9D6F7" stroke-width="1" opacity=".55">';
+    for (let i = 0; i < 46; i++) { const x = (i * 83 + now * .12) % 380 - 10, y = 70 + ((i * 47 + now * .35) % 150); s += `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x - 4)}" y2="${f1(y + 9)}"/>`; }
+    return s + '</g>'; }
+
+  // ---------- extraits vidéo (aucun pour l’instant) ----------
+  const VIDS = {};
+  const CLIPS = {};
+  const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+
+  // ---------- dessin ----------
+  let curId = '';
+  function draw(st, p) {
+    if (curId !== st.id) { curId = st.id; $('me').innerHTML = ME; $('road').innerHTML = ROADS[st.road]; }
+    const now = performance.now(), r = st.f(p * st.d / 1000);
+    $('back').innerHTML = r.back || ''; $('others').innerHTML = r.o || ''; $('extra').innerHTML = (r.ex || '') + (st.wet ? rain(now) : '');
+    $('meCar').setAttribute('transform', `translate(${f1(r.me.x)} ${f1(r.me.y)}) rotate(${f1(r.me.deg || 0)})`);
+    $('stopL').setAttribute('opacity', r.me.brake ? 1 : 0);
+    const v = Math.round(r.v), fast = r.fast || v > r.lim + 1, slow = r.slow;
+    $('limT').textContent = r.lim; $('spdT').textContent = v; $('spdT').setAttribute('fill', fast ? '#FF6B6B' : slow ? '#FFB347' : '#6FD08C');
+    $('topT').textContent = r.top; $('topR').setAttribute('fill', r.bad ? '#FCE1E1' : W); $('topB').setAttribute('opacity', r.top ? 1 : 0);
+    $('capT').textContent = st.t; $('capS').textContent = st.s;
+  }
+
+  // ---------- lecteur vidéo ----------
+  let idx = 0, t0 = performance.now(), paused = false, pauseAt = 0, vidPaused = false;
+  const stepsEl = $('steps');
+  function openClip(key) {
+    const c = CLIPS[key]; if (!c) return; const [vid, src] = VIDS[c[3]];
+    $('vT').textContent = c[2]; $('vSrc').textContent = src;
+    $('vBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?start=${c[0]}&end=${c[1]}&autoplay=1&rel=0&playsinline=1" title="${c[2]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('vYT').href = `https://www.youtube.com/watch?v=${vid}&t=${c[0]}s`;
+    $('vModal').hidden = false; document.body.style.overflow = 'hidden';
+    vidPaused = !paused; if (!paused) $('play').click();
+  }
+  function closeClip() { $('vBox').innerHTML = ''; $('vModal').hidden = true; document.body.style.overflow = ''; if (vidPaused && paused) $('play').click(); vidPaused = false; }
+  $('vClose').addEventListener('click', closeClip);
+  $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
+  $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
+  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+
+  STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
+  function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
+  function loop(now) {
+    const st = STEPS[idx];
+    if (!paused) { let p = (now - t0) / st.d; if (p >= 1 + 1500 / st.d) { t0 = now; p = 0; } draw(st, Math.max(0, Math.min(1, p))); }
+    else draw(st, Math.max(0, Math.min(1, (pauseAt - t0) / st.d)));
+    requestAnimationFrame(loop);
+  }
+  $('play').addEventListener('click', () => {
+    if (paused) { t0 += performance.now() - pauseAt; paused = false; $('play').textContent = '⏸ Pause'; }
+    else { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  });
+  $('prev').addEventListener('click', () => go(Math.max(0, idx - 1)));
+  $('next').addEventListener('click', () => go((idx + 1) % STEPS.length));
+  function fromHash() {
+    const h = location.hash.replace('#', ''); const i = STEPS.findIndex((s) => s.id === h);
+    go(i >= 0 ? i : 0); if (i < 0 && h && $(h)) setTimeout(() => $(h).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+  window.addEventListener('hashchange', fromHash); fromHash();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; pauseAt = performance.now(); $('play').textContent = '▶ Lecture'; }
+  window.__drawAt = (i, p) => { go(i); paused = true; $('play').textContent = '▶ Lecture'; pauseAt = t0 + STEPS[i].d * p; }; // tests
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
