@@ -105,7 +105,7 @@
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
     <ul class="clean"><li>Tourner le volant trop tôt : la roue arrière monte sur le trottoir (ça peut être éliminatoire)</li><li>Tourner trop tard : je me retrouve au milieu de la rue où j’arrive</li><li>M’écarter à gauche avant de tourner à droite</li><li>Oublier le coup d’œil à droite pour les vélos</li><li>Regarder le trottoir au lieu de regarder où je vais</li></ul></div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Ne pas toucher le trottoir – astuce permis #2 », chaîne YouTube Conduite Online. Il faut du réseau pour les voir.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
 </main>
 <div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
   <div class="vt" id="vT"></div>
@@ -224,7 +224,7 @@
   $('vModal').addEventListener('click', (e) => { if (e.target === $('vModal')) closeClip(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
   $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
-  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function showVid() { $('vid').hidden = true; } // vidéos retirées des étapes (19/12)
 
   STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
   function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
@@ -249,5 +249,6 @@
   requestAnimationFrame(loop);
 })();
 </script>
+<script>/* hors-ligne même si la fiche est ouverte par un lien direct */ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});</script>
 </body>
 </html>

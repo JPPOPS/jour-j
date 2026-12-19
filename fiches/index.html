@@ -23,12 +23,17 @@
   'use strict';
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const F = window.FICHES || {};
-  document.getElementById('list').innerHTML = Object.values(F).map((f) => {
-    const url = f.url;
-    return `<div class="card stack" style="gap:8px"><h2 style="font-size:20px">${esc(f.titre)}</h2>
-      ${(f.parts || [['Ouvrir la fiche', '']]).map(([t, h]) => `<a class="pill" href="${url}${h}" style="justify-content:space-between">▶ ${esc(t)} <span aria-hidden="true">›</span></a>`).join('')}</div>`;
+  // regroupées par compétence (C1 à C4), un seul bouton par fiche
+  const GROUPES = { C1: 'C1 · Manier la voiture', C2: 'C2 · Circuler en ville et sur route', C3: 'C3 · Conditions difficiles et autres usagers', C4: 'C4 · Conduire seul, sûr et économe' };
+  const num = (c) => (String(c || '').match(/C(\d)\.(\d+)/) || [0, 9, 99]).slice(1).map(Number);
+  const fiches = Object.values(F).sort((a, b) => { const x = num(a.code), y = num(b.code); return x[0] - y[0] || x[1] - y[1]; });
+  document.getElementById('list').innerHTML = Object.keys(GROUPES).map((g) => {
+    const l = fiches.filter((f) => 'C' + num(f.code)[0] === g); if (!l.length) return '';
+    return `<section class="stack" style="gap:8px"><h2 style="font-size:18px;margin:8px 0 0">${esc(GROUPES[g])}</h2>
+      ${l.map((f) => `<a class="pill" href="${f.url}" style="justify-content:space-between;gap:10px;padding:10px 16px;border-radius:16px"><span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left"><b>${esc(f.titre)}</b><span class="small muted" style="font-weight:400">${esc(f.code || '')}</span></span><span aria-hidden="true">›</span></a>`).join('')}</section>`;
   }).join('');
 })();
 </script>
+<script>/* hors-ligne même si la fiche est ouverte par un lien direct */ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});</script>
 </body>
 </html>

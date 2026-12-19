@@ -92,7 +92,6 @@
       <div><b>Progressif</b>Je l’ai vu venir : stop, feu, rond-point. Je lève le pied, puis je freine <b>doucement, puis de plus en plus</b>. C’est le freinage de tous les jours.</div>
       <div><b>Dégressif</b>Surprise : un piéton, un bouchon. Je freine <b>fort tout de suite</b>, puis j’appuie <b>de moins en moins</b>. La voiture perd sa vitesse très vite.</div>
     </div>
-    <button class="btn btn-light vbtn" data-clip="deux">▶ En vidéo : progressif et dégressif</button>
   </div>
 
   <div class="card" id="douceur"><h2 style="font-size:20px;margin-bottom:6px">S’arrêter en douceur</h2>
@@ -106,13 +105,12 @@
 
   <div class="card" id="abs"><h2 style="font-size:20px;margin-bottom:6px">Freiner à fond : l’ABS</h2>
     <p style="margin:0;line-height:1.5">En cas d’urgence, j’appuie <b>à fond</b> et je garde la pédale enfoncée. Si la pédale vibre et fait du bruit, c’est normal : c’est l’<b>ABS</b>, il empêche les roues de se bloquer pour que je puisse encore tourner le volant. Demande à ton enseignant d’essayer, sur un parking.</p>
-    <button class="btn btn-light vbtn" data-clip="abs">▶ En vidéo : s’entraîner et l’ABS</button>
   </div>
 
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
     <ul class="clean"><li>Freiner trop tard, puis d’un coup : à-coup, et je dépasse la ligne</li><li>Avoir peur d’appuyer fort quand il le faut</li><li>Freiner fort puis relâcher d’un coup : la voiture repart en avant</li><li>Garder la même force jusqu’à l’arrêt : à-coup à la fin</li><li>Freiner sans regarder le rétro du milieu</li></ul></div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Comment freiner en voiture en apprenant à doser sa pédale de frein ? », chaîne YouTube Will le MONO. Il faut du réseau pour les voir.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
 </main>
 <div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
   <div class="vt" id="vT"></div>
@@ -243,7 +241,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
   document.querySelectorAll('[data-clip]').forEach((b) => b.addEventListener('click', () => openClip(b.dataset.clip)));
   $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
-  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function showVid() { $('vid').hidden = true; } // vidéos retirées des étapes (19/12)
 
   STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
   function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
@@ -268,5 +266,6 @@
   requestAnimationFrame(loop);
 })();
 </script>
+<script>/* hors-ligne même si la fiche est ouverte par un lien direct */ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});</script>
 </body>
 </html>

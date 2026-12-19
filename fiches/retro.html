@@ -176,7 +176,7 @@
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
     <ul class="clean"><li>Rétrograder sans freiner : pas de feux stop, et à-coup si je vais trop vite</li><li>Lâcher le frein pendant que je change de vitesse : la voiture reprend de la vitesse</li><li>Rétrograder trop vite : le moteur crie</li><li>Lâcher l’embrayage d’un coup</li><li>Regarder le levier</li></ul></div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Le frein moteur », chaîne YouTube OBjectif Permis. Il faut du réseau pour les voir.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
 </main>
 <div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
   <div class="vt" id="vT"></div>
@@ -364,7 +364,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
   const curClip = () => STEPCLIP[LIST[idx] && LIST[idx].id];
   $('vid').addEventListener('click', () => openClip(curClip()));
-  function showVid() { const c = CLIPS[curClip()]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function showVid() { $('vid').hidden = true; } // vidéos retirées des étapes (19/12)
   function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); }
 
   function draw(p, dt) {
@@ -446,5 +446,6 @@
   requestAnimationFrame(loop);
 })();
 </script>
+<script>/* hors-ligne même si la fiche est ouverte par un lien direct */ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});</script>
 </body>
 </html>

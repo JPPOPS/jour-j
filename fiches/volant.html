@@ -140,8 +140,8 @@
   </div>
 
   <div class="card" id="envrai"><h2 style="font-size:20px;margin-bottom:6px">Voir en vrai</h2>
-    <p style="margin:0;line-height:1.5">Deux moniteurs appliquent tout ça en conduisant : d’abord en ville, puis sur route avec des virages.</p>
-    <div class="vrow"><button class="btn btn-light" data-clip="ville" style="min-height:48px;font-size:15px">▶ En ville</button><button class="btn btn-light" data-clip="route" style="min-height:48px;font-size:15px">▶ Sur route</button></div>
+    <p style="margin:0;line-height:1.5">Un moniteur applique tout ça en conduisant, en ville puis sur route avec des virages. Il faut du réseau.</p>
+    <button class="btn btn-light" data-clip="ville" style="min-height:48px;font-size:15px">▶ Voir la vidéo</button>
   </div>
 
   <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs à éviter</h2>
@@ -312,7 +312,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
   document.querySelectorAll('[data-clip]').forEach((b) => b.addEventListener('click', () => openClip(b.dataset.clip)));
   $('vid').addEventListener('click', () => openClip(LIST[idx].id));
-  function showVid() { const c = CLIPS[LIST[idx] && LIST[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function showVid() { $('vid').hidden = true; } // vidéos retirées des étapes (19/12)
 
   let ch = CHAP[0], LIST = [], idx = 0, t0 = performance.now(), paused = false, pauseAt = 0;
   const stepsEl = $('steps');
@@ -392,5 +392,6 @@
   requestAnimationFrame(loop);
 })();
 </script>
+<script>/* hors-ligne même si la fiche est ouverte par un lien direct */ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});</script>
 </body>
 </html>

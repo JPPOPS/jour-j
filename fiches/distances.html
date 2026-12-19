@@ -81,7 +81,7 @@
     </ul>
   </div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Distance de sécurité : comment compter deux secondes ? » (toto-école), « La distance de sécurité » (Codes Rousseau), « Jamy vous explique : la distance de freinage » (Sécurité routière), « Dépasser un cycliste » (digiSchool Code). Il faut du réseau pour les voir.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
 </main>
 <div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
   <div class="vt" id="vT"></div>
@@ -241,7 +241,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
   $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
   document.querySelectorAll('[data-clip]').forEach((b) => { const c = CLIPS[b.dataset.clip]; b.textContent += ' · ' + dur(c); b.addEventListener('click', () => openClip(b.dataset.clip)); });
-  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function showVid() { $('vid').hidden = true; } // vidéos retirées des étapes (19/12)
 
   STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
   function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
@@ -267,5 +267,6 @@
   requestAnimationFrame(loop);
 })();
 </script>
+<script>/* hors-ligne même si la fiche est ouverte par un lien direct */ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});</script>
 </body>
 </html>

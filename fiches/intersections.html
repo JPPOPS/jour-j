@@ -96,12 +96,8 @@
     <p class="small muted" style="margin:8px 0 0">Refus de priorité, stop non marqué, feu rouge : ce sont des fautes éliminatoires à l’examen.</p>
   </div>
 
-  <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Voir en vrai</h2>
-    <button class="btn btn-light vbtn" data-clip="demoPAD">▶ Des priorités à droite en circulation</button>
-    <button class="btn btn-light vbtn" data-clip="accident">▶ Pourquoi on marque l’arrêt au stop</button>
-  </div>
 
-  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Vidéos : « Comment détecter les priorités à droite ? » (Auto École Evry Village – Kris), « Comprendre le stop et le cédez le passage » (Stych). Il faut du réseau pour les voir.</p>
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.</p>
 </main>
 <div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
   <div class="vt" id="vT"></div>
@@ -224,7 +220,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeClip(); });
   $('vid').addEventListener('click', () => openClip(STEPS[idx].id));
   document.querySelectorAll('[data-clip]').forEach((b) => { const c = CLIPS[b.dataset.clip]; b.textContent += ' · ' + dur(c); b.addEventListener('click', () => openClip(b.dataset.clip)); });
-  function showVid() { const c = CLIPS[STEPS[idx].id]; $('vid').hidden = !c; if (c) $('vid').textContent = `▶ Voir en vidéo · ${dur(c)}`; }
+  function showVid() { $('vid').hidden = true; } // vidéos retirées des étapes (19/12)
 
   STEPS.forEach((st, i) => { const b = document.createElement('button'); b.textContent = st.k; b.addEventListener('click', () => go(i)); stepsEl.appendChild(b); });
   function go(i) { idx = i; t0 = performance.now(); if (paused) pauseAt = t0; showVid(); [...stepsEl.children].forEach((b, j) => b.setAttribute('aria-current', String(j === idx))); }
@@ -250,5 +246,6 @@
   requestAnimationFrame(loop);
 })();
 </script>
+<script>/* hors-ligne même si la fiche est ouverte par un lien direct */ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});</script>
 </body>
 </html>
