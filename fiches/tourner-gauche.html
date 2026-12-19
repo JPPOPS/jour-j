@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tourner à gauche — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Circuler</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Tourner à gauche</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Tourner à gauche, c’est <b>couper la route</b> de ceux qui arrivent en face. Je me prépare tôt, je <b>laisse passer</b> ceux d’en face et les piétons, et j’arrive <b>dans la bonne voie</b> de la nouvelle rue.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : Tourner à gauche">
+    <svg id="scene" viewBox="0 70 360 150" role="img" aria-labelledby="capT">
+      <rect id="ground" x="0" y="0" width="360" height="260" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="back"></g>
+      <g id="others"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="6" y="76" width="348" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="91" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="memo"><h2 style="font-size:20px;margin-bottom:6px">À retenir</h2>
+    <div class="key"><span class="n">1</span><div><b>Je me prépare</b> : rétro, clignotant à gauche, angle mort. Puis je me rapproche du milieu de la route, sans passer la ligne, et je ralentis.</div></div>
+    <div class="key"><span class="n">2</span><div><b>Ceux d’en face</b> qui vont tout droit ou à droite passent avant moi.</div></div>
+    <div class="key"><span class="n">3</span><div><b>J’attends roues droites</b> : si on me tape par derrière, je ne suis pas poussé vers ceux d’en face.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Je regarde où je vais</b> : les piétons qui traversent la rue où j’entre passent avant moi.</div></div>
+    <div class="key"><span class="n">5</span><div><b>Je ne coupe pas</b> : j’arrive dans ma voie de la nouvelle rue, pas dans celle d’en face.</div></div>
+    <div class="key"><span class="n">6</span><div><b>Sens unique</b> : je me place tout à gauche de la chaussée avant de tourner.</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Préparation</span>Clignotant mis trop tard, rétro ou angle mort oubliés.</li>
+      <li><span class="tag">Placement</span>Rester à droite au lieu de se rapprocher du milieu.</li>
+      <li><span class="tag">Priorité</span>Tourner devant une voiture qui arrive en face.</li>
+      <li><span class="tag">Roues</span>Attendre avec les roues déjà tournées vers la gauche.</li>
+      <li><span class="tag">Piétons</span>Oublier les piétons qui traversent la rue où l’on entre.</li>
+      <li><span class="tag">Trajectoire</span>Couper le virage et arriver dans la voie d’en face.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Tous les dessins sont faits pour Jour J.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script src="anim.js"></script>
+<script>
+(function () {
+  'use strict';
+  const A = window.FicheAnim;
+  const { seg, sm, out, lerp, ramp, f1, DEG, W, car, truck, bus, bike, moto, ped, tree, label, tag, ring, cross, check, cone, gapH, gapV, sign, road, track, stopAt, path, smooth, blinkOn } = A;
+  const T = 100, B = 160, M = 130; // route principale : je roule vers la gauche (en haut), ceux d’en face vers la droite (en bas)
+  const SX1 = 150, SX2 = 210; // rue à gauche (vers le bas)
+  const zebraSide = (y) => { let s = ''; for (let x = SX1 + 4; x < SX2 - 4; x += 10) s += `<rect x="${x}" y="${y}" width="6" height="14" rx="1" fill="${W}"/>`; return s; };
+  const base = () => `<rect x="0" y="${T}" width="360" height="${B - T}" fill="${A.ROAD}"/><rect x="${SX1}" y="${B - 2}" width="${SX2 - SX1}" height="90" fill="${A.ROAD}"/>` +
+    `<path d="M0 ${T} H360 M0 ${B} H${SX1} M${SX2} ${B} H360 M${SX1} ${B} V240 M${SX2} ${B} V240" stroke="${W}" stroke-width="2"/>` +
+    `<line x1="${(SX1 + SX2) / 2}" y1="${B + 6}" x2="${(SX1 + SX2) / 2}" y2="240" stroke="${W}" stroke-width="2" stroke-dasharray="10 8" opacity=".75"/>`;
+  const ROADS = {
+    deux: () => base() + `<line x1="0" y1="${M}" x2="360" y2="${M}" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".75"/>`,
+    pietons: () => base() + `<line x1="0" y1="${M}" x2="360" y2="${M}" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".75"/>` + zebraSide(180),
+    unique: () => base() + `<line x1="0" y1="${M}" x2="360" y2="${M}" stroke="${W}" stroke-width="2" stroke-dasharray="6 12" opacity=".75"/>` +
+      `<g fill="${W}" opacity=".8"><path d="M300 112 h-12 v-4 l-8 7 8 7 v-4 h12 z"/><path d="M300 142 h-12 v-4 l-8 7 8 7 v-4 h12 z"/></g>`
+  };
+  const P = path(smooth([[400, 115], [300, 115], [250, 122], [165, 122], [165, 270]], 34));
+  const PBAD = path(smooth([[400, 115], [290, 115], [215, 150], [195, 185], [195, 270]], 30));
+  const PU = path(smooth([[400, 115], [330, 115], [285, 145], [165, 145], [165, 270]], 26));
+  const sAtX = (Pp, X) => { for (let s = 0; s < Pp.L; s += 1) if (Pp.at(s).x <= X) return s; return Pp.L; };
+  const sAtY = (Pp, Y) => { for (let s = 0; s < Pp.L; s += 1) { const q = Pp.at(s); if (q.x < 170 && q.y >= Y) return s; } return Pp.L; };
+  const sTurn = sAtX(P, 205);
+  const me = (Pp, s, extra) => Object.assign({ x: Pp.at(s).x, y: Pp.at(s).y, deg: Pp.at(s).deg }, extra || {});
+  const KK = 1.7, stopS = (s, line) => Math.max(0, (line - s) * 2.2 / KK);
+
+  const R1 = track((t, s) => s < sTurn - 30 ? ramp(t, .8, 2.6, 45, 22) : 22, 10, 0, KK);
+  const sStop2 = sAtX(P, 214);
+  const R2 = track((t, s) => { let v = ramp(t, .6, 2.2, 45, 22); if (t < 6.4) v = Math.min(v, stopS(s, sStop2)); else v = ramp(t, 6.4, 7.4, 0, 24); return v; }, 13, 0, KK);
+  const sStop3 = sAtY(P, 154);
+  const R3 = track((t, s) => { let v = t < 1 ? 40 : 24; if (t < 8) v = Math.min(v, stopS(s, sStop3)); else v = ramp(t, 8, 9, 0, 26); return v; }, 13, 0, KK);
+  const R4b = track((t) => 42, 6, 0, KK), R4g = track((t, s) => s < sTurn - 30 ? ramp(t, .3, 1.8, 50, 26) : 26, 6.5, 0, KK);
+  const R5 = track((t, s) => ramp(t, 1, 3, 42, 22), 10, 0, KK);
+
+  const STEPS = [
+    { id: 'preparer', k: '1. Se préparer', road: 'deux', d: 10000, t: '1. Je me prépare tôt', s: 'Rétro intérieur, rétro gauche, clignotant à gauche, coup d’œil dans l’angle mort. Puis je me rapproche du milieu de la route, sans passer la ligne, et je ralentis. Personne en face : je tourne.',
+      f(t) { const s = R1.x(t), m = me(P, s, { blink: t > .6 && s < P.L - 60 ? 'L' : '', brake: R1.brk(t) });
+        const eye = t > .3 && t < 1.7 ? cone(m.x, m.y, .55, 50, .28, .3) : '';
+        return { me: m, eye, top: t < 1.7 ? 'Rétro, clignotant, angle mort' : s < sTurn - 20 ? 'Je me rapproche du milieu, je ralentis' : 'Personne en face : je tourne' }; } },
+    { id: 'attendre', k: '2. Ceux d’en face', road: 'deux', d: 13000, t: '2. J’attends, roues droites', s: 'Deux voitures arrivent en face : elles passent avant moi. Je m’arrête avant de tourner, les roues bien droites. Si quelqu’un me tape par derrière, je ne suis pas poussé devant elles. Quand c’est libre, je tourne.',
+      f(t) { const s = R2.x(t), m = me(P, s, { blink: s < P.L - 60 ? 'L' : '', brake: R2.brk(t) });
+        const o = car(-40 + 80 * (t - .8), 145, '#E5E1D8') + car(-120 + 80 * (t - .8), 145, '#8A8F98');
+        const ex = t > 3 && t < 6.4 ? tag(m.x, 104, 'roues droites') : '';
+        return { me: m, o, ex, top: t < 2.6 ? 'Des voitures en face : je m’arrête' : t < 6.4 ? 'J’attends, roues bien droites' : 'C’est libre : je tourne' }; } },
+    { id: 'pietons', k: '3. Les piétons', road: 'pietons', d: 13000, t: '3. Les piétons de la rue où je vais', s: 'En tournant, je regarde là où je vais. Un piéton traverse la rue où j’entre : il passe avant moi. Je m’arrête avant le passage piéton et j’attends qu’il soit bien passé.',
+      f(t) { const s = R3.x(t), m = me(P, s, { blink: s < sStop3 - 10 ? 'L' : '', brake: R3.brk(t) });
+        const px = t < 3.4 ? 140 : lerp(140, 222, seg(t, 3.4, 7.6)); const o = ped(px, 187, '#F2C230', 0);
+        return { me: m, o, ex: t > 3.4 && t < 5 ? ring(px, 187, 10) : '', top: t < 3.4 ? 'Je tourne et je regarde où je vais' : t < 8 ? 'Un piéton traverse : il passe avant moi' : 'Il est passé : je repars' }; } },
+    { id: 'couper', k: '4. Ne pas couper', road: 'deux', d: 12500, t: '4. Je ne coupe pas le virage', s: 'Mauvais (en rouge) : je tourne trop tôt, en diagonale, et j’arrive dans la voie d’en face, juste quand une voiture sort de cette rue. Bien : je vais jusqu’au bon endroit, puis je tourne pour arriver dans ma voie, à droite de la nouvelle rue.',
+      f(t) { if (t < 6) { const s = R4b.x(t), m = me(PBAD, s, { blink: 'L' }); const oy = lerp(235, 150, seg(t, 1.6, 5.4)), o = car(195, oy, '#E5484D', -90);
+          const bad = s > PBAD.L * .35; return { me: m, o, ex: bad && t > 3.3 ? cross(m.x + 18, m.y - 4) : '', top: bad ? 'Je coupe : je suis dans la voie d’en face !' : 'Je tourne trop tôt…', bad }; }
+        const tt = t - 6.3; if (tt < 0) return { top: '' };
+        const s = R4g.x(tt), m = me(P, s, { blink: s < P.L - 60 ? 'L' : '' });
+        return { me: m, ex: s > P.L * .7 ? check(m.x + 22, m.y) : '', top: s < sTurn ? 'Je vais jusqu’au bon endroit' : 'J’arrive dans ma voie, à droite' }; } },
+    { id: 'sens-unique', k: '5. Sens unique', road: 'unique', d: 10000, t: '5. Dans une rue à sens unique', s: 'Les deux voies vont dans mon sens. Pour tourner à gauche, je me place tout à gauche de la chaussée, assez tôt : rétro, clignotant, angle mort, puis je change de voie. Ensuite je tourne.',
+      f(t) { const s = R5.x(t), m = me(PU, s, { blink: t > .5 && s < PU.L - 60 ? 'L' : '', brake: R5.brk(t) });
+        const eye = t > .3 && t < 1.5 ? cone(m.x, m.y, .55, 50, .28, .3) : '';
+        return { me: m, eye, top: t < 1.5 ? 'Sens unique : rétro, clignotant, angle mort' : s < PU.L * .45 ? 'Je me place tout à gauche' : 'Je tourne' }; } }
+  ];
+  A.run(STEPS, ROADS);
+})();
+</script>
+</body>
+</html>

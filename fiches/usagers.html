@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piétons, vélos, motos, camions — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Partager la route</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Piétons, vélos, motos, camions</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Un piéton, un cycliste ou un motard n’a pas de carrosserie pour le protéger. Un camion, lui, ne me voit pas toujours. Je les <b>cherche du regard</b>, je leur <b>laisse de la place</b>, et dans le doute, <b>je les laisse passer</b>.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : Piétons, vélos, motos, camions">
+    <svg id="scene" viewBox="0 70 360 150" role="img" aria-labelledby="capT">
+      <rect id="ground" x="0" y="0" width="360" height="260" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="back"></g>
+      <g id="others"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="6" y="76" width="348" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="91" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="memo"><h2 style="font-size:20px;margin-bottom:6px">À retenir</h2>
+    <div class="key"><span class="n">1</span><div><b>Piéton au bord du passage</b>, qui montre qu’il veut traverser : je m’arrête et je le laisse passer.</div></div>
+    <div class="key"><span class="n">2</span><div><b>Doubler un vélo ou un piéton</b> : au moins <b>1 m en ville</b>, <b>1,50 m hors de la ville</b>.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Sas vélo</b> au feu rouge : je m’arrête à la première ligne. Le sas est réservé aux vélos.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Camion</b> : si je ne vois pas ses rétros, il ne me voit pas. Je ne reste pas à côté de lui, ni collé derrière.</div></div>
+    <div class="key"><span class="n">5</span><div><b>Moto</b> : elle se cache vite dans l’angle mort. Avant de changer de voie : rétro <b>et</b> coup d’œil par-dessus l’épaule.</div></div>
+    <div class="key"><span class="n">6</span><div><b>Je tourne à droite</b> : un vélo sur la bande cyclable qui va tout droit passe avant moi.</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Piéton</span>Ne pas s’arrêter pour un piéton qui attend au bord du passage.</li>
+      <li><span class="tag">Sas vélo</span>S’arrêter dans le sas réservé aux vélos.</li>
+      <li><span class="tag">Écart</span>Doubler un cycliste en le frôlant.</li>
+      <li><span class="tag">Camion</span>Rouler à côté d’un camion, dans son angle mort.</li>
+      <li><span class="tag">Angle mort</span>Changer de voie sans le coup d’œil : la moto n’était pas dans le rétro.</li>
+      <li><span class="tag">Tourner</span>Couper la route d’un vélo qui va tout droit sur la bande cyclable.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Tous les dessins sont faits pour Jour J.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script src="anim.js"></script>
+<script>
+(function () {
+  'use strict';
+  const A = window.FicheAnim;
+  const { seg, sm, out, lerp, ramp, f1, DEG, W, car, truck, bus, bike, moto, ped, tree, label, tag, ring, cross, check, cone, gapH, gapV, sign, road, track, stopAt, path, smooth, blinkOn } = A;
+  const lanes2 = () => `<rect x="0" y="112" width="360" height="76" fill="${A.ROAD}"/><path d="M0 112 H360 M0 188 H360" stroke="${W}" stroke-width="2"/><line x1="0" y1="150" x2="360" y2="150" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".75"/><g fill="${W}" opacity=".7"><path d="M40 128 h12 v-4 l8 7 -8 7 v-4 h-12 z"/><path d="M40 166 h12 v-4 l8 7 -8 7 v-4 h-12 z"/></g>`;
+  const bikeLogo = (x, y) => `<g stroke="${W}" stroke-width="1.6" fill="none" opacity=".9"><circle cx="${x - 6}" cy="${y + 3}" r="4"/><circle cx="${x + 6}" cy="${y + 3}" r="4"/><path d="M${x - 6} ${y + 3} L${x - 1} ${y - 4} L${x + 6} ${y + 3} M${x - 1} ${y - 4} L${x + 4} ${y - 4}"/></g>`;
+  const ROADS = {
+    zebra: () => road.straight() + road.zebra(232, 112, 188, 20),
+    sas: () => road.straight() + `<line x1="256" y1="151" x2="256" y2="188" stroke="${W}" stroke-width="3"/><rect x="258" y="152" width="34" height="35" fill="#2F6FD1" opacity=".25"/><line x1="292" y1="151" x2="292" y2="188" stroke="${W}" stroke-width="3"/>` + bikeLogo(275, 166),
+    lanes2: lanes2,
+    velo: () => road.straight() + road.side(230, 276, true) + `<line x1="0" y1="174" x2="230" y2="174" stroke="${W}" stroke-width="1.6" stroke-dasharray="6 4"/><line x1="276" y1="174" x2="360" y2="174" stroke="${W}" stroke-width="1.6" stroke-dasharray="6 4"/><rect x="230" y="174" width="46" height="14" fill="#2F6FD1" opacity=".3"/>` + bikeLogo(120, 181)
+  };
+  const KK = 1.4, stopS = (x, line) => stopAt(x, line, KK);
+  const R1 = track((t, x) => { let v = t < 1.4 ? 40 : 28; if (t > 1.4 && t < 8.4) v = Math.min(v, stopS(x, 226)); if (t >= 8.4) v = ramp(t, 8.4, 9.4, 0, 30); return v; }, 12, -30, KK);
+  const R2 = track((t, x) => Math.min(35, stopS(x, 254)), 10, -30, KK);
+  const PV = path(smooth([[-30, 163], [200, 163], [241, 163], [241, 270]], 24));
+  const sTurnV = (() => { for (let s = 0; s < PV.L; s++) if (PV.at(s).x > 196) return s; return 0; })();
+  const R5 = track((t, s) => { let v = t < 2.5 ? 42 : 26; if (t < 5.6) v = Math.min(v, Math.max(0, (sTurnV - s) * 2.2 / KK)); else v = ramp(t, 5.6, 6.6, 0, 20); return v; }, 11, 0, KK);
+
+  const STEPS = [
+    { id: 'pieton', k: '1. Un piéton attend', road: 'zebra', d: 12000, t: '1. Un piéton veut traverser', s: 'Un piéton attend au bord du passage et regarde vers moi : il veut traverser. Je m’arrête avant le passage et je le laisse traverser en entier. Je repars quand il est bien sur le trottoir.',
+      f(t) { const x = R1.x(t); const py = t < 4.4 ? 198 - 3 * sm(seg(t, 1.4, 2.2)) : lerp(195, 100, sm(seg(t, 4.4, 8.2)));
+        return { me: { x, y: 169, brake: R1.brk(t) }, o: ped(242, py, '#F2C230', -90), ex: t > 1.4 && t < 4.4 ? ring(242, 196, 11) : '', top: t < 1.4 ? 'Un piéton au bord du passage' : t < 4.4 ? 'Il veut traverser : je m’arrête' : t < 8.4 ? 'Je le laisse traverser en entier' : 'Il est passé : je repars' }; } },
+    { id: 'sas', k: '2. Sas vélo', road: 'sas', d: 10000, t: '2. Le sas vélo au feu rouge', s: 'Au feu rouge, il y a deux lignes. Je m’arrête à la première. L’espace entre les deux, avec le dessin de vélo, est réservé aux cyclistes : ils se placent devant moi pour être bien vus.',
+      f(t) { const x = R2.x(t); const bx = t < 1.5 ? -40 : Math.min(278, lerp(-40, 300, seg(t, 1.5, 6.5))); const by = bx < 230 ? 182 : lerp(182, 168, seg(bx, 230, 278));
+        return { me: { x, y: 169, brake: R2.brk(t) }, o: bike(bx, by, 0, '#2F9BFF'), back: sign.feu(304, 202, 'r'), ex: t > 6.6 ? check(x + 2, 140) : '', top: t < 4 ? 'Feu rouge : je m’arrête à la première ligne' : 'Le sas, c’est pour les vélos' }; } },
+    { id: 'camion', k: '3. Un camion', road: 'lanes2', d: 12000, t: '3. Les angles morts du camion', s: 'Le chauffeur d’un camion ne voit pas tout autour de lui (zones en rouge). Mauvais : je roule à côté de lui, il ne me voit pas. Bien : je me mets derrière, assez loin pour voir ses rétros. Si je ne vois pas ses rétros, il ne me voit pas.',
+      f(t) { const tx = 160 + 6 * t; const zones = `<g fill="#E5484D" opacity=".28"><rect x="${tx - 112}" y="116" width="100" height="30"/><rect x="${tx - 36}" y="152" width="0" height="0"/><rect x="${tx - 36}" y="181" width="78" height="7"/><rect x="${tx - 95}" y="158" width="59" height="22"/><rect x="${tx + 37}" y="156" width="28" height="26"/></g>`;
+        const bad = t < 5.6; const mx = bad ? tx - 50 : lerp(tx - 50, tx - 125, sm(seg(t, 5.6, 7.4))), my = bad ? 131 : lerp(131, 169, sm(seg(t, 7.4, 8.8)));
+        const mir = !bad && t > 8.8 ? cone(mx + 10, my, -.08, 80, .2, .12) + ring(tx + 36, 159, 6) : '';
+        return { me: { x: mx, y: my, brake: t > 5.6 && t < 7.4, blink: t > 7 && t < 8.8 ? 'R' : '' }, o: truck(tx, 169, 0), back: zones, eye: mir, top: bad ? 'À côté du camion : il ne me voit pas !' : t < 8.8 ? 'Je recule et je me mets derrière' : 'Je vois son rétro : il peut me voir', bad }; } },
+    { id: 'moto', k: '4. Une moto', road: 'lanes2', d: 11000, t: '4. La moto dans l’angle mort', s: 'Je veux passer dans la voie de gauche. Dans le rétro, je ne vois rien… mais le coup d’œil par-dessus l’épaule montre une moto dans l’angle mort. J’attends qu’elle passe, puis je change de voie.',
+      f(t) { const mx = 40 + 30 * t, my = t < 6.4 ? 169 : lerp(169, 131, sm(seg(t, 6.4, 8)));
+        const ox = mx - 40 + 80 * sm(seg(t, 2.6, 6)) + (t > 6 ? 40 * (t - 6) : 0);
+        const eye = t > .6 && t < 1.6 ? cone(mx - 4, 165, Math.PI + .25, 60, .26, .2) : t > 1.6 && t < 2.6 ? cone(mx - 4, 165, -2.1, 46, .32, .35) : '';
+        return { me: { x: mx, y: my, blink: t > .3 ? 'L' : '' }, o: moto(ox, 131, 0), eye, ex: t > 1.6 && t < 3.6 ? ring(ox, 131, 12) : '', top: t < 1.6 ? 'Rétro : je ne vois rien…' : t < 2.6 ? 'Coup d’œil : une moto !' : t < 6.4 ? 'J’attends qu’elle passe' : 'Libre : je change de voie' }; } },
+    { id: 'velo-droite', k: '5. Vélo à ma droite', road: 'velo', d: 11000, t: '5. Je tourne à droite, le vélo va tout droit', s: 'Je veux tourner à droite. Sur la bande cyclable, un vélo arrive derrière moi et va tout droit : il passe avant moi. Rétro droit, angle mort droit, je le laisse passer, puis je tourne.',
+      f(t) { const s = R5.x(t), p = PV.at(s); const bx = -20 + 52 * t;
+        const eye = t > 1 && t < 2.6 ? cone(p.x - 4, p.y + 4, 2.7, 60, .26, .3) : '';
+        return { me: { x: p.x, y: p.y, deg: p.deg, blink: s < PV.L - 40 ? 'R' : '', brake: R5.brk(t) }, o: bike(bx, 181, 0, '#2F9BFF'), eye, ex: t > 1.6 && t < 4.6 ? ring(bx, 181, 11) : '', top: t < 1.6 ? 'Clignotant à droite, rétro, angle mort' : t < 5.6 ? 'Un vélo va tout droit : il passe avant' : 'Il est passé : je tourne' }; } }
+  ];
+  A.run(STEPS, ROADS);
+})();
+</script>
+</body>
+</html>

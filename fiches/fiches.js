@@ -31,5 +31,15 @@ window.FICHES = {
   signalisation: { titre: "Panneaux et indices", url: "signalisation.html", code: "C2.1",
     parts: [["Un panneau annonce", ""], ["Les formes", "#formes"], ["Un ballon", "#ballon"], ["Un bus", "#bus"], ["Voiture garée", "#garee"], ["Le feu", "#feu"], ["À retenir", "#memo"]] },
   placement: { titre: "Bien se placer sur la route", url: "placement.html", code: "C2.2",
-    parts: [["Ma place dans la voie", ""], ["Mon regard", "#regard"], ["Les virages", "#virage"], ["Tourner à gauche", "#gauche"], ["Choisir sa voie", "#voie"], ["La ligne continue", "#ligne"], ["Les lignes au sol", "#lignes"]] }
+    parts: [["Ma place dans la voie", ""], ["Mon regard", "#regard"], ["Les virages", "#virage"], ["Tourner à gauche", "#gauche"], ["Choisir sa voie", "#voie"], ["La ligne continue", "#ligne"], ["Les lignes au sol", "#lignes"]] },
+  tournerg: { titre: "Tourner à gauche", url: "tourner-gauche.html", code: "C2.4",
+    parts: [["Se préparer", ""], ["Ceux d’en face", "#attendre"], ["Les piétons", "#pietons"], ["Ne pas couper", "#couper"], ["Sens unique", "#sens-unique"], ["À retenir", "#memo"]] },
+  croiserdep: { titre: "Croiser et dépasser", url: "croiser-depasser.html", code: "C3.2",
+    parts: [["Route étroite", ""], ["Est-ce que je peux ?", "#avant"], ["Dépasser", "#depasser"], ["Interdit", "#interdit"], ["On me double", "#etre-double"], ["À retenir", "#memo"]] },
+  usagers: { titre: "Piétons, vélos, motos, camions", url: "usagers.html", code: "C3.4",
+    parts: [["Un piéton attend", ""], ["Sas vélo", "#sas"], ["Un camion", "#camion"], ["Une moto", "#moto"], ["Vélo à ma droite", "#velo-droite"], ["À retenir", "#memo"]] },
+  voierapide: { titre: "Voie rapide", url: "voie-rapide.html", code: "C3.5",
+    parts: [["J’accélère", ""], ["Pas de place", "#ceder"], ["Rester à droite", "#circuler"], ["Sortir", "#sortie"], ["Sortie ratée", "#ratee"], ["À retenir", "#memo"]] },
+  feux: { titre: "Nuit, pluie, brouillard : les feux", url: "feux.html", code: "C3.8",
+    parts: [["Feux de route", ""], ["Je croise", "#croiser"], ["Je suis quelqu’un", "#suivre"], ["En ville", "#ville"], ["Pluie", "#pluie"], ["Brouillard", "#brouillard"], ["À retenir", "#memo"]] }
 };

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Croiser et dépasser — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Partager la route</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Croiser et dépasser</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5"><b>Croiser</b>, c’est passer à côté de quelqu’un qui vient en face. <b>Dépasser</b>, c’est doubler quelqu’un qui va dans mon sens. Dans les deux cas, je regarde loin, je laisse de la place, et je ne dépasse que si je suis <b>sûr</b> de pouvoir finir.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : Croiser et dépasser">
+    <svg id="scene" viewBox="0 70 360 150" role="img" aria-labelledby="capT">
+      <rect id="ground" x="0" y="0" width="360" height="260" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="back"></g>
+      <g id="others"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="6" y="76" width="348" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="91" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="memo"><h2 style="font-size:20px;margin-bottom:6px">À retenir</h2>
+    <div class="key"><span class="n">1</span><div><b>Route étroite</b> : je serre à droite et je ralentis. Si l’obstacle est <b>de mon côté</b>, c’est moi qui laisse passer.</div></div>
+    <div class="key"><span class="n">2</span><div><b>En pente, route très étroite</b> : celui qui descend s’arrête (et recule si besoin). Face à un camion ou un car, la voiture s’arrête.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Avant de dépasser</b> : je vois loin, pas de ligne continue, personne en face, de la place pour me rabattre, et l’autre ne tourne pas à gauche.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Pour dépasser</b> : rétro, clignotant à gauche, angle mort. Je déboîte tôt, je passe franchement, avec au moins <b>1 m en ville et 1,50 m hors de la ville</b> pour un vélo ou un piéton.</div></div>
+    <div class="key"><span class="n">5</span><div><b>Je me rabats</b> quand je vois celui que j’ai doublé dans mon rétro intérieur. Clignotant à droite.</div></div>
+    <div class="key"><span class="n">6</span><div><b>Interdit</b> : ligne continue, panneau, virage ou haut de côte sans visibilité, juste avant un passage piéton ou un carrefour (sauf si je suis prioritaire).</div></div>
+    <div class="key"><span class="n">7</span><div><b>On me double</b> : je reste à droite et je n’accélère pas.</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Visibilité</span>Dépasser sans voir assez loin (virage, haut de côte).</li>
+      <li><span class="tag">Trop près</span>Coller le véhicule avant de déboîter : je ne vois rien devant.</li>
+      <li><span class="tag">Écart</span>Frôler le cycliste ou le tracteur en passant.</li>
+      <li><span class="tag">Rabattement</span>Se rabattre trop tôt, devant le nez de celui qu’on vient de doubler.</li>
+      <li><span class="tag">Hésitation</span>Rester à côté trop longtemps au lieu de passer franchement.</li>
+      <li><span class="tag">Être doublé</span>Accélérer quand quelqu’un me double.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Tous les dessins sont faits pour Jour J.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script src="anim.js"></script>
+<script>
+(function () {
+  'use strict';
+  const A = window.FicheAnim;
+  const { seg, sm, out, lerp, ramp, f1, DEG, W, car, truck, bus, bike, moto, ped, tree, label, tag, ring, cross, check, cone, gapH, gapV, sign, road, track, stopAt, path, smooth, blinkOn } = A;
+  const tractor = (x, y) => `<g transform="translate(${f1(x)} ${f1(y)})"><rect x="-14" y="-9" width="22" height="18" rx="2" fill="#3F8A3A" stroke="${W}" stroke-width="1.1"/><rect x="8" y="-6" width="10" height="12" rx="2" fill="#3F8A3A" stroke="${W}" stroke-width="1"/><rect x="-16" y="-12" width="10" height="5" rx="1.5" fill="#16181D"/><rect x="-16" y="7" width="10" height="5" rx="1.5" fill="#16181D"/><rect x="-6" y="-5" width="8" height="10" rx="1" fill="#C9D6F7"/></g>`;
+  const ROADS = {
+    etroite: () => `<rect x="0" y="126" width="360" height="56" fill="${A.ROAD}"/><path d="M0 126 H360 M0 182 H360" stroke="${W}" stroke-width="2"/>` + tree(30, 116) + tree(120, 194) + tree(250, 114) + tree(320, 194),
+    route: () => road.straight(112, 188, 'dash'),
+    ligne: () => `<rect x="0" y="112" width="360" height="76" fill="${A.ROAD}"/><path d="M0 112 H360 M0 188 H360" stroke="${W}" stroke-width="2"/><line x1="0" y1="150" x2="230" y2="150" stroke="${W}" stroke-width="2.4"/><line x1="230" y1="150" x2="360" y2="150" stroke="${W}" stroke-width="2" stroke-dasharray="12 10" opacity=".75"/>`
+  };
+  const list = (items, k) => `<rect x="8" y="115" width="344" height="33" rx="8" fill="#16181D" opacity=".9"/>` + items.map((it, i) => { const x = 20 + (i % 2) * 170, y = 127 + Math.floor(i / 2) * 14; return (i < k ? check(x, y - 3) : '') + label(x + 12, y, it, i < k ? W : '#8A8F98', '', 8.5); }).join('');
+
+  const STEPS = [
+    { id: 'croiser', k: '1. Route étroite', road: 'etroite', d: 10000, t: '1. Croiser sur une route étroite', s: 'Un camion arrive en face et la route est étroite. Je ralentis et je serre à droite, sans quitter la route. Je regarde loin devant moi, pas le camion. S’il n’y a vraiment pas la place, je m’arrête.',
+      f(t) { const mx = -30 + (t < 1 ? 60 * t : 60 + 30 * (t - 1)); const y = 167 - 0 + 6 * sm(seg(t, 1.2, 3)) - 6 * sm(seg(t, 7, 8.5));
+        const tx = 420 - 55 * t; const o = truck(tx, 140, 180);
+        const ex = Math.abs(tx - mx) < 70 ? gapV(mx, 148, y - 8, '') : '';
+        return { me: { x: mx, y, brake: t > 1 && t < 3 }, o, ex, top: t < 1.2 ? 'Un camion en face, la route est étroite' : t < 7 ? 'Je ralentis et je serre à droite' : 'Il est passé : je reprends ma place' }; } },
+    { id: 'avant', k: '2. Est-ce que je peux ?', road: 'route', d: 10000, t: '2. Avant de dépasser : je vérifie tout', s: 'Un tracteur roule lentement. Je reste à bonne distance derrière lui, ça me laisse voir devant. Je vérifie : je vois loin, la ligne est discontinue, personne n’arrive en face, et il y a de la place pour me rabattre après.',
+      f(t) { const tx = 120 + 22 * t, mx = tx - 80; const k = Math.min(4, Math.floor(seg(t, 1.5, 9) * 5));
+        const eye = cone(mx + 10, 169, -.05, 230, .14, .12);
+        return { me: { x: mx, y: 169 }, o: tractor(tx, 169), eye, ex: list(['je vois loin', 'ligne discontinue', 'personne en face', 'place pour me rabattre'], k), top: k < 4 ? 'Je reste à distance et je vérifie' : 'Tout est bon : je peux dépasser' }; } },
+    { id: 'depasser', k: '3. Dépasser', road: 'route', d: 12500, t: '3. Je dépasse franchement', s: 'Rétro, clignotant à gauche, angle mort. Je déboîte tôt, encore loin derrière. J’accélère et je passe en laissant de la place sur le côté. Je me rabats quand je vois le tracteur dans mon rétro intérieur, avec le clignotant à droite.',
+      f(t) { const tx = 100 + 22 * t; let mx, y;
+        const pass = seg(t, 1.6, 8.6); mx = tx - 80 + 200 * (pass * pass * (3 - 2 * pass)) + (t > 8.6 ? 30 * (t - 8.6) : 0);
+        y = 169 - 38 * sm(seg(t, 1.6, 3.2)) + 38 * sm(seg(t, 7.6, 9.2));
+        const eye = t > .3 && t < 1.6 ? cone(mx, 169, 2.6, 50, .28, .3) : t > 7 && t < 7.8 ? cone(mx, y, Math.PI, 90, .2, .15) : '';
+        const ex = mx > tx - 30 && mx < tx + 30 && y < 150 ? gapV(tx, y + 8, 160, '1,50 m') : '';
+        return { me: { x: mx, y, blink: t > .4 && t < 3.2 ? 'L' : t > 7.2 && t < 9.2 ? 'R' : '' }, o: tractor(tx, 169), eye, ex, top: t < 1.6 ? 'Rétro, clignotant, angle mort' : t < 7 ? 'Je déboîte tôt et je passe franchement' : t < 9.2 ? 'Je le vois dans le rétro : je me rabats' : 'Dépassement fini' }; } },
+    { id: 'interdit', k: '4. Interdit', road: 'ligne', d: 11000, t: '4. Ligne continue : je reste derrière', s: 'Ligne continue et panneau « interdit de dépasser » : je reste derrière, même si c’est lent. Je garde mes distances. Plus loin, la ligne redevient discontinue et un panneau barré marque la fin de l’interdiction : je pourrai dépasser si tout est bon.',
+      f(t) { const tx = 20 + 24 * t, mx = tx - 80;
+        return { me: { x: mx, y: 169 }, o: tractor(tx, 169), back: sign.endNoPass(232, 200) + sign.noPass(30, 200), ex: t < 6 ? cross(mx + 12, 140) : '', top: tx < 230 ? 'Ligne continue : je reste derrière' : 'Fin de l’interdiction : je vérifie' }; } },
+    { id: 'etre-double', k: '5. On me double', road: 'route', d: 10000, t: '5. Quelqu’un me double', s: 'Une voiture me double. Je reste bien à droite, je n’accélère pas. Si elle a du mal à finir, je lève le pied pour qu’elle puisse se rabattre devant moi.',
+      f(t) { const mx = -30 + 34 * t; const ox = mx - 70 + 150 * sm(seg(t, 1.5, 7.5)) + 34 * 0, oy = 169 - 38 * sm(seg(t, 1.2, 2.5)) + 38 * sm(seg(t, 6.6, 7.8));
+        return { me: { x: mx, y: 169 }, o: car(ox + (t > 7.5 ? 25 * (t - 7.5) : 0), oy, '#E5484D', 0, t > .8 && t < 2.5 ? '<rect x="14" y="-9" width="3" height="3" fill="#FFA41B"/>' : ''), ex: t > 2.5 && t < 7 ? tag(mx, 196, 'je n’accélère pas') : '', top: t < 2.5 ? 'Une voiture va me doubler' : t < 7 ? 'Je reste à droite, je n’accélère pas' : 'Elle se rabat devant moi' }; } }
+  ];
+  A.run(STEPS, ROADS);
+})();
+</script>
+</body>
+</html>

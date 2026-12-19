@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voie rapide — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Partager la route</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Voie rapide</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Sur une voie rapide, tout le monde roule vite. Pour entrer, je <b>prends la vitesse des autres</b> sur la voie d’insertion. Pour sortir, je <b>passe d’abord dans la voie de sortie</b>, et c’est là que je ralentis.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : Voie rapide">
+    <svg id="scene" viewBox="0 70 360 150" role="img" aria-labelledby="capT">
+      <rect id="ground" x="0" y="0" width="360" height="260" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="back"></g>
+      <g id="others"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="6" y="76" width="256" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="134" y="91" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+      <g id="badge" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700"><rect x="266" y="76" width="88" height="22" rx="11" fill="#16181D"/><circle cx="278" cy="87" r="8.6" fill="#fff" stroke="#E5484D" stroke-width="2.4"/><text id="limT" x="278" y="90" text-anchor="middle" font-size="8" fill="#16181D"></text><text id="spdT" x="310" y="92" text-anchor="middle" font-size="13" fill="#6FD08C"></text><text x="338" y="91" text-anchor="middle" font-size="6.5" fill="#C9CCD1">km/h</text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+  <p class="small muted" style="margin:-8px 0 0;line-height:1.4">En haut à droite : la limite (rond rouge) et ma vitesse. Le dessin roule moins vite que la réalité.</p>
+  <div class="card" id="memo"><h2 style="font-size:20px;margin-bottom:6px">À retenir</h2>
+    <div class="key"><span class="n">1</span><div><b>Voie d’insertion</b> : j’accélère pour rouler à peu près comme les autres. Ceux qui sont déjà sur la voie rapide sont <b>prioritaires</b>.</div></div>
+    <div class="key"><span class="n">2</span><div><b>Pour entrer</b> : je repère un trou, clignotant à gauche, rétro, angle mort, puis je m’insère en douceur, plutôt derrière un véhicule que devant.</div></div>
+    <div class="key"><span class="n">3</span><div><b>Pas de place ?</b> Je ne force pas : je règle ma vitesse et je passe derrière.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Je roule à droite</b>. La voie de gauche sert à dépasser, puis je reviens à droite.</div></div>
+    <div class="key"><span class="n">5</span><div><b>Pour sortir</b> : clignotant à droite tôt, je passe dans la voie de sortie, <b>puis</b> je freine.</div></div>
+    <div class="key"><span class="n">6</span><div><b>Sortie ratée</b> : je continue jusqu’à la suivante. Jamais de marche arrière, de demi-tour, ni d’arrêt sur la voie rapide.</div></div>
+    <div class="key"><span class="n">7</span><div><b>Limites</b> : 110 sur les routes à terre-plein central (100 pour un jeune permis), 130 sur l’autoroute (110 pour un jeune permis).</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Insertion</span>Arriver trop lentement au bout de la voie d’insertion.</li>
+      <li><span class="tag">Priorité</span>Forcer le passage alors que quelqu’un arrive dans la voie de droite.</li>
+      <li><span class="tag">Angle mort</span>S’insérer sans le coup d’œil par-dessus l’épaule.</li>
+      <li><span class="tag">Voie</span>Rester dans la voie du milieu ou de gauche sans doubler personne.</li>
+      <li><span class="tag">Sortie</span>Freiner sur la voie rapide, avant d’être dans la voie de sortie.</li>
+      <li><span class="tag">Sortie ratée</span>Freiner fort, s’arrêter ou reculer pour la rattraper.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Limites de vitesse : service-public.fr, « Vitesse au volant ». Tous les dessins sont faits pour Jour J.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script src="anim.js"></script>
+<script>
+(function () {
+  'use strict';
+  const A = window.FicheAnim;
+  const { seg, sm, out, lerp, ramp, f1, DEG, W, car, truck, bus, bike, moto, ped, tree, label, tag, ring, cross, check, cone, gapH, gapV, sign, road, track, stopAt, path, smooth, blinkOn } = A;
+  const K = .35, TR = 110 * K; // vitesse du trafic dans le dessin
+  const thick = (x1, x2, y) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${W}" stroke-width="3" stroke-dasharray="8 8"/>`;
+  const hw = `<line x1="0" y1="116" x2="360" y2="116" stroke="${W}" stroke-width="2"/><line x1="0" y1="146" x2="360" y2="146" stroke="${W}" stroke-width="2" stroke-dasharray="14 12" opacity=".8"/><rect x="0" y="100" width="360" height="14" fill="#5C8A4F"/>`;
+  const ROADS = {
+    insertion: () => `<path d="M0 116 H360 V176 H300 L250 206 H0 Z" fill="${A.ROAD}"/>` + hw + thick(0, 280, 176) + `<path d="M0 206 H250 L300 176 H360" stroke="${W}" stroke-width="2" fill="none"/>`,
+    rapide: () => `<rect x="0" y="116" width="360" height="60" fill="${A.ROAD}"/>` + hw + `<line x1="0" y1="176" x2="360" y2="176" stroke="${W}" stroke-width="2"/>`,
+    sortie: () => `<path d="M0 116 H360 V206 H200 L140 176 H0 Z" fill="${A.ROAD}"/>` + hw + thick(150, 360, 176) + `<path d="M0 176 H140 L200 206 H360" stroke="${W}" stroke-width="2" fill="none"/>`
+  };
+  const traffic = (list, t) => list.map(([x0, y, c, tr]) => tr ? truck(x0 + TR * t, y, 0, c) : car(x0 + TR * t, y, c)).join('');
+  const R1 = track((t) => ramp(t, 0, 4.5, 50, 108), 10, -20, K);
+  const R2 = track((t) => t < 3 ? ramp(t, 0, 3, 50, 100) : t < 7 ? ramp(t, 3, 4, 100, 80) : ramp(t, 7, 8.5, 80, 108), 11, -20, K);
+  const R4 = track((t) => t < 4.4 ? 110 : ramp(t, 4.4, 7, 110, 50), 10, -20, K);
+
+  const STEPS = [
+    { id: 'insertion', k: '1. J’accélère', road: 'insertion', d: 10000, t: '1. Sur la voie d’insertion, j’accélère', s: 'La voie d’insertion sert à prendre de la vitesse. J’accélère franchement pour rouler presque comme les autres. Je regarde où est le trou. Clignotant à gauche, rétro, angle mort, et je m’insère en douceur.',
+      f(t) { const x = R1.x(t), y = lerp(191, 161, sm(seg(t, 5.2, 7))); const eye = t > 3.6 && t < 5 ? cone(x - 4, y - 4, -2.4, 50, .3, .3) : '';
+        return { me: { x, y, blink: t > 3.2 && t < 7 ? 'L' : '' }, v: R1.v(t), lim: 110, o: traffic([[-150, 161, '#E5E1D8'], [120, 161, '#8A8F98'], [-40, 131, '#E5484D']], t), eye, top: t < 3.2 ? 'Voie d’insertion : j’accélère' : t < 5.2 ? 'Clignotant, rétro, angle mort' : 'Je m’insère dans le trou' }; } },
+    { id: 'ceder', k: '2. Pas de place', road: 'insertion', d: 11000, t: '2. Pas de place ? Je ne force pas', s: 'Un camion arrive à ma gauche, il n’y a pas de trou. Il est prioritaire : je ne force pas. Je lève un peu le pied pour qu’il passe, et je m’insère derrière lui, en douceur.',
+      f(t) { const x = R2.x(t), y = lerp(191, 161, sm(seg(t, 7.4, 9))); const tx = -20 + TR * t;
+        return { me: { x, y, blink: t > 1 ? 'L' : '', brake: t > 3 && t < 4 }, v: R2.v(t), lim: 110, o: truck(tx, 161, 0) + traffic([[150, 161, '#E5E1D8'], [-230, 161, '#8A8F98']], t), ex: t > 2.4 && t < 6.6 ? ring(tx, 161, 30) : '', top: t < 3 ? 'J’accélère… un camion arrive' : t < 7.4 ? 'Pas de trou : je le laisse passer' : 'Je m’insère derrière lui' }; } },
+    { id: 'circuler', k: '3. Rester à droite', road: 'rapide', d: 12000, t: '3. Je roule à droite', s: 'Je roule dans la voie de droite. Pour doubler un camion plus lent, je fais comme d’habitude : rétro, clignotant à gauche, angle mort. Je double, puis je reviens à droite dès que je le vois dans mon rétro intérieur.',
+      f(t) { const x = -40 + 42 * t, tx = 100 + 16 * t; const y = 161 - 30 * sm(seg(t, 2.2, 3.4)) + 30 * sm(seg(t, 8.4, 9.6));
+        const eye = t > 1 && t < 2.2 ? cone(x - 4, 157, -2.4, 46, .3, .3) : '';
+        return { me: { x, y, blink: t > 1 && t < 3.4 ? 'L' : t > 8 && t < 9.6 ? 'R' : '' }, v: 110, lim: 110, o: truck(tx, 161, 0), eye, top: t < 1 ? 'Je roule à droite' : t < 3.4 ? 'Rétro, clignotant, angle mort' : t < 8.4 ? 'Je double le camion' : 'Je reviens à droite' }; } },
+    { id: 'sortie', k: '4. Sortir', road: 'sortie', d: 10000, t: '4. Pour sortir : d’abord la voie, puis le frein', s: 'Je vois le panneau de ma sortie. Clignotant à droite tôt. Je passe dans la voie de sortie sans ralentir, pour ne pas gêner ceux qui me suivent. C’est seulement là que je freine.',
+      f(t) { const x = R4.x(t), y = lerp(161, 191, sm(seg(t, 2.8, 4.4))); const o = traffic([[-120, 161, '#E5E1D8']], t);
+        return { me: { x, y, blink: t > .8 && t < 4.4 ? 'R' : '', brake: R4.brk(t) }, v: R4.v(t), lim: 110, o, back: sign.dir(70, 213, 70, '#1F4FD1', 'Sortie 1 km'), top: t < .8 ? 'Panneau : ma sortie arrive' : t < 2.8 ? 'Clignotant à droite, tôt' : t < 4.4 ? 'Je passe dans la voie de sortie' : 'Là seulement, je ralentis' }; } },
+    { id: 'ratee', k: '5. Sortie ratée', road: 'sortie', d: 9000, t: '5. J’ai raté ma sortie', s: 'Trop tard pour la voie de sortie ? Je continue tout droit, calmement. Jamais de marche arrière, de demi-tour ou d’arrêt sur la voie rapide : c’est très dangereux. Je prendrai la sortie suivante.',
+      f(t) { const x = 60 + 34 * t;
+        return { me: { x, y: 161 }, v: 110, lim: 110, o: traffic([[-100, 161, '#E5E1D8']], t), ex: t > 1.5 && t < 6 ? tag(200, 214, 'jamais de marche arrière') + cross(130, 214) : '', top: t < 1.5 ? 'Trop tard pour sortir' : t < 6 ? 'Je continue, sans freiner fort' : 'Je prendrai la sortie suivante' }; } }
+  ];
+  A.run(STEPS, ROADS);
+})();
+</script>
+</body>
+</html>

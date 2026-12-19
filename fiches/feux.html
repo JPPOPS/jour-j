@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuit, pluie, brouillard : les feux — Fiche</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fiches.css">
+<style>
+  .stage{background:#2B2F36;border-radius:20px;overflow:hidden;position:relative}
+  .stage svg{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .steps button{min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);padding:0 4px;line-height:1.1}
+  .steps button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .caption{min-height:118px;font-size:17px;line-height:1.45}
+  .caption b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
+  .ctrl{display:flex;gap:10px;align-items:center}
+  .key{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .key:last-child{border-bottom:0}
+  .key .n{flex-shrink:0;width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+  ul.clean{margin:0;padding-left:20px;line-height:1.55}
+  ul.clean li{margin:4px 0}
+  #vid{min-height:48px;font-size:16px;gap:8px}
+  #vid[hidden]{display:none}
+  .vbtn{min-height:48px;font-size:15px;margin-top:8px}
+  .vmodal{position:fixed;inset:0;background:rgba(10,12,16,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+  .vmodal[hidden]{display:none}
+  .vbox{width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vmodal .vt{color:#F4F1EA;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+  .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
+  .vmodal .vs a{color:#C9D6F7}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
+</style>
+</head>
+<body>
+<main id="app" style="gap:18px">
+  <div class="row"><a class="icon-btn" href="./" id="backlink" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><div class="small muted" style="font-weight:700">Fiche · Conditions difficiles</div><h1 style="font-size:28px;font-weight:800;line-height:1.1">Nuit, pluie, brouillard : les feux</h1></div></div>
+
+  <p style="margin:0;font-size:18px;line-height:1.5">Les feux servent à deux choses : <b>voir</b> la route, et <b>être vu</b> des autres. La nuit, sous la pluie ou dans le brouillard, je choisis les bons feux et je <b>n’éblouis personne</b>.</p>
+
+  <div class="stage" aria-label="Animation vue du ciel : Nuit, pluie, brouillard : les feux">
+    <svg id="scene" viewBox="0 70 360 150" role="img" aria-labelledby="capT">
+      <rect id="ground" x="0" y="0" width="360" height="260" fill="#B9B4A9"/>
+      <g id="road"></g>
+      <g id="back"></g>
+      <g id="others"></g>
+      <g id="me"></g>
+      <g id="extra"></g>
+      <g id="topB"><rect id="topR" x="6" y="76" width="348" height="22" rx="11" fill="#F4F1EA"/><text id="topT" x="180" y="91" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="10" fill="#16181D"></text></g>
+    </svg>
+  </div>
+
+  <div class="caption" id="cap" aria-live="polite"><b id="capT"></b><span id="capS"></span></div>
+  <button class="btn btn-light" id="vid" hidden></button>
+  <div class="steps" id="steps"></div>
+  <div class="ctrl"><button class="btn btn-light" id="prev" style="width:auto;padding:0 18px;font-size:20px" aria-label="Étape précédente">‹</button><button class="btn btn-dark" id="play" style="flex:1">⏸ Pause</button><button class="btn btn-primary" id="next" style="width:auto;padding:0 18px">Suivant ›</button></div>
+
+  <div class="card" id="memo"><h2 style="font-size:20px;margin-bottom:6px">À retenir</h2>
+    <div class="key"><span class="n">1</span><div><b>Feux de route</b> (les « pleins phares ») : la nuit, hors de la ville, sur une route sans lampadaires, quand personne n’est devant moi.</div></div>
+    <div class="key"><span class="n">2</span><div><b>Feux de croisement</b> : dès que je croise ou que je suis quelqu’un, en ville, et de jour quand on voit mal (pluie, neige, brouillard).</div></div>
+    <div class="key"><span class="n">3</span><div><b>Quelqu’un arrive en face</b> : je repasse en croisement tôt. S’il m’éblouit, je regarde le bord droit de la route et je ralentis.</div></div>
+    <div class="key"><span class="n">4</span><div><b>Brouillard avant</b> : brouillard ou neige, ou forte pluie. <b>Brouillard arrière</b> : seulement brouillard ou neige, jamais sous la pluie (il éblouit celui qui me suit).</div></div>
+    <div class="key"><span class="n">5</span><div><b>Pluie</b> : je ralentis (130 devient 110, 110 devient 100, 90 devient 80) et je laisse plus de distance.</div></div>
+    <div class="key"><span class="n">6</span><div><b>Brouillard épais</b> (moins de 50 m de visibilité) : 50 km/h partout, et jamais les feux de route : ils font un mur blanc.</div></div>
+  </div>
+
+  <div class="card" id="erreurs"><h2 style="font-size:20px;margin-bottom:6px">Les erreurs courantes</h2>
+    <ul class="clean">
+      <li><span class="tag">Éblouir</span>Garder les feux de route en croisant ou en suivant quelqu’un.</li>
+      <li><span class="tag">Oubli</span>Rouler la nuit, ou sous la pluie, sans feux de croisement.</li>
+      <li><span class="tag">Ville</span>Mettre les feux de route en ville éclairée.</li>
+      <li><span class="tag">Brouillard arrière</span>L’allumer sous la pluie ou l’oublier une fois le brouillard parti.</li>
+      <li><span class="tag">Brouillard</span>Mettre les feux de route dans le brouillard.</li>
+      <li><span class="tag">Vitesse</span>Rouler comme par beau temps sous la pluie ou dans le brouillard.</li>
+    </ul>
+  </div>
+
+  <p class="footer">Fiche de révision. Elle complète les explications de ton enseignant.<br>Règles : service-public.fr (vitesses), fiches « feux » des éditeurs de code. Tous les dessins sont faits pour Jour J.</p>
+</main>
+<div class="vmodal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vt" id="vT"></div>
+  <div class="vbox" id="vBox"></div>
+  <div class="vs"><span id="vSrc"></span> La vidéo s’arrête toute seule à la fin du passage.<br><a id="vYT" href="#" target="_blank" rel="noopener">La vidéo ne s’affiche pas ? Ouvrir dans YouTube</a></div>
+  <button class="btn btn-primary" id="vClose" style="width:auto;padding:0 28px">Fermer</button>
+</div>
+<script src="anim.js"></script>
+<script>
+(function () {
+  'use strict';
+  const A = window.FicheAnim;
+  const { seg, sm, out, lerp, ramp, f1, DEG, W, car, truck, bus, bike, moto, ped, tree, label, tag, ring, cross, check, cone, gapH, gapV, sign, road, track, stopAt, path, smooth, blinkOn } = A;
+  const NIGHT = '#0E1116', NR = '#2A2E35';
+  const nightRoad = (lamps) => `<rect x="0" y="0" width="360" height="260" fill="${NIGHT}"/><rect x="0" y="112" width="360" height="76" fill="${NR}"/><path d="M0 112 H360 M0 188 H360" stroke="#8A8F98" stroke-width="2"/><line x1="0" y1="150" x2="360" y2="150" stroke="#8A8F98" stroke-width="2" stroke-dasharray="12 10"/>` +
+    (lamps ? [40, 140, 240, 340].map((x) => `<circle cx="${x}" cy="196" r="30" fill="#FFE9A8" opacity=".14"/><circle cx="${x}" cy="196" r="3" fill="#FFE9A8"/>`).join('') : [60, 200, 320].map((x) => `<circle cx="${x}" cy="104" r="7" fill="#1E2A1E"/>`).join(''));
+  const ROADS = { nuit: () => nightRoad(false), ville: () => nightRoad(true), jour: () => road.straight() };
+  const beamL = (x, y, dir, long) => { const L = long ? 150 : 70, s = dir; return `<path d="M${x} ${y - 6} L${x + s * L} ${y - (long ? 34 : 12)} L${x + s * L} ${y + (long ? 34 : 14)} L${x} ${y + 6} Z" fill="#FFF3B0" opacity="${long ? .26 : .3}"/>`; };
+  const tail = (x, y, fog) => `<rect x="${x - 18}" y="${y - 7}" width="2" height="4" fill="#FF3B3B"/><rect x="${x - 18}" y="${y + 3}" width="2" height="4" fill="#FF3B3B"/>` + (fog ? `<circle cx="${x - 19}" cy="${y}" r="9" fill="#FF3B3B" opacity=".35"/>` : '');
+  const rain = (op) => { const n = performance.now(); let s = `<g stroke="#C9D6F7" stroke-width="1" opacity="${op || .55}">`; for (let i = 0; i < 46; i++) { const x = (i * 83 + n * .12) % 380 - 10, y = 70 + ((i * 47 + n * .35) % 150); s += `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x - 4)}" y2="${f1(y + 9)}"/>`; } return s + '</g>'; };
+  const fog = (x0) => `<defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#E9ECEF" stop-opacity=".25"/><stop offset="1" stop-color="#E9ECEF" stop-opacity=".95"/></linearGradient></defs><rect x="${x0}" y="70" width="${360 - x0}" height="150" fill="url(#fg)"/>`;
+
+  const STEPS = [
+    { id: 'route', k: '1. Feux de route', road: 'nuit', d: 8000, t: '1. La nuit, sur une route sans lampadaires', s: 'Hors de la ville, sans lampadaires et sans personne devant moi : je mets les feux de route. Ils éclairent loin, je vois les virages, les piétons et les animaux plus tôt.',
+      f(t) { const x = -30 + 40 * t; return { me: { x, y: 169, beam: 'route' }, top: 'Personne devant : feux de route' }; } },
+    { id: 'croiser', k: '2. Je croise', road: 'nuit', d: 10000, t: '2. Quelqu’un arrive en face', s: 'Je vois des phares au loin : je repasse en feux de croisement tout de suite, pour ne pas l’éblouir. Si lui m’éblouit, je regarde le bord droit de la route et je ralentis. Quand il est passé, je remets les feux de route.',
+      f(t) { const x = -30 + 34 * t, ox = 420 - 52 * t; const lo = t > 1.6 && ox > x - 20;
+        return { me: { x, y: 169, beam: lo ? 'croisement' : 'route' }, o: beamL(ox - 17, 131, -1, false) + car(ox, 131, '#8A8F98', 180), top: t < 1.6 ? 'Des phares au loin…' : lo ? 'Je repasse en croisement' : 'Il est passé : feux de route' }; } },
+    { id: 'suivre', k: '3. Je suis quelqu’un', road: 'nuit', d: 9000, t: '3. Je suis une voiture', s: 'Une voiture roule devant moi. Mes feux de route l’éblouiraient dans ses rétros. Je reste en feux de croisement, à bonne distance, tant qu’elle est devant moi.',
+      f(t) { const x = -30 + 30 * t, lx = x + 120; const bad = t < 2;
+        return { me: { x, y: 169, beam: bad ? 'route' : 'croisement' }, o: tail(lx, 169) + car(lx, 169, '#8A8F98') + beamL(lx + 17, 169, 1, false), ex: bad ? cross(lx, 146) : '', top: bad ? 'Feux de route : je l’éblouis !' : 'Je reste en croisement', bad }; } },
+    { id: 'ville', k: '4. En ville', road: 'ville', d: 8000, t: '4. En ville, la nuit', s: 'La rue est éclairée par les lampadaires : feux de croisement. Les feux de route sont pour la campagne sans éclairage. Je fais attention aux piétons sombres et aux vélos sans lumière.',
+      f(t) { const x = -30 + 30 * t; return { me: { x, y: 169, beam: 'croisement' }, o: ped(250, 198, '#3A3F48') + bike(320 - 12 * t, 131, 180, '#3A3F48'), top: 'Rue éclairée : feux de croisement' }; } },
+    { id: 'pluie', k: '5. Pluie', road: 'jour', d: 8500, t: '5. Sous la pluie, de jour', s: 'Il pleut : j’allume les feux de croisement pour être vu, même en plein jour. Je ralentis et je laisse plus de distance. Pas de brouillard arrière sous la pluie : il éblouirait celui qui me suit.',
+      f(t) { const x = -30 + 36 * t, lx = x + 130; return { me: { x, y: 169, beam: 'croisement' }, o: car(lx, 169, '#E5E1D8') + tail(lx, 169), ex: (t > 1.4 ? gapH(x + 17, lx - 17, 158, 'plus de place') : '') + rain(), top: 'Pluie : feux de croisement, je ralentis' }; } },
+    { id: 'brouillard', k: '6. Brouillard', road: 'jour', d: 9000, t: '6. Dans le brouillard', s: 'Feux de croisement et feux de brouillard. Jamais les feux de route : ils font un mur blanc. Si je vois à moins de 50 mètres : 50 km/h maximum. Le brouillard arrière aide celui qui me suit à me voir ; je l’éteins quand le brouillard s’en va.',
+      f(t) { const x = -30 + 22 * t; const lx = 150 + 22 * t; const bad = t < 2.4;
+        return { me: { x, y: 169, beam: bad ? 'route' : 'croisement' }, o: car(lx, 169, '#E5E1D8') + tail(lx, 169, true), back: '', ex: fog(bad ? 60 : 110) + tail(x, 169, !bad) + (bad ? '<rect x="40" y="114" width="80" height="72" fill="#fff" opacity=".55"/>' : ''), top: bad ? 'Feux de route : un mur blanc !' : 'Croisement + brouillard, je ralentis', bad }; } }
+  ];
+  A.run(STEPS, ROADS);
+})();
+</script>
+</body>
+</html>
