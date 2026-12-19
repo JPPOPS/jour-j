@@ -380,6 +380,18 @@
   const CLIPS = { chariot: [123, 187, 'Pourquoi changer de vitesse'], animaux: [187, 225, 'Chaque vitesse a son rôle'], quand: [225, 345, 'Quand passer la vitesse suivante'], pmmp: [345, 435, 'Les gestes dans l’ordre'], route: [435, 536, 'Sur la route, de la 1re à la 5e'] };
   const STEPCLIP = { accel1: 'quand', debraye: 'pmmp', passe2: 'pmmp', embraye2: 'pmmp', en2: 'route' };
   const dur = (c) => { const d = c[1] - c[0]; return d < 60 ? d + ' s' : Math.floor(d / 60) + ' min ' + String(d % 60).padStart(2, '0'); };
+  // regroupement : une seule vidéo par sujet, du début à la fin (plus de petits morceaux)
+  (function () {
+    const key = (c) => c[3] || '', span = {}, parts = {};
+    for (const k in CLIPS) { const c = CLIPS[k], v = key(c), s = span[v]; span[v] = s ? [Math.min(s[0], c[0]), Math.max(s[1], c[1])] : [c[0], c[1]]; (parts[v] = parts[v] || new Set()).add(c[0] + '-' + c[1]); }
+    for (const v in parts) if (parts[v].size < 2) delete span[v]; // un seul passage : rien à regrouper
+    const multi = new Set(Object.values(CLIPS).map(key)).size > 1, nm = (v) => 'la vidéo';
+    for (const k in CLIPS) { const v = key(CLIPS[k]); if (span[v]) CLIPS[k] = [span[v][0], span[v][1], multi ? 'En entier : ' + nm(v) : 'La vidéo en entier', CLIPS[k][3]]; }
+    const seen = new Set();
+    document.querySelectorAll('[data-clip]').forEach((b) => { const c = CLIPS[b.dataset.clip]; if (!c) return; const v = key(c); if (!span[v]) return;
+      if (seen.has(v)) { b.remove(); return; } seen.add(v); b.style.gridColumn = '1 / -1';
+      b.textContent = multi ? '▶ En entier : ' + nm(v) : '▶ Voir la vidéo en entier'; b.textContent += ' · ' + dur(c); });
+  })();
   let vidPaused = false;
   function openClip(key) {
     const c = CLIPS[key]; if (!c) return;
