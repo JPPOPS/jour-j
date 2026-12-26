@@ -47,6 +47,7 @@
   .vmodal .vs{color:#C9CCD1;font-size:13px;text-align:center;line-height:1.4}
   .vmodal .vs a{color:#C9D6F7}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -55,7 +56,7 @@
 
   <p style="margin:0;font-size:18px;line-height:1.5">Le moteur fait tourner les roues. Mais il passe par 2 étapes : l’<b>embrayage</b> et la <b>boîte de vitesses</b>. C’est la <b>chaîne cinématique</b>. L’animation est en <b>4 parties</b> : fais-les dans l’ordre.</p>
 
-  <div class="card" id="voiture"><h2 style="font-size:20px;margin-bottom:8px">Où sont les pièces dans la voiture ?</h2>
+  <div class="card dessin" id="voiture"><h2 style="font-size:20px;margin-bottom:8px">Où sont les pièces dans la voiture ?</h2>
     <svg viewBox="0 0 360 214" role="img" aria-label="Voiture vue de côté, avant à gauche : le moteur à l’avant, puis l’embrayage, la boîte de vitesses reliée au levier, et l’arbre de transmission qui fait tourner la roue avant">
       <rect y="176" width="360" height="4" rx="2" fill="#C9C2B3"/>
       <path d="M14 146 Q10 116 30 106 L92 92 Q120 58 152 46 L252 42 Q292 44 320 88 L340 102 Q350 124 346 146 Z" fill="#EEF1F6" stroke="#B9BFC8" stroke-width="2"/>
@@ -83,6 +84,7 @@
       <text x="182" y="205" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="12" fill="#7C3AED">arbre de transmission</text>
       <text x="350" y="26" text-anchor="end" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="#5A5F6B">avant de la voiture à gauche</text>
     </svg>
+    <div class="noms"><span><i style="background:#E8590C">1</i>Moteur</span><span><i style="background:#5B8DEF">2</i>Embrayage</span><span><i style="background:#3E8E3A">3</i>Boîte</span><span><i style="background:#7C3AED">4</i>Transmission</span><span><i style="background:#16181D">5</i>Roues avant</span></div>
     <div class="key"><span class="n" style="background:#E8590C">1</span><div><b>Le moteur</b>, à l’avant, sous le capot.</div></div>
     <div class="key"><span class="n" style="background:#5B8DEF">2</span><div><b>L’embrayage</b>, collé au moteur. On le commande avec la pédale de gauche.</div></div>
     <div class="key"><span class="n" style="background:#3E8E3A">3</span><div><b>La boîte de vitesses</b>, reliée au levier.</div></div>
@@ -135,7 +137,6 @@
       <g id="uC" transform="translate(58 326)"></g>
       <g id="grpF"><g class="lbl" font-size="12" fill="#F4F1EA" text-anchor="middle"><text x="180" y="224">Frein</text><text x="180" y="238" font-weight="400" opacity=".8">pied droit</text></g><g id="uF" transform="translate(176 326)"></g></g>
       <g id="uA" transform="translate(294 326)"></g>
-      <text x="8" y="346" text-anchor="start" class="lbl" font-size="11" fill="#FFD43B">jaune : point de patinage</text>
       <line x1="12" y1="356" x2="348" y2="356" stroke="#3E424B" stroke-width="2"/>
       <!-- compte-tours -->
       <g transform="translate(130 432) scale(.82)">
@@ -225,7 +226,7 @@
     <p class="small muted" style="margin:8px 0 0">Vitesse déjà bonne ? Un appui très léger sur le frein pour les feux stop, puis je rétrograde : le frein moteur ralentit. En cas de danger : pédale de frein, fort ! Le détail des gestes : fiche <a href="retro.html">Descendre les vitesses</a>.</p>
   </div>
 
-  <div class="card" id="pieds"><h2 style="font-size:20px;margin-bottom:8px">Les pieds sur les pédales</h2>
+  <div class="card dessin" id="pieds"><h2 style="font-size:20px;margin-bottom:8px">Les pieds sur les pédales</h2>
     <svg viewBox="0 0 320 200" role="img" aria-label="Trois pédales : embrayage à gauche pour le pied gauche, frein au milieu et accélérateur à droite pour le pied droit, qui pivote sur le talon">
       <rect x="20" y="14" width="280" height="30" rx="8" fill="#D6D0C4"/>
       <g fill="#3E424B"><rect x="64" y="44" width="6" height="40"/><rect x="157" y="44" width="6" height="40"/><rect x="250" y="44" width="6" height="30"/></g>
@@ -244,14 +245,14 @@
     </ul>
   </div>
 
-  <div class="card" id="boite"><h2 style="font-size:20px;margin-bottom:8px">La grille de la boîte</h2>
+  <div class="card dessin" id="boite"><h2 style="font-size:20px;margin-bottom:8px">La grille de la boîte</h2>
     <svg viewBox="0 0 320 190" role="img" aria-label="Grille en H : marche arrière, 1 et 3 et 5 en haut, 2 et 4 en bas, point mort au milieu">
       <g stroke="#3E8E3A" stroke-width="14" stroke-linecap="round" fill="none">
         <path d="M100 40 V150 M170 40 V150 M240 40 V150 M100 95 H240"/>
       </g>
       <path d="M40 40 V95 H100" stroke="#B9B4A9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       <g class="lbl" font-size="18" fill="#16181D" text-anchor="middle"><text x="40" y="26">R</text><text x="100" y="26">1</text><text x="170" y="26">3</text><text x="240" y="26">5</text><text x="100" y="178">2</text><text x="170" y="178">4</text><text x="240" y="178">6</text></g>
-      <circle cx="170" cy="95" r="12" fill="#16181D"/><text x="200" y="89" class="lbl" font-size="12" fill="#5A5F6B">point mort</text>
+      <circle cx="170" cy="95" r="12" fill="#16181D"/><text x="205" y="80" text-anchor="middle" class="lbl" font-size="11" fill="#5A5F6B">point mort</text>
     </svg>
     <ul class="clean" style="margin-top:8px">
       <li>La <b>marche arrière (R)</b> n’est pas au même endroit dans toutes les voitures. Regarde le dessin sur le levier.</li>

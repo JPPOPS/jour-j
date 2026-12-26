@@ -34,6 +34,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -114,7 +115,7 @@
     { id: 'ville', k: '4. En ville', road: 'ville', d: 8000, t: '4. En ville, la nuit', s: 'La rue est éclairée par les lampadaires : feux de croisement. Les feux de route sont pour la campagne sans éclairage. Je fais attention aux piétons sombres et aux vélos sans lumière.',
       f(t) { const x = -30 + 30 * t; return { me: { x, y: 169, beam: 'croisement' }, o: ped(250, 198, '#3A3F48') + bike(320 - 12 * t, 131, 180, '#3A3F48'), top: 'Rue éclairée : feux de croisement' }; } },
     { id: 'pluie', k: '5. Pluie', road: 'jour', d: 8500, t: '5. Sous la pluie, de jour', s: 'Il pleut : j’allume les feux de croisement pour être vu, même en plein jour. Je ralentis et je laisse plus de distance. Pas de brouillard arrière sous la pluie : il éblouirait celui qui me suit.',
-      f(t) { const x = -30 + 36 * t, lx = x + 130; return { me: { x, y: 169, beam: 'croisement' }, o: car(lx, 169, '#E5E1D8') + tail(lx, 169), ex: (t > 1.4 ? gapH(x + 17, lx - 17, 158, 'plus de place') : '') + rain(), top: 'Pluie : feux de croisement, je ralentis' }; } },
+      f(t) { const x = -30 + 36 * t, lx = x + 130; return { me: { x, y: 169, beam: 'croisement' }, o: car(lx, 169, '#E5E1D8') + tail(lx, 169), ex: (t > 1.4 ? gapH(x + 17, lx - 17, 158, '') : '') + rain(), top: 'Pluie : feux de croisement, je ralentis' }; } },
     { id: 'brouillard', k: '6. Brouillard', road: 'jour', d: 9000, t: '6. Dans le brouillard', s: 'Feux de croisement et feux de brouillard. Jamais les feux de route : ils font un mur blanc. Si je vois à moins de 50 mètres : 50 km/h maximum. Le brouillard arrière aide celui qui me suit à me voir ; je l’éteins quand le brouillard s’en va.',
       f(t) { const x = -30 + 22 * t; const lx = 150 + 22 * t; const bad = t < 2.4;
         return { me: { x, y: 169, beam: bad ? 'route' : 'croisement' }, o: car(lx, 169, '#E5E1D8') + tail(lx, 169, true), back: '', ex: fog(bad ? 60 : 110) + tail(x, 169, !bad) + (bad ? '<rect x="40" y="114" width="80" height="72" fill="#fff" opacity=".55"/>' : ''), top: bad ? 'Feux de route : un mur blanc !' : 'Croisement + brouillard, je ralentis', bad }; } }

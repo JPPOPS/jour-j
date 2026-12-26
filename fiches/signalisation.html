@@ -34,6 +34,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -156,9 +157,9 @@
         return { me: { x, y, brake: T1.brk(t) }, eye, back: preStop(70, 200) + stopSign(284, 200), ex: t > .6 && t < 2.6 ? ring(70, 201, 15) : '', top: t < .6 ? 'Je regarde loin devant' : t < 2.6 ? 'Panneau : un stop dans 150 m' : t < 5.2 ? 'Je me prépare : rétro, je ralentis' : t < 8.2 ? 'Je m’arrête à la ligne, je regarde' : 'Personne : je repars' }; } },
     { id: 'formes', k: '2. Les formes', road: 'panel', d: 9000, t: '2. La forme du panneau me dit tout', s: 'Même de loin, je reconnais la forme. Triangle : un danger arrive, je ralentis. Rond : un ordre (interdit ou obligatoire), j’obéis. Carré ou rectangle : une information, je m’en sers.',
       f(t) { const k = Math.min(2, Math.floor(t / 3)); const op = (i) => (i === k ? 1 : .35);
-        let o = `<g opacity="${op(0)}"><path d="M60 112 L86 156 L34 156 Z" fill="#fff" stroke="#E5484D" stroke-width="5" stroke-linejoin="round"/><path d="M54 148 q0 -12 10 -16 l-3 -4 l9 1 l-2 8 l-2 -3 q-6 3 -6 14" fill="#16181D"/>${label(60, 178, 'DANGER', '#16181D', 'middle', 12)}${label(60, 194, 'je ralentis', '#5A5F6B', 'middle', 10)}</g>`;
-        o += `<g opacity="${op(1)}"><circle cx="180" cy="134" r="22" fill="#fff" stroke="#E5484D" stroke-width="5"/>${label(180, 141, '50', '#16181D', 'middle', 18)}${label(180, 178, 'ORDRE', '#16181D', 'middle', 12)}${label(180, 194, 'j’obéis', '#5A5F6B', 'middle', 10)}</g>`;
-        o += `<g opacity="${op(2)}"><rect x="279" y="113" width="42" height="42" rx="4" fill="#1F4FD1"/>${label(300, 143, 'P', '#fff', 'middle', 28)}${label(300, 178, 'INFO', '#16181D', 'middle', 12)}${label(300, 194, 'je m’en sers', '#5A5F6B', 'middle', 10)}</g>`;
+        let o = `<g opacity="${op(0)}"><path d="M60 112 L86 156 L34 156 Z" fill="#fff" stroke="#E5484D" stroke-width="5" stroke-linejoin="round"/><path d="M54 148 q0 -12 10 -16 l-3 -4 l9 1 l-2 8 l-2 -3 q-6 3 -6 14" fill="#16181D"/>${label(60, 178, 'DANGER', '#16181D', 'middle', 12)}</g>`;
+        o += `<g opacity="${op(1)}"><circle cx="180" cy="134" r="22" fill="#fff" stroke="#E5484D" stroke-width="5"/>${label(180, 141, '50', '#16181D', 'middle', 18)}${label(180, 178, 'ORDRE', '#16181D', 'middle', 12)}</g>`;
+        o += `<g opacity="${op(2)}"><rect x="279" y="113" width="42" height="42" rx="4" fill="#1F4FD1"/>${label(300, 143, 'P', '#fff', 'middle', 28)}${label(300, 178, 'INFO', '#16181D', 'middle', 12)}</g>`;
         return { me: { x: -80, y: 0 }, o, top: ['Triangle : danger, je ralentis', 'Rond : un ordre, j’obéis', 'Carré : une info, je m’en sers'][k] }; } },
     { id: 'ballon', k: '3. Un ballon', road: 'city', d: 11000, t: '3. Un ballon : un enfant va suivre', s: 'Un ballon sort d’entre deux voitures garées. Je ne vois pas encore l’enfant, mais il va courir derrière, sans regarder. Je freine tout de suite et je m’arrête. J’attends qu’il soit passé.',
       f(t) { const x = T3.x(t); let o = car(110, 197, '#8A8F98') + car(160, 197, '#E5E1D8') + car(250, 197, '#6F7480') + car(300, 197, '#E5484D');

@@ -34,6 +34,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -111,7 +112,7 @@
     { id: 'avant', k: '2. Est-ce que je peux ?', road: 'route', d: 10000, t: '2. Avant de dépasser : je vérifie tout', s: 'Un tracteur roule lentement. Je reste à bonne distance derrière lui, ça me laisse voir devant. Je vérifie : je vois loin, la ligne est discontinue, personne n’arrive en face, et il y a de la place pour me rabattre après.',
       f(t) { const tx = 120 + 22 * t, mx = tx - 80; const k = Math.min(4, Math.floor(seg(t, 1.5, 9) * 5));
         const eye = cone(mx + 10, 169, -.05, 230, .14, .12);
-        return { me: { x: mx, y: 169 }, o: tractor(tx, 169), eye, ex: list(['je vois loin', 'ligne discontinue', 'personne en face', 'place pour me rabattre'], k), top: k < 4 ? 'Je reste à distance et je vérifie' : 'Tout est bon : je peux dépasser' }; } },
+        return { me: { x: mx, y: 169 }, o: tractor(tx, 169), eye, ex: k >= 4 ? check(mx, 196) : '', top: k < 4 ? 'Je reste à distance et je vérifie' : 'Tout est bon : je peux dépasser' }; } },
     { id: 'depasser', k: '3. Dépasser', road: 'route', d: 12500, t: '3. Je dépasse franchement', s: 'Rétro, clignotant à gauche, angle mort. Je déboîte tôt, encore loin derrière. J’accélère et je passe en laissant de la place sur le côté. Je me rabats quand je vois le tracteur dans mon rétro intérieur, avec le clignotant à droite.',
       f(t) { const tx = 100 + 22 * t; let mx, y;
         const pass = seg(t, 1.6, 8.6); mx = tx - 80 + 200 * (pass * pass * (3 - 2 * pass)) + (t > 8.6 ? 30 * (t - 8.6) : 0);
@@ -124,7 +125,7 @@
         return { me: { x: mx, y: 169 }, o: tractor(tx, 169), back: sign.endNoPass(232, 200) + sign.noPass(30, 200), ex: t < 6 ? cross(mx + 12, 140) : '', top: tx < 230 ? 'Ligne continue : je reste derrière' : 'Fin de l’interdiction : je vérifie' }; } },
     { id: 'etre-double', k: '5. On me double', road: 'route', d: 10000, t: '5. Quelqu’un me double', s: 'Une voiture me double. Je reste bien à droite, je n’accélère pas. Si elle a du mal à finir, je lève le pied pour qu’elle puisse se rabattre devant moi.',
       f(t) { const mx = -30 + 34 * t; const ox = mx - 70 + 150 * sm(seg(t, 1.5, 7.5)) + 34 * 0, oy = 169 - 38 * sm(seg(t, 1.2, 2.5)) + 38 * sm(seg(t, 6.6, 7.8));
-        return { me: { x: mx, y: 169 }, o: car(ox + (t > 7.5 ? 25 * (t - 7.5) : 0), oy, '#E5484D', 0, t > .8 && t < 2.5 ? '<rect x="14" y="-9" width="3" height="3" fill="#FFA41B"/>' : ''), ex: t > 2.5 && t < 7 ? tag(mx, 196, 'je n’accélère pas') : '', top: t < 2.5 ? 'Une voiture va me doubler' : t < 7 ? 'Je reste à droite, je n’accélère pas' : 'Elle se rabat devant moi' }; } }
+        return { me: { x: mx, y: 169 }, o: car(ox + (t > 7.5 ? 25 * (t - 7.5) : 0), oy, '#E5484D', 0, t > .8 && t < 2.5 ? '<rect x="14" y="-9" width="3" height="3" fill="#FFA41B"/>' : ''), ex: '', top: t < 2.5 ? 'Une voiture va me doubler' : t < 7 ? 'Je reste à droite, je n’accélère pas' : 'Elle se rabat devant moi' }; } }
   ];
   A.run(STEPS, ROADS);
 })();

@@ -34,6 +34,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -130,7 +131,7 @@
     { id: 'attendre', k: '2. Ceux d’en face', road: 'deux', d: 13000, t: '2. J’attends, roues droites', s: 'Deux voitures arrivent en face : elles passent avant moi. Je m’arrête avant de tourner, les roues bien droites. Si quelqu’un me tape par derrière, je ne suis pas poussé devant elles. Quand c’est libre, je tourne.',
       f(t) { const s = R2.x(t), m = me(P, s, { blink: s < P.L - 60 ? 'L' : '', brake: R2.brk(t) });
         const o = car(-40 + 80 * (t - .8), 145, '#E5E1D8') + car(-120 + 80 * (t - .8), 145, '#8A8F98');
-        const ex = t > 3 && t < 6.4 ? tag(m.x, 104, 'roues droites') : '';
+        const ex = '';
         return { me: m, o, ex, top: t < 2.6 ? 'Des voitures en face : je m’arrête' : t < 6.4 ? 'J’attends, roues bien droites' : 'C’est libre : je tourne' }; } },
     { id: 'pietons', k: '3. Les piétons', road: 'pietons', d: 13000, t: '3. Les piétons de la rue où je vais', s: 'En tournant, je regarde là où je vais. Un piéton traverse la rue où j’entre : il passe avant moi. Je m’arrête avant le passage piéton et j’attends qu’il soit bien passé.',
       f(t) { const s = R3.x(t), m = me(P, s, { blink: s < sStop3 - 10 ? 'L' : '', brake: R3.brk(t) });

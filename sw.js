@@ -1,8 +1,8 @@
 // Cache hors-ligne. Change VERSION à chaque mise à jour pour que les téléphones récupèrent les nouveaux fichiers.
-const VERSION = 'jourj-v49';
+const VERSION = 'jourj-v50';
 const FILES = [
   './', 'index.html', 'app.css', 'app.js', 'data/questions.json', 'manifest.webmanifest',
-  'mentions-legales.html', 'fiches/', 'fiches/index.html', 'fiches/fiches.css', 'fiches/fiches.js', 'fiches/vif.html', 'fiches/chaine.html', 'fiches/volant.html', 'fiches/vitesses.html', 'fiches/retro.html', 'fiches/giratoire.html', 'fiches/installation.html', 'fiches/tourner-droite.html', 'fiches/freinage.html', 'fiches/intersections.html', 'fiches/manoeuvres.html', 'fiches/marche-arriere.html', 'fiches/distances.html', 'fiches/placement.html', 'fiches/allure.html', 'fiches/signalisation.html', 'fiches/anim.js', 'fiches/tourner-gauche.html', 'fiches/croiser-depasser.html', 'fiches/usagers.html', 'fiches/voie-rapide.html', 'fiches/feux.html', 'fiches/itineraire.html', 'fiches/eco.html', 'fiches/situations.html', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+  'mentions-legales.html', 'fiches/', 'fiches/index.html', 'fiches/fiches.css', 'fiches/epure.css', 'fiches/geste.css', 'fiches/geste.js', 'fiches/fiches.js', 'fiches/vif.html', 'fiches/chaine.html', 'fiches/volant.html', 'fiches/vitesses.html', 'fiches/retro.html', 'fiches/giratoire.html', 'fiches/installation.html', 'fiches/tourner-droite.html', 'fiches/freinage.html', 'fiches/intersections.html', 'fiches/manoeuvres.html', 'fiches/marche-arriere.html', 'fiches/distances.html', 'fiches/placement.html', 'fiches/allure.html', 'fiches/signalisation.html', 'fiches/anim.js', 'fiches/tourner-gauche.html', 'fiches/croiser-depasser.html', 'fiches/usagers.html', 'fiches/voie-rapide.html', 'fiches/feux.html', 'fiches/itineraire.html', 'fiches/eco.html', 'fiches/situations.html', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (e) => {

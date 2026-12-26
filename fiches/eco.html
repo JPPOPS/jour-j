@@ -34,6 +34,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -111,14 +112,14 @@
     { id: 'anticiper', k: '1. Anticiper', road: 'simple', d: 13000, t: '1. J’anticipe le feu rouge', s: 'Mauvais (en rouge) : je garde ma vitesse jusqu’au feu, puis je freine fort. Bien : je vois le feu rouge de loin et je lève le pied tôt. La voiture ralentit toute seule, sans consommer, et le feu passe au vert avant que je m’arrête.',
       f(t) { const bad = t < 6.2, tt = bad ? t : t - 6.6; if (tt < 0) return { top: '' };
         const R = bad ? RB : RG, x = R.x(tt), green = !bad && tt > 4.6, st = green ? 'v' : 'r';
-        const ex = !bad && tt > .8 && tt < 4.6 ? tag(x, 140, 'pied levé : presque 0 carburant') : bad && tt > 3.4 ? tag(x, 140, 'freinage fort') : '';
+        const ex = '';
         return { me: { x, y: 169, brake: bad ? tt > 3.4 && R.v(tt) > 1 : false }, v: R.v(tt), lim: 50, back: sign.feu(feuX - 6, 203, st) + `<line x1="${feuX}" y1="151" x2="${feuX}" y2="188" stroke="${W}" stroke-width="3"/>`, ex, top: bad ? (tt < 3.4 ? 'Je garde ma vitesse vers le feu rouge…' : 'Je freine fort au dernier moment') : tt < 4.6 ? 'Je lève le pied tôt' : 'Vert ! Je n’ai pas eu besoin de m’arrêter', bad }; } },
     { id: 'rapports', k: '2. Les vitesses', road: 'simple', d: 9500, t: '2. Je monte les vitesses tôt', s: 'Je passe la vitesse suivante quand le moteur arrive vers 2 000 à 2 500 tours (zone verte), sans attendre qu’il hurle. Le moteur tourne doucement : il consomme moins et fait moins de bruit.',
       f(t) { const x = -30 + 18 * t + 2.4 * t * t; return { me: { x, y: 169 }, v: Math.min(80, 8 + 9 * t), lim: 80, ex: dial(rpmAt(t), gearAt(t)), top: 'Je change vers 2 000 à 2 500 tours' }; } },
     { id: 'limiteur', k: '3. Limiteur', road: 'simple', d: 8000, t: '3. Le limiteur', s: 'En ville, je règle le limiteur sur 50. Même si j’appuie un peu trop, la voiture ne dépasse pas 50. C’est moi qui accélère et qui freine : il m’évite juste de dépasser sans le voir.',
-      f(t) { const v = Math.min(50, 20 + 18 * t), x = -30 + 0.9 * (20 * t + 9 * t * t > 50 * t ? 50 * t - 10 : 20 * t + 9 * t * t); return { me: { x: Math.min(x, 420), y: 169 }, v, lim: 50, ex: tag(180, 140, 'limiteur réglé sur 50') + (t > 2 ? tag(180, 204, 'j’appuie… il reste à 50') : ''), top: 'Limiteur : jamais plus de 50' }; } },
+      f(t) { const v = Math.min(50, 20 + 18 * t), x = -30 + 0.9 * (20 * t + 9 * t * t > 50 * t ? 50 * t - 10 : 20 * t + 9 * t * t); return { me: { x: Math.min(x, 420), y: 169 }, v, lim: 50, ex: tag(180, 140, 'limiteur : 50'), top: 'Limiteur : jamais plus de 50' }; } },
     { id: 'regulateur', k: '4. Régulateur', road: 'simple', d: 8000, t: '4. Le régulateur', s: 'Sur une route dégagée, le régulateur garde 80 tout seul. Mon pied se repose, mais reste prêt au-dessus du frein. Dès que je freine, il se coupe. Pas en ville, pas dans les bouchons, pas sous une forte pluie.',
-      f(t) { const x = -30 + 36 * t; return { me: { x, y: 169, brake: t > 5.8 && t < 6.6 }, v: t < 5.8 ? 80 : Math.max(65, 80 - 20 * (t - 5.8)), lim: 80, o: t > 4 ? car(x + 120 - 30 * (t - 4), 169, '#E5E1D8') : car(x + 120, 169, '#E5E1D8'), ex: t < 5.8 ? tag(180, 140, 'régulateur : 80') : tag(180, 140, 'je freine : il se coupe'), top: t < 5.8 ? 'Le régulateur garde 80, je reste attentif' : 'Ralentissement : je freine' }; } },
+      f(t) { const x = -30 + 36 * t; return { me: { x, y: 169, brake: t > 5.8 && t < 6.6 }, v: t < 5.8 ? 80 : Math.max(65, 80 - 20 * (t - 5.8)), lim: 80, o: t > 4 ? car(x + 120 - 30 * (t - 4), 169, '#E5E1D8') : car(x + 120, 169, '#E5E1D8'), ex: t < 5.8 ? tag(180, 140, 'régulateur : 80') : '', top: t < 5.8 ? 'Le régulateur garde 80, je reste attentif' : 'Ralentissement : je freine' }; } },
     { id: 'avant', k: '5. Avant de partir', road: 'panel', d: 10000, t: '5. Avant de partir', s: 'Des pneus pas assez gonflés font consommer plus et freinent moins bien. Je vide le coffre de ce qui ne sert pas, j’utilise la clim avec modération, et je prépare mon trajet pour ne pas tourner en rond.',
       f(t) { const k = Math.min(3, Math.floor(t / 2.5)); const items = ['Pneus bien gonflés', 'Coffre vidé', 'Clim avec modération', 'Trajet préparé'];
         return { o: items.map((it, i) => (i <= k ? check(70, 124 + i * 24) : '') + label(86, 128 + i * 24, it, i <= k ? '#16181D' : '#8A8F98', '', 12)).join(''), top: items[k] }; } }

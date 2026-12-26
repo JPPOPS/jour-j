@@ -1,0 +1,20 @@
+/* Fiches épurées (26/12) : on ne montre que le geste ou la situation, l'enseignant explique à l'oral.
+   Les textes restent dans le code des fiches : retirer ce fichier d'une fiche les fait réapparaître. */
+main > p, .caption, .legend2, .footer, #chapI, #nextChap, main > .row .small { display: none !important; }
+main { gap: 14px !important; }
+
+/* phrases dans le dessin */
+#topB, #flowT, #badge:not(:has(#limT)), #mtag, #t_badge, #t_mtag, g:has(> #badgeT), g:has(> #t_badgeT) { display: none; }
+
+/* sans phrase : cadre rouge = à ne pas faire, cadre vert = bien réglé */
+.stage::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 5px solid transparent; pointer-events: none; }
+.stage.bad::after, .stage:has(#topB:not([opacity="0"]) > #topR[fill="#FCE1E1"])::after { border-color: #E5484D; }
+.stage:has(#topB:not([opacity="0"]) > #topR[fill="#DDF1E1"])::after { border-color: #3E8E3A; }
+
+/* sous l'animation : seulement les schémas (.dessin) et la vidéo en entier */
+main > .card { display: none; order: 2; }
+main > .card.dessin, main > .card:has([data-clip]) { display: block; }
+main > .card.dessin > :not(h2):not(svg):not(.noms), main > .card:has([data-clip]) > :not(h2):not([data-clip]) { display: none; }
+#vid { order: 1; }
+.noms { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-weight: 700; font-size: 15px; }
+.noms i { font-style: normal; display: inline-flex; width: 22px; height: 22px; border-radius: 11px; color: #fff; align-items: center; justify-content: center; font-size: 13px; margin-right: 5px; }
