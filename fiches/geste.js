@@ -5,6 +5,7 @@ window.FicheGeste = function (GESTES) {
   const $ = (id) => document.getElementById(id);
   if (new URLSearchParams(location.search).has('o')) $('backlink').addEventListener('click', (e) => { if (history.length > 1) { e.preventDefault(); history.back(); } });
   let cur = -1, lecteur = null, tour = 0;
+  // lecteur = { p, v, g, pret } : gardé d'un geste à l'autre quand c'est la même vidéo, sinon YouTube remet ses publicités à chaque bouton.
   // Boucle sur [t, f] : YouTube ne sait pas répéter un passage tout seul, on revient au début avec son API officielle.
   let api = null;
   const chargerApi = () => api || (api = new Promise((ok, ko) => {
@@ -12,34 +13,45 @@ window.FicheGeste = function (GESTES) {
     window.onYouTubeIframeAPIReady = ok;
     const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { api = null; s.remove(); ko(); }; document.head.appendChild(s);
   }));
-  function arreter() { clearInterval(tour); tour = 0; lecteur = null; }
+  function vider() { clearInterval(tour); tour = 0; lecteur = null; $('video').innerHTML = ''; }
   function boucler(g) {
-    const cadre = $('video').querySelector('iframe');
+    const cadre = $('video').querySelector('iframe'), l = lecteur = { p: null, v: g.v, g, pret: false };
     chargerApi().then(() => {
-      if (!cadre.isConnected) return; // autre geste choisi entre-temps
-      const sansTexte = () => { try { p.setOption('captions', 'track', {}); } catch (e) { /* pas de sous-titres chargés */ } };
-      const p = lecteur = new YT.Player(cadre, { events: {
+      if (lecteur !== l) return; // autre vidéo choisie entre-temps
+      const sansTexte = () => { try { l.p.setOption('captions', 'track', {}); } catch (e) { /* pas de sous-titres chargés */ } };
+      l.p = new YT.Player(cadre, { events: {
         onReady: () => {
-          if (lecteur !== p) return;
-          tour = setInterval(() => { const s = p.getCurrentTime(); if (s >= g.f) p.seekTo(g.t, true); }, 100);
+          if (lecteur !== l) return;
+          l.pret = true; if (l.g !== g) placer(l.g);
+          tour = setInterval(() => { if (l.p.getCurrentTime() >= l.g.f && !cadre.hidden) l.p.seekTo(l.g.t, true); }, 100);
         },
-        onApiChange: () => { if (lecteur === p) sansTexte(); }, // YouTube vient de charger les sous-titres
-        onStateChange: (e) => { if (lecteur !== p) return; if (e.data === 1) sansTexte(); if (e.data === 0) { p.seekTo(g.t, true); p.playVideo(); } }
+        onApiChange: () => { if (lecteur === l) sansTexte(); }, // YouTube vient de charger les sous-titres
+        onStateChange: (e) => { if (lecteur !== l) return; if (e.data === 0) return placer(l.g);
+          if (e.data !== 1) return;
+          sansTexte(); const s = l.p.getCurrentTime();
+          if (!cadre.hidden && (s < l.g.t - 1 || s > l.g.f + 1)) placer(l.g); // geste changé pendant la publicité
+        }
       } });
     }).catch(() => {}); // sans l'API : le passage est joué une fois (paramètre end)
   }
+  function placer(g) { lecteur.g = g; if (lecteur.pret) { lecteur.p.seekTo(g.t, true); lecteur.p.playVideo(); } }
   function go(i, lire) { // lire : lancer la vidéo sans repasser par la photo
-    arreter(); cur = i; const g = GESTES[i];
+    cur = i; const g = GESTES[i];
     [...$('steps').children].forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
     $('src').textContent = 'Vidéo : ' + g.src; $('src').href = 'https://www.youtube.com/watch?v=' + g.v;
-    if (!navigator.onLine) { $('video').style.aspectRatio = ''; $('video').innerHTML = '<p>Il faut du réseau pour voir la vidéo.</p>'; return; }
     $('video').style.aspectRatio = '';
+    if (!navigator.onLine) { vider(); $('video').innerHTML = '<p>Il faut du réseau pour voir la vidéo.</p>'; return; }
+    if (!g.f || !lecteur || lecteur.v !== g.v || !lecteur.pret) vider();
+    const cadre = $('video').querySelector('iframe'), photo = $('photo');
+    if (photo) photo.remove();
     if (g.photo && !lire) {
+      if (cadre) { cadre.hidden = true; lecteur.p.pauseVideo(); }
       const [x, y, w, h] = g.photo.vue;
       $('video').style.aspectRatio = w + '/' + h;
-      $('video').innerHTML = `<button id="photo" aria-label="${g.k} : lancer la vidéo"><img src="${g.photo.url}" alt="${g.photo.alt}" style="width:${128000 / w}%;left:${-100 * x / w}%;top:${-100 * y / h}%"><span>▶ Vidéo</span></button>`;
+      $('video').insertAdjacentHTML('beforeend', `<button id="photo" aria-label="${g.k} : lancer la vidéo"><img src="${g.photo.url}" alt="${g.photo.alt}" style="width:${128000 / w}%;left:${-100 * x / w}%;top:${-100 * y / h}%"><span>▶ Vidéo</span></button>`);
       $('photo').addEventListener('click', () => go(i, true)); return;
     }
+    if (cadre) { cadre.hidden = false; placer(g); return; }
     $('video').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${g.v}?${g.f ? `start=${Math.floor(g.t)}&end=${Math.ceil(g.f) + 1}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&controls=0&` : `loop=1&playlist=${g.v}&`}autoplay=1&mute=1&rel=0&playsinline=1&iv_load_policy=3" title="${g.k}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     if (g.f) boucler(g);
   }
