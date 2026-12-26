@@ -17,12 +17,14 @@ window.FicheGeste = function (GESTES) {
     const cadre = $('video').querySelector('iframe');
     chargerApi().then(() => {
       if (!cadre.isConnected) return; // autre geste choisi entre-temps
+      const sansTexte = () => { try { p.setOption('captions', 'track', {}); } catch (e) { /* pas de sous-titres chargés */ } };
       const p = lecteur = new YT.Player(cadre, { events: {
         onReady: () => {
           if (lecteur !== p) return;
-          tour = setInterval(() => { const s = p.getCurrentTime(); if (s >= g.f || s < g.t - 1) p.seekTo(g.t, true); }, 100);
+          tour = setInterval(() => { const s = p.getCurrentTime(); if (s >= g.f) p.seekTo(g.t, true); }, 100);
         },
-        onStateChange: (e) => { if (lecteur === p && e.data === 0) { p.seekTo(g.t, true); p.playVideo(); } }
+        onApiChange: () => { if (lecteur === p) sansTexte(); }, // YouTube vient de charger les sous-titres
+        onStateChange: (e) => { if (lecteur !== p) return; if (e.data === 1) sansTexte(); if (e.data === 0) { p.seekTo(g.t, true); p.playVideo(); } }
       } });
     }).catch(() => {}); // sans l'API : le passage est joué une fois (paramètre end)
   }
