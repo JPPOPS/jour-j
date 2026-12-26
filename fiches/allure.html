@@ -34,6 +34,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -198,7 +199,7 @@
         return { me: { x, y: 169 }, v: 80, lim: 80, o: car(x - 110, 169, '#E5484D') + car(x - 220, 169, '#E5E1D8'), ex: tt > .8 ? gapH(x - 93, x - 17, 157, '') : '', top: 'Je vois loin, rien ne gêne : je roule à 80' }; } },
     { id: 'pluie', k: '7. Pluie', road: 'divided', d: 8500, t: '7. Pluie et brouillard', s: 'Quand il pleut, les limites baissent : 130 devient 110, 110 devient 100, 90 devient 80. Je laisse aussi plus de place devant, car il faut plus de distance pour s’arrêter. Brouillard épais (je vois à moins de 50 m) : 50 km/h partout.',
       wet: true, f(t) { const x = -30 + 38 * t;
-        const ex = (t > 1.5 ? gapH(x + 17, x + 113, 160, 'plus de place') : '') + `<g>${limitSign(70, 202, '110')}${label(84, 205, 'sous la pluie : 100', '#16181D', '', 8.5)}</g>`;
+        const ex = (t > 1.5 ? gapH(x + 17, x + 113, 160, '') : '') + `<g>${limitSign(70, 202, '110')}</g>`;
         return { me: { x, y: 171 }, v: 100, lim: 100, o: car(x + 130, 171, '#E5E1D8'), ex, top: t < 3 ? 'Il pleut : 110 devient 100' : 'Je laisse plus de place devant' }; } }
   ];
 

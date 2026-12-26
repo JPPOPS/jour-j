@@ -34,6 +34,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -153,7 +154,7 @@
         if (fD > 100) back += `<rect x="100" y="124" width="${f1(fD - 100)}" height="32" fill="#F2C230" opacity=".25"/>`;
         if (fW > 100) back += `<rect x="100" y="164" width="${f1(fW - 100)}" height="32" fill="#2F9BFF" opacity=".35"/>`;
         back += `<text x="60" y="117" ${FONT} font-size="12" fill="#E5484D">⚠</text>` + label(4, 134, 'Sèche', '#F4F1EA') + label(4, 174, 'Mouillée', '#F4F1EA');
-        let ex = t > 6.5 ? label(Math.max(fD + 4, 0), 144, 'stop') + label(fW + 4, 184, '2 fois plus loin') : '';
+        let ex = t > 6.5 ? label(Math.max(fD + 4, 0), 144, 'stop') + label(fW + 4, 184, 'stop') : '';
         return { me: { x: fW - 28, y: 180, brake: t > 3.9 && fW < 219.5 }, o: car(fD - 28, 140, '#E5484D'), back, top: t < 2.5 ? 'Même vitesse sur les deux routes' : t < 3.9 ? 'Danger ! Le temps de réagir…' : t < 8 ? 'Je freine…' : 'Route mouillée : il faut 2 fois plus de place', ex }; } },
     { id: 'cycliste', k: '5. Cycliste', d: 10500, t: '5. Doubler un cycliste', s: 'Je ralentis derrière lui, je regarde devant, dans les rétros, et je mets le clignotant. Je le double en laissant au moins 1 m en ville et 1,50 m hors de la ville. Je me rabats quand je le vois dans mon rétro intérieur.',
       f(t) { const cyc = 60 + 8 * t; let x;
@@ -186,7 +187,6 @@
       <rect x="40" y="157" width="7" height="3" rx="1" fill="#FF3B3B"/><rect x="89" y="157" width="7" height="3" rx="1" fill="#FF3B3B"/>
       <rect x="40" y="165" width="10" height="7" rx="2" fill="#16181D"/><rect x="86" y="165" width="10" height="7" rx="2" fill="#16181D"/>
       <path d="M18 196 Q68 180 118 196 Z" fill="#1F4FD1"/>
-      ${label(20, 134, 'Ce que je vois', '#F4F1EA')}
       <path d="M104 170 L96 168" stroke="#F2C230" stroke-width="1.6"/></g>`;
   }
 

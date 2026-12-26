@@ -40,6 +40,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .vrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -51,7 +52,7 @@
   <div class="chap" id="chap" role="group" aria-label="Choisir une partie"></div>
   <p id="chapI" style="margin:-6px 0 0;font-size:16px;line-height:1.4;color:var(--ink2)"></p>
 
-  <div class="stage" aria-label="Animation : la route vue de dessus avec la cible du regard, et le volant avec les mains">
+  <div class="stage" aria-label="Animation : le regard sur la route, puis les mains sur le volant">
     <svg id="scene" viewBox="0 0 360 430" role="img" aria-labelledby="capT">
       <defs><marker id="ahG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3E8E3A"/></marker>
         <marker id="ahR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#E5484D"/></marker>
@@ -65,18 +66,9 @@
         <g id="gaze"><line id="gazeL" stroke="#F2C230" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/><g id="tgt"><circle r="11" fill="none" stroke="#F2C230" stroke-width="3"/><circle r="3.5" fill="#F2C230"/><path d="M-17 0 H-12 M12 0 H17 M0 -17 V-12 M0 12 V17" stroke="#F2C230" stroke-width="3"/></g></g>
         <!-- la chaîne du regard -->
         <g id="chainG" opacity="0"></g>
-        <!-- la voiture vue de dessus avec ses roues (tours de volant) -->
-        <g id="wheelsG" opacity="0" transform="translate(180 120)">
-          <rect x="-34" y="-62" width="68" height="124" rx="16" fill="#1F4FD1" stroke="#F4F1EA" stroke-width="2"/>
-          <rect x="-24" y="-40" width="48" height="20" rx="5" fill="#C9D6F7"/>
-          <g id="fwL" transform="translate(-40 -36)"><rect x="-6" y="-14" width="12" height="28" rx="4" fill="#16181D" stroke="#F4F1EA" stroke-width="1.5"/></g>
-          <g id="fwR" transform="translate(40 -36)"><rect x="-6" y="-14" width="12" height="28" rx="4" fill="#16181D" stroke="#F4F1EA" stroke-width="1.5"/></g>
-          <rect x="-46" y="22" width="12" height="28" rx="4" fill="#16181D" stroke="#F4F1EA" stroke-width="1.5"/><rect x="34" y="22" width="12" height="28" rx="4" fill="#16181D" stroke="#F4F1EA" stroke-width="1.5"/>
-        </g>
         <g id="bigX" opacity="0"><circle cx="180" cy="110" r="46" fill="#E5484D"/><path d="M160 90 L200 130 M200 90 L160 130" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>
         <text id="topT" x="180" y="219" text-anchor="middle" class="lbl" font-size="14" fill="#F4F1EA"></text>
       </g>
-      <line x1="0" y1="227" x2="360" y2="227" stroke="#16181D" stroke-width="3"/>
       <!-- bas : le volant vu par le conducteur -->
       <g id="clock" opacity="0" class="lbl" font-size="14" fill="#9AA0A8" text-anchor="middle">
         <text x="180" y="256">12</text><text x="276" y="335">3</text><text x="180" y="418">6</text><text x="84" y="335">9</text>
@@ -89,9 +81,17 @@
         <circle r="28" fill="#2B2F36" stroke="#3E424B" stroke-width="6"/>
         <rect x="-4" y="-80" width="8" height="16" rx="2" fill="#E5484D"/>
       </g>
+      <!-- la voiture vue de dessus avec ses roues (tours de volant) -->
+      <g id="wheelsG" opacity="0" transform="translate(268 254) scale(.4)">
+        <rect x="-34" y="-62" width="68" height="124" rx="16" fill="#1F4FD1" stroke="#F4F1EA" stroke-width="2"/>
+        <rect x="-24" y="-40" width="48" height="20" rx="5" fill="#C9D6F7"/>
+        <g id="fwL" transform="translate(-40 -36)"><rect x="-6" y="-14" width="12" height="28" rx="4" fill="#16181D" stroke="#F4F1EA" stroke-width="1.5"/></g>
+        <g id="fwR" transform="translate(40 -36)"><rect x="-6" y="-14" width="12" height="28" rx="4" fill="#16181D" stroke="#F4F1EA" stroke-width="1.5"/></g>
+        <rect x="-46" y="22" width="12" height="28" rx="4" fill="#16181D" stroke="#F4F1EA" stroke-width="1.5"/><rect x="34" y="22" width="12" height="28" rx="4" fill="#16181D" stroke="#F4F1EA" stroke-width="1.5"/>
+      </g>
       <path id="arrowP" fill="none" stroke-width="6" stroke-linecap="round" opacity="0"/>
       <g id="handL"></g><g id="handR"></g>
-      <text id="tours" x="345" y="420" text-anchor="end" class="lbl" font-size="14" fill="#F4F1EA"></text>
+      <text id="tours" x="284" y="434" text-anchor="end" class="lbl" font-size="12" fill="#F4F1EA"></text>
       <g><rect x="12" y="12" width="196" height="30" rx="15" fill="#F4F1EA"/><text id="badgeT" x="110" y="32" text-anchor="middle" class="lbl" font-size="14" fill="#16181D"></text></g>
     </svg>
   </div>
@@ -203,14 +203,23 @@
   // ---------- mains ----------
   const W = { x: 180, y: 330, r: 72 };
   const rim = (a, r) => [W.x + Math.sin(a * Math.PI / 180) * (r || W.r), W.y - Math.cos(a * Math.PI / 180) * (r || W.r)];
+  // coudes hors champ, en bas : les bras viennent du conducteur ; manche bleue = main gauche, orange = main droite
+  const ELBOW = { L: [66, 496], R: [294, 496] }, SLEEVE = { L: '#2F6BFF', R: '#F08A24' };
   function hand(el, h, side) {
     if (!h) { el.innerHTML = ''; return; }
-    const [x, y] = rim(h.a, h.r), bad = h.m === 'bad', glide = h.m === 'glide' || h.m === 'free';
-    const fill = bad ? '#F5B5B5' : '#E8B48F', stroke = bad ? '#E5484D' : '#16181D';
-    // la main enveloppe la jante : paume vers le centre, pouce vers le haut
-    el.innerHTML = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${h.a.toFixed(1)})" opacity="${h.m === 'free' ? .45 : (glide ? .7 : 1)}">
-      <rect x="-15" y="-13" width="30" height="26" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="${bad ? 3 : 2}" ${glide ? 'stroke-dasharray="4 3"' : ''}/>
-      <ellipse cx="${side === 'L' ? 13 : -13}" cy="-10" rx="5" ry="8" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/></g>`;
+    const sg = side === 'L' ? 1 : -1, bad = h.m === 'bad', up = h.m === 'free' ? 1 : 0; // up : main levée, elle passe par-dessus
+    const [x, y] = h.p || rim(h.a, (h.r || W.r) + (h.lift || 0));
+    const skin = bad ? '#F5B5B5' : '#E8B48F', line = bad ? '#E5484D' : '#7A4A2B', sleeve = bad ? '#E5484D' : SLEEVE[side];
+    const [ex, ey] = ELBOW[side], d = Math.hypot(ex - x, ey - y), ux = (ex - x) / d, uy = (ey - y) / d, nx = -uy, ny = ux;
+    const at = (k, w) => `${(x + ux * k + nx * w).toFixed(1)} ${(y + uy * k + ny * w).toFixed(1)}`;
+    const cuff = 30; // début de la manche, après le poignet
+    const arm = `<path d="M${at(4, 9)} L${at(cuff + 4, 8)} L${at(cuff + 4, -8)} L${at(4, -9)} Z" fill="${skin}" stroke="${line}" stroke-width="1.5"/>
+      <path d="M${at(cuff, 11)} L${at(d, 20)} L${at(d, -20)} L${at(cuff, -11)} Z" fill="${sleeve}" stroke="#16181D" stroke-width="1.5" stroke-linejoin="round"/>`;
+    const finger = (i) => `<rect x="${-15.5 + i * 8}" y="${-13 + (i === 0 || i === 3 ? 1.5 : 0)}" width="7.6" height="${i === 0 || i === 3 ? 23 : 26}" rx="3.8" fill="${skin}" stroke="${line}" stroke-width="1.2"/>`;
+    const fist = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(h.rot != null ? h.rot : h.a).toFixed(1)}) scale(${up ? 1.1 : 1})">
+      <path d="M${sg * 10} 8 Q${sg * 25} 9 ${sg * 26} -1 Q${sg * 25} -7 ${sg * 19} -4 L${sg * 11} -2 Z" fill="${skin}" stroke="${line}" stroke-width="1.2" stroke-linejoin="round"/>
+      ${[0, 1, 2, 3].map(finger).join('')}</g>`;
+    el.innerHTML = up ? `<g transform="translate(4 6)" opacity=".28" style="filter:brightness(0)">${arm}${fist}</g>${arm}${fist}` : arm + fist;
   }
   function arrow(a1, a2, ok) {
     const el = $('arrowP'); if (a1 == null) { el.setAttribute('opacity', 0); return; }
@@ -245,18 +254,18 @@
       f: (p) => { const th = 22 * Math.sin(seg(p, .15, .85) * Math.PI); return { road: 'curve', s: lerp(.12, .85, p), look: 1, th, L: G(-90 + th), R: G(90 + th), top: 'Je regarde la sortie' }; } },
     { id: 'virage', k: 'Virage : tiré-glissé', d: 8000, t: 'Virage : le tiré-glissé', s: 'Ça tourne plus. La main du côté où ça tourne (ici la droite) monte à midi, juste le temps de tirer le volant vers le bas. L’autre main glisse. Je regarde la sortie du virage.',
       f: (p) => { let th = 0, R, L = G(-90, 'glide'); if (p < .2) { R = { a: lerp(90, 0, ease(seg(p, 0, .2))), m: 'free' }; L = G(-90); } else { th = 100 * ease(seg(p, .25, .7)); R = G(th); }
-        return { road: 'virage', s: lerp(.12, .75, ease(seg(p, .1, 1))), look: 1, th, L, R, arrow: p > .25 && p < .72 ? [Math.max(0, th - 40), th + 20, true] : null, top: p < .2 ? 'La main droite monte à midi' : 'Elle tire, l’autre glisse' }; } },
+        return { road: 'virage', s: lerp(.12, .75, ease(seg(p, .1, 1))), look: 1, th, L, R, top: p < .2 ? 'La main droite monte à midi' : 'Elle tire, l’autre glisse' }; } },
     { id: 'tournant', k: 'Tournant : chevauchement', d: 10000, t: 'Tournant : le chevauchement', s: 'Ça tourne beaucoup, comme à un carrefour. Les deux mains travaillent : la main droite tire, la gauche passe par-dessus et prend le relais. Une main chasse l’autre.',
-      f: (p) => { let th, R, L, arr = null;
-        if (p < .1) { th = 0; R = { a: lerp(90, 0, ease(seg(p, 0, .1))), m: 'free' }; L = G(-90); }
-        else if (p < .38) { const q = ease(seg(p, .1, .35)); th = 110 * q; R = G(th); L = { a: lerp(-90, -15, q), m: 'free' }; arr = [Math.max(0, th - 40), th + 15, true]; }
+      f: (p) => { let th, R, L; const over = (q) => 16 * Math.sin(q * Math.PI); // la main levée passe au large de l'autre
+        if (p < .1) { const q = ease(seg(p, 0, .1)); th = 0; R = { a: lerp(90, 0, q), m: 'free', lift: over(q) }; L = G(-90); }
+        else if (p < .38) { const q = ease(seg(p, .1, .35)); th = 110 * q; R = G(th); L = { a: lerp(-90, -15, q), m: 'free', lift: over(q) }; }
         else if (p < .44) { th = 110; R = G(110); L = { a: lerp(-15, 0, seg(p, .38, .44)), m: 'free' }; }
-        else if (p < .7) { const q = ease(seg(p, .44, .68)); th = 110 + 110 * q; L = G(th - 110); R = { a: lerp(110, 10, q), m: 'free' }; arr = [Math.max(0, th - 150), th - 95, true]; }
-        else if (p < .92) { const q = ease(seg(p, .7, .9)); th = 220 + 100 * q; R = G(th - 220 + 10 > 100 ? 100 : (th - 220) + 0); R = G(lerp(0, 100, q)); L = { a: lerp(110, 30, q), m: 'free' }; arr = [Math.max(0, lerp(0, 100, q) - 40), lerp(0, 100, q) + 15, true]; }
-        else { th = 320; R = G(100); L = { a: 30, m: 'free' }; }
-        return { road: 'tournant', s: lerp(.1, .62, ease(seg(p, .05, 1))), look: 1, th, L, R, arrow: arr, top: 'Une main chasse l’autre', turns: true }; } },
+        else if (p < .7) { const q = ease(seg(p, .44, .68)); th = 110 + 110 * q; L = G(th - 110); R = { a: lerp(110, 0, q), m: 'free', lift: over(q) }; }
+        else { const q = ease(seg(p, .7, .92)), a = rim(110), b = rim(-90); th = 220 + 90 * q; R = G(90 * q); // la gauche ressort dessous et revient à 9 h 15
+          L = q < 1 ? { a: 0, rot: lerp(110, -90, q), p: [lerp(a[0], b[0], q), lerp(a[1], b[1], q) + 24 * Math.sin(q * Math.PI)], m: 'free' } : G(-90); }
+        return { road: 'tournant', s: lerp(.1, .62, ease(seg(p, .05, 1))), look: 1, th, L, R, top: 'Une main chasse l’autre', turns: true }; } },
     { id: 'retour', k: 'Le retour du volant', d: 7000, t: 'Le retour du volant', s: 'Je sors du tournant. Je desserre un peu les mains et j’accompagne le volant : il glisse dans mes paumes et revient tout droit. Je ne le lâche jamais.',
-      f: (p) => { const th = 320 * (1 - ease(seg(p, .1, .85))); return { road: 'tournant', s: lerp(.62, 1, ease(p)), look: 1, th, L: G(-90, 'glide'), R: G(90, 'glide'), top: 'Je l’accompagne, je ne lâche pas', turns: true }; } },
+      f: (p) => { const th = 310 * (1 - ease(seg(p, .1, .85))); return { road: 'tournant', s: lerp(.62, 1, ease(p)), look: 1, th, L: G(-90, 'glide'), R: G(90, 'glide'), top: 'Je l’accompagne, je ne lâche pas', turns: true }; } },
 
     { id: 'pousser', k: 'Ne pas pousser', d: 5000, t: 'Tirer, pas pousser !', s: 'Tirer, c’est du haut vers le bas : le bras descend tout seul. Pousser, c’est du bas vers le haut : on ne le fait pas.',
       f: (p) => { const ok = p < .5; return ok ? { th: 60 * ease(seg(p, .05, .4)), R: G(60 * ease(seg(p, .05, .4))), L: G(-90, 'glide'), arrow: [0, 80, true], top: 'Tirer : oui', road: 'straight', s: .22, look: .5 }
@@ -269,7 +278,7 @@
   ];
   const BY = Object.fromEntries(STEPS.map((x) => [x.id, x]));
   const CHAP = [
-    { id: 'regard', t: '1. Le regard', i: 'La voiture va là où tu regardes.', steps: ['chaine', 'loin', 'pres', 'solution'] },
+    { id: 'regard', t: '1. Le regard', i: 'La voiture va là où tu regardes.', steps: ['loin', 'pres', 'solution'] },
     { id: 'mains', t: '2. Les mains', i: 'Où poser les mains, et combien de tours fait le volant.', steps: ['915', '1010', 'tours'] },
     { id: 'tourner', t: '3. Tourner', i: 'Courbe, virage, tournant : une technique pour chacun.', steps: ['courbe', 'virage', 'tournant', 'retour'] },
     { id: 'pieges', t: '4. Les pièges', i: 'Trois gestes à ne jamais faire.', steps: ['pousser', 'unemain', 'interieur'] }
@@ -334,7 +343,10 @@
     const st = LIST[idx], s = st.f(Math.max(0, Math.min(1, p)));
     // route
     Object.keys(ROADS).forEach((k) => $('road_' + k).setAttribute('opacity', s.road === k ? 1 : 0));
-    const showCar = !!s.road;
+    const eyes = ch.id === 'regard'; // le regard : la route seule ; le reste : le volant seul, en grand
+    $('scene').setAttribute('viewBox', eyes ? '0 0 360 226' : '64 228 232 216');
+    $('scene').parentNode.classList.toggle('bad', !!(s.bad || s.x || [s.L, s.R].some((h) => h && h.m === 'bad')));
+    const showCar = eyes && !!s.road;
     $('carG').setAttribute('opacity', showCar ? 1 : 0); $('gaze').setAttribute('opacity', showCar ? 1 : 0);
     $('obst').setAttribute('opacity', s.obst ? 1 : 0);
     if (showCar) {
@@ -365,7 +377,7 @@
     hand($('handL'), s.L, 'L'); hand($('handR'), s.R, 'R');
     if (s.arrow) arrow(s.arrow[0], s.arrow[1], s.arrow[2]); else arrow(null);
     const tr = (s.th || 0) / 360;
-    $('tours').textContent = (s.wheels != null || s.turns) ? (Math.abs(tr) < .05 ? '0 tour' : (Math.abs(tr) > 1.48 ? '1,5 tour : butée' : Math.abs(tr).toFixed(1).replace('.', ',') + ' tour')) : '';
+    $('tours').textContent = s.wheels != null ? (Math.abs(tr) < .05 ? '0 tour' : (Math.abs(tr) > 1.48 ? '1,5 tour : butée' : Math.abs(tr).toFixed(1).replace('.', ',') + ' tour')) : '';
     $('badgeT').textContent = st.k;
     $('capT').textContent = st.t; $('capS').textContent = st.s;
     [...stepsEl.children].forEach((b, i) => b.setAttribute('aria-current', String(i === idx)));

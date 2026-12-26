@@ -34,6 +34,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -116,7 +117,7 @@
       f(t) { const s = RR.x(t), p = PR.at(s);
         return { me: { x: p.x, y: p.y, deg: p.deg, blink: t > 1.8 && s < PR.L - 50 ? 'R' : '' }, back: panneauDir(40, 191, [['Centre', '↘', ''], ['Calais', '→', '#1E7B3C']]), ex: t > .4 && t < 1.8 ? ring(88, 205, 50) : '', top: t < 1.8 ? 'Je lis le panneau de loin' : s < PR.L * .7 ? 'Centre : à droite. Clignotant, je ralentis' : 'Je tourne sans me précipiter' }; } },
     { id: 'compter', k: '3. La 2e à droite', road: 'rues', d: 11000, t: '3. « Prends la deuxième à droite »', s: 'Je compte les vraies rues. La première, je la laisse. L’entrée du parking ne compte pas. La deuxième : c’est la bonne. Je mets le clignotant juste après la première rue, pour ne pas tromper les autres.',
-      f(t) { const s = R4.x(t), p = P2.at(s); const ex = (p.x > 100 ? tag(143, 205, '1') : '') + (p.x > 180 ? tag(207, 195, 'pas une rue') : '') + (p.x > 225 ? tag(273, 205, '2') : '');
+      f(t) { const s = R4.x(t), p = P2.at(s); const ex = (p.x > 100 ? tag(143, 205, '1') : '') + (p.x > 180 ? cross(207, 195) : '') + (p.x > 225 ? tag(273, 205, '2') : '');
         return { me: { x: p.x, y: p.y, deg: p.deg, blink: p.x > 175 && s < P2.L - 50 ? 'R' : '' }, ex, top: p.x < 100 ? 'Je compte les rues' : p.x < 175 ? 'Une : je la laisse' : p.x < 230 ? 'Le parking ne compte pas' : 'Deux : je tourne ici' }; } },
     { id: 'erreur', k: '4. Je me trompe', road: 'rond', d: 12000, t: '4. J’ai raté ma rue', s: 'Je voulais tourner, mais c’est trop tard. Je ne freine pas fort et je ne recule pas. Je continue tranquillement jusqu’au rond-point, j’en fais le tour, et je reviens.',
       f(t) { const s = R4.x(t), p = ring2.at(s);

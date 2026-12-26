@@ -34,6 +34,7 @@
   .vmodal .vs a{color:#C9D6F7}
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--soft);color:var(--ink2);margin-right:4px}
 </style>
+<link rel="stylesheet" href="epure.css">
 </head>
 <body>
 <main id="app" style="gap:18px">
@@ -124,7 +125,7 @@
         return { me: { x, y, blink: t > .8 && t < 4.4 ? 'R' : '', brake: R4.brk(t) }, v: R4.v(t), lim: 110, o, back: sign.dir(70, 213, 70, '#1F4FD1', 'Sortie 1 km'), top: t < .8 ? 'Panneau : ma sortie arrive' : t < 2.8 ? 'Clignotant à droite, tôt' : t < 4.4 ? 'Je passe dans la voie de sortie' : 'Là seulement, je ralentis' }; } },
     { id: 'ratee', k: '5. Sortie ratée', road: 'sortie', d: 9000, t: '5. J’ai raté ma sortie', s: 'Trop tard pour la voie de sortie ? Je continue tout droit, calmement. Jamais de marche arrière, de demi-tour ou d’arrêt sur la voie rapide : c’est très dangereux. Je prendrai la sortie suivante.',
       f(t) { const x = 60 + 34 * t;
-        return { me: { x, y: 161 }, v: 110, lim: 110, o: traffic([[-100, 161, '#E5E1D8']], t), ex: t > 1.5 && t < 6 ? tag(200, 214, 'jamais de marche arrière') + cross(130, 214) : '', top: t < 1.5 ? 'Trop tard pour sortir' : t < 6 ? 'Je continue, sans freiner fort' : 'Je prendrai la sortie suivante' }; } }
+        return { me: { x, y: 161 }, v: 110, lim: 110, o: traffic([[-100, 161, '#E5E1D8']], t), ex: t > 1.5 && t < 6 ? cross(130, 214) : '', top: t < 1.5 ? 'Trop tard pour sortir' : t < 6 ? 'Je continue, sans freiner fort' : 'Je prendrai la sortie suivante' }; } }
   ];
   A.run(STEPS, ROADS);
 })();
